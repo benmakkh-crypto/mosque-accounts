@@ -754,6 +754,7 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
 #dlgMs form{display:flex;flex-direction:column}
 #dlgGate form{display:flex;flex-direction:column;gap:12px}#dlgGate form>*{flex:none}#dlgGate .ms-card{padding-top:16px}
 @media (max-width:560px){.ms-kpi b{font-size:1.25rem}.ms-hero h2{font-size:1.1rem}}
+table.ms-tbl.mr-tbl th,table.ms-tbl.mr-tbl td.num,table.ms-tbl.mr-tbl td.mr-c{text-align:center!important}table.ms-tbl.mr-tbl th:first-child,table.ms-tbl.mr-tbl td:first-child{text-align:start!important}table.ms-tbl.mr-tbl td.mr-c{font-size:1rem}
 </style>
 </head>
 <body>
@@ -2855,8 +2856,8 @@ function msMonthly(box,d){
     </tbody></table></div>
     <div>
      <div><h4 class="mr-h">🕌 الزيارات حسب الجامع</h4>
-      <table class="ms-tbl mr-tbl"><thead><tr><th>الجامع</th>${P.filter(p=>p.visits).map(p=>`<th>${esc(p.name)}</th>`).join("")}<th>المجموع</th></tr></thead><tbody>
-      ${mosques.map(m=>`<tr><td>${chip(m)}</td>${P.filter(p=>p.visits).map(p=>`<td class="num">${p.byMosque[m]||"—"}</td>`).join("")}<td><div class="mr-att">${bar(M.byMosque[m].visits,maxV,mCol(m))}<b>${M.byMosque[m].visits}</b></div></td></tr>`).join("")}
+      <table class="ms-tbl mr-tbl mr-mx"><thead><tr><th>الجامع</th>${P.filter(p=>p.visits||p.optional).map(p=>`<th>${esc(p.name)}${p.optional?` <span class="mr-role">${esc(p.roleLabel||"مدير")}</span>`:""}</th>`).join("")}<th>المجموع</th></tr></thead><tbody>
+      ${mosques.map(m=>`<tr><td>${chip(m)}</td>${P.filter(p=>p.visits||p.optional).map(p=>`<td class="mr-c"><b>${p.byMosque[m]||"—"}</b></td>`).join("")}<td><div class="mr-att">${bar(M.byMosque[m].visits,maxV,mCol(m))}<b>${M.byMosque[m].visits}</b></div></td></tr>`).join("")}
       </tbody></table></div>
     </div>
     <div id="mrSheet">${msSheetTbl(S.msSheet||M.sheetSummary)}</div>
