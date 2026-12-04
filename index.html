@@ -756,15 +756,19 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
   <form class="card" id="fLogin" novalidate data-tilt>
     <div class="row-flex" style="justify-content:space-between"><div class="seal" role="img" aria-label="شركة الأمة للخدمات الإنسانية"></div><div class="lang" data-lang-switch></div></div>
     <div><h1 data-t="appTitle"></h1><div class="sub" data-t="appSub"></div></div>
-    <div class="field"><label for="loginCode" data-t="loginCode"></label><input id="loginCode" type="password" inputmode="numeric" autocomplete="current-password" required></div>
-    <div class="err" id="loginErr" hidden></div>
-    <button class="btn primary" type="submit" id="loginBtn" data-t="loginBtn"></button>
-    <div id="otpBox" style="display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:14px">
-      <div class="small muted" id="otpHint"></div>
-      <div class="field"><label for="otpEmail" id="otpEmailL"></label><input id="otpEmail" type="email" dir="ltr" autocomplete="email" inputmode="email"></div>
-      <div class="field" id="otpCodeF" hidden><label for="otpCode" id="otpCodeL"></label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6"></div>
+    <div id="otpBox" style="display:flex;flex-direction:column;gap:12px">
+      <div class="field"><label for="otpEmail" id="otpEmailL"></label><input id="otpEmail" type="email" dir="ltr" autocomplete="email" inputmode="email" placeholder="name@gmail.com"></div>
+      <div class="field" id="otpCodeF" hidden><label for="otpCode" id="otpCodeL"></label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" style="letter-spacing:6px;text-align:center;font-size:1.3rem"></div>
       <div class="err" id="otpErr" hidden></div>
-      <button class="btn" type="button" id="otpBtn"></button>
+      <button class="btn primary" type="button" id="otpBtn"></button>
+      <div class="small muted" id="otpHint" style="text-align:center"></div>
+      <button class="btn small" type="button" id="otpAlt" style="align-self:center;background:none;border:0;box-shadow:none;text-decoration:underline;color:var(--muted)"></button>
+    </div>
+    <div id="codeBox" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="field"><label for="loginCode" data-t="loginCode"></label><input id="loginCode" type="password" inputmode="numeric" autocomplete="current-password"></div>
+      <div class="err" id="loginErr" hidden></div>
+      <button class="btn primary" type="submit" id="loginBtn" data-t="loginBtn"></button>
+      <button class="btn small" type="button" id="codeAlt" style="align-self:center;background:none;border:0;box-shadow:none;text-decoration:underline;color:var(--muted)"></button>
     </div>
     <button class="btn installbtn" type="button" id="loginInstall" hidden>📲 <span data-t="installApp"></span></button>
     <div id="apiBox" class="notice info" hidden style="display:flex;flex-direction:column;gap:8px">
@@ -1146,7 +1150,7 @@ function logout(expired){if(S.token&&!expired)api("logout").catch(()=>{});S.toke
   try{localStorage.removeItem("tok");if(!expired)localStorage.removeItem("trust")}catch(_){}
   if(expired&&!S.reTrust){let tr=null;try{tr=localStorage.getItem("trust")}catch(_){}
     if(tr){S.reTrust=true;tryTrusted().then(ok=>{S.reTrust=false;if(!ok){$("#appView").hidden=true;$("#loginView").hidden=false}});return}}
-  $("#appView").hidden=true;$("#loginView").hidden=false;if(expired)showErr($("#loginErr"),t("no_session"))}
+  $("#appView").hidden=true;$("#loginView").hidden=false}
 $("#btnLogout").onclick=()=>logout(false);
 $("#btnRefresh").onclick=async()=>{$("#btnRefresh").disabled=true;try{await loadAll();render();toast(t("refresh")+" ✓")}catch(e){toast(errText(e))}finally{$("#btnRefresh").disabled=false}};
 
@@ -2502,19 +2506,24 @@ async function doExport(btn){
 })();
 
 /* ============================ الدخول بالبريد برمز تحقق (مرة واحدة لكل جهاز) ============================ */
-const OT={ar:{hint:"أو ادخل بإيميلك: نرسل لك رمز تحقق مرة واحدة فقط، ثم يتذكّر البرنامج هذا الجهاز.",email:"البريد الإلكتروني",code:"رمز التحقق (6 أرقام)",send:"أرسل رمز التحقق",verify:"تأكيد الرمز والدخول",sent:"إذا كان البريد مسجّلاً فقد أُرسل إليه رمز. افحص البريد (والرسائل غير المرغوبة).",wait:"انتظر دقيقة قبل طلب رمز جديد.",wrong:"الرمز غير صحيح.",exp:"انتهت صلاحية الرمز، اطلب رمزاً جديداً."},
- en:{hint:"Or sign in with your email: we send a code once, then this device is remembered.",email:"Email",code:"Verification code (6 digits)",send:"Send code",verify:"Verify & sign in",sent:"If the email is registered, a code was sent. Check your inbox (and spam).",wait:"Wait a minute before requesting a new code.",wrong:"Wrong code.",exp:"The code expired, request a new one."},
- bn:{hint:"অথবা ইমেইল দিয়ে প্রবেশ করুন: একবার কোড পাঠানো হবে, এরপর এই ডিভাইস মনে রাখা হবে।",email:"ইমেইল",code:"যাচাই কোড (৬ সংখ্যা)",send:"কোড পাঠান",verify:"কোড নিশ্চিত করে প্রবেশ",sent:"ইমেইল নিবন্ধিত থাকলে কোড পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম) দেখুন।",wait:"নতুন কোডের আগে এক মিনিট অপেক্ষা করুন।",wrong:"কোড ভুল।",exp:"কোডের মেয়াদ শেষ, নতুন কোড চান।"}};
+const OT={ar:{hint:"نرسل رمز تحقق إلى بريدك مرة واحدة فقط، ثم يتذكّر البرنامج هذا الجهاز.",alt:"الدخول برمز المرور بدلاً من ذلك",back:"الدخول بالإيميل",noMail:"إرسال البريد غير مفعّل بعد في الخادم. على المشرف العام فتح محرر Apps Script والموافقة على إذن «إرسال البريد»، ثم أعد المحاولة.",email:"البريد الإلكتروني",code:"رمز التحقق (6 أرقام)",send:"أرسل رمز التحقق",verify:"تأكيد الرمز والدخول",sent:"إذا كان البريد مسجّلاً فقد أُرسل إليه رمز. افحص البريد (والرسائل غير المرغوبة).",wait:"انتظر دقيقة قبل طلب رمز جديد.",wrong:"الرمز غير صحيح.",exp:"انتهت صلاحية الرمز، اطلب رمزاً جديداً."},
+ en:{hint:"We email you a code once, then this device is remembered.",alt:"Sign in with a passcode instead",back:"Sign in with email",noMail:"Email sending is not enabled on the server yet. The administrator must open the Apps Script editor and approve the “send email” permission, then try again.",email:"Email",code:"Verification code (6 digits)",send:"Send code",verify:"Verify & sign in",sent:"If the email is registered, a code was sent. Check your inbox (and spam).",wait:"Wait a minute before requesting a new code.",wrong:"Wrong code.",exp:"The code expired, request a new one."},
+ bn:{hint:"আপনার ইমেইলে একবার কোড পাঠানো হবে, এরপর এই ডিভাইস মনে রাখা হবে।",alt:"পাসকোড দিয়ে প্রবেশ",back:"ইমেইল দিয়ে প্রবেশ",noMail:"সার্ভারে ইমেইল পাঠানো এখনও চালু হয়নি। প্রশাসককে Apps Script এডিটরে «ইমেইল পাঠানো» অনুমতি দিতে হবে, তারপর আবার চেষ্টা করুন।",email:"ইমেইল",code:"যাচাই কোড (৬ সংখ্যা)",send:"কোড পাঠান",verify:"কোড নিশ্চিত করে প্রবেশ",sent:"ইমেইল নিবন্ধিত থাকলে কোড পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম) দেখুন।",wait:"নতুন কোডের আগে এক মিনিট অপেক্ষা করুন।",wrong:"কোড ভুল।",exp:"কোডের মেয়াদ শেষ, নতুন কোড চান।"}};
 const ot=k=>(OT[LANG]||OT.ar)[k];
-function otpDraw(){if(!$("#otpBox"))return;$("#otpHint").textContent=ot("hint");$("#otpEmailL").textContent=ot("email");$("#otpCodeL").textContent=ot("code");$("#otpBtn").textContent=$("#otpCodeF").hidden?ot("send"):ot("verify")}
+function otpDraw(){if(!$("#otpBox"))return;$("#otpHint").textContent=ot("hint");$("#otpAlt").textContent=ot("alt");$("#codeAlt").textContent=ot("back");$("#otpEmailL").textContent=ot("email");$("#otpCodeL").textContent=ot("code");$("#otpBtn").textContent=$("#otpCodeF").hidden?ot("send"):ot("verify")}
 document.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(otpDraw,0)});
 otpDraw();
+try{const em=localStorage.getItem("lastEmail");if(em)$("#otpEmail").value=em}catch(_){}
+$("#otpAlt").onclick=()=>{$("#otpBox").hidden=true;$("#codeBox").hidden=false;$("#loginCode").focus()};
+$("#codeAlt").onclick=()=>{$("#codeBox").hidden=true;$("#otpBox").hidden=false};
+$("#otpEmail").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#otpBtn").click()}});
+$("#otpCode").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#otpBtn").click()}});
 $("#otpBtn").onclick=async()=>{const b=$("#otpBtn"),er=$("#otpErr");er.hidden=true;b.disabled=true;const email=$("#otpEmail").value.trim();
   try{
-    if($("#otpCodeF").hidden){await api("otpSend",{email,lang:LANG});$("#otpCodeF").hidden=false;er.hidden=false;er.style.color="var(--ok)";er.textContent=ot("sent");$("#otpCode").focus()}
+    if($("#otpCodeF").hidden){try{localStorage.setItem("lastEmail",email)}catch(_){}await api("otpSend",{email,lang:LANG});$("#otpCodeF").hidden=false;er.hidden=false;er.style.color="var(--ok)";er.textContent=ot("sent");$("#otpCode").focus()}
     else{const r=await api("otpVerify",{email,code:$("#otpCode").value.trim(),device:navigator.userAgent.slice(0,120)});
       S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token);localStorage.setItem("trust",r.trust)}catch(_){}$("#otpCode").value="";$("#otpCodeF").hidden=true;await boot()}
-  }catch(x){er.hidden=false;er.style.color="";er.textContent=x.message==="otp_wait"?ot("wait"):x.message==="otp_wrong"?ot("wrong"):x.message==="otp_expired"?ot("exp"):errText(x)}
+  }catch(x){er.hidden=false;er.style.color="";er.textContent=x.message==="otp_wait"?ot("wait"):x.message==="otp_wrong"?ot("wrong"):x.message==="otp_expired"?ot("exp"):/send_mail|MailApp/.test(String(x.message||""))?ot("noMail"):errText(x)}
   finally{b.disabled=false;otpDraw()}};
 async function tryTrusted(){let tr=null;try{tr=localStorage.getItem("trust")}catch(_){}if(!tr)return false;
   try{const r=await api("loginTrusted",{trust:tr});S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token)}catch(_){}await boot();return true}
