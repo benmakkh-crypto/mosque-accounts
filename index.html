@@ -2816,6 +2816,7 @@ function msMonthly(box,d){
   let html=`<section class="panel mr" id="monRep"><h3 class="sec-h">📅 التقرير الشهري</h3>
    <div class="ms-bar mr-noprint"><label>الشهر <input type="month" id="mn_m" value="${esc(M?M.month:lm)}"></label><button class="btn primary small" type="button" id="mn_go">عرض</button>
     ${M?`<button class="btn small" type="button" id="mn_pr">🖨 طباعة / PDF</button>${canE?`<button class="btn small" type="button" id="mn_mail">✉️ إرسال بالبريد</button>`:""}`:""}</div>`;
+  if(!M)html+=`<div class="ms-card" style="--c:var(--ms-gray);margin-top:10px">${S.msMonErr?"⚠️ "+esc(S.msMonErr):"⏳ جاري تجهيز تقرير الشهر الماضي… قد يأخذ عدة ثوانٍ"}</div>`;
   if(M){
     const P=M.people,T=M.total,has=k=>P.some(p=>+p[k]),mosques=Object.keys(M.byMosque).sort((x,y)=>mosN(x)-mosN(y));
     const maxV=Math.max(1,...mosques.map(m=>M.byMosque[m].visits)),maxE=Math.max(1,...Object.values(M.expenses));
@@ -2861,7 +2862,12 @@ function msMonthly(box,d){
     <p class="small muted">المصدر: الزيارات من «الشواهد» المرفوعة، والتكاليف من «المشاوير». ${M.masarStarted?"":"الحضور بالموقع لم يكن مفعّلاً في هذا الشهر."}</p>`;
   }
   box.innerHTML=html+`</section>`;
-  $("#mn_go").onclick=async()=>{const b=$("#mn_go");b.disabled=true;b.textContent="…";try{S.msMon=await api("attMonthly",{month:$("#mn_m").value});msMonthly(box,d)}catch(e){toast(errText(e));b.disabled=false;b.textContent="عرض"}};
+  const load=async(month)=>{if(S.msMonP)return;S.msMonP=month;S.msMonErr=null;const b=$("#mn_go");if(b){b.disabled=true;b.textContent="⏳ جاري التحميل…"}
+    try{S.msMon=await api("attMonthly",{month})}catch(e){S.msMonErr=errText(e);toast(S.msMonErr)}finally{S.msMonP=null}
+    const nb=document.querySelector("#monBox");if(nb&&S.tab==="masar")msMonthly(nb,d)};
+  $("#mn_go").onclick=()=>load($("#mn_m").value);
+  if(S.msMonP){const b=$("#mn_go");b.disabled=true;b.textContent="⏳ جاري التحميل…"}
+  else if(!M&&!S.msMonErr)load(lm);
   $("#mn_pr")&&($("#mn_pr").onclick=()=>{const w=window.open("","_blank");if(!w){toast("اسمح بالنوافذ المنبثقة");return}
     w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>التقرير الشهري ${esc(M.month)}</title><style>${[...document.styleSheets].map(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).join("\n")}catch(_){return""}}).join("\n")}body{background:#fff!important;padding:16px}.mr-noprint{display:none!important}details{display:block}.mr-card{break-inside:avoid}</style></head><body>${$("#monRep").outerHTML}</body></html>`);w.document.close();setTimeout(()=>w.print(),500)});
   $("#mn_mail")&&($("#mn_mail").onclick=async()=>{if(!confirm("إرسال التقرير الشهري "+M.month+" لكل موظف على بريده، والملخص العام لك؟"))return;const b=$("#mn_mail");b.disabled=true;try{const r=await api("attMonthlyMail",{month:M.month});toast("✉️ أُرسل إلى "+r.sent+" عنوان")}catch(e){toast(errText(e))}finally{b.disabled=false}});
