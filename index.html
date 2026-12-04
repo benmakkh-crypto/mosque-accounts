@@ -698,6 +698,21 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
 .ms-sub button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .ms-sub .tbadge{position:static;margin-inline-start:6px}
 .ms-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin-bottom:14px}
+.mr-title{font-size:1.35rem;font-weight:800;margin:10px 0 8px}.mr-title small{font-size:.85rem;font-weight:500;color:var(--muted);margin-inline-start:8px}
+.mr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:6px}.mr-tiles>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:var(--card,#fff)}.mr-tiles b{font-size:1.45rem;line-height:1.2}.mr-tiles b small{font-size:.8rem;font-weight:500}.mr-tiles span{color:var(--muted);font-size:.82rem}
+.mr-h{margin:18px 0 8px;font-size:1.05rem}.mr-tbl td,.mr-tbl th{vertical-align:middle}.mr-att{display:flex;align-items:center;gap:8px;white-space:nowrap}.mr-att small{color:var(--muted)}
+.mr-bar{flex:1;min-width:60px;height:10px;border-radius:99px;background:rgba(127,140,135,.18);overflow:hidden;display:block}.mr-bar i{display:block;height:100%;border-radius:99px}
+.mr-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.82rem;margin:2px;white-space:nowrap}.mr-chip i{width:10px;height:10px;border-radius:50%;display:inline-block}.mr-chip i.mr-abs{border-radius:3px;background:#fde2e2;border:1px solid #f3b4b4}
+.mr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.mr-sum td{font-weight:800;border-top:2px solid var(--line)}
+.mr-warn{color:#b45309;font-weight:600}.mr-legend{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:10px}
+.mr-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}.mr-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card,#fff)}
+.mr-card header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.mr-card h3{margin:0;font-size:1.15rem}.mr-badge{color:#fff;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.95rem}
+.mr-line{margin:6px 0;font-size:.9rem;line-height:1.7}.mr-chips{margin:4px 0 8px}
+.mr-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.mr-wd{font-size:.68rem;text-align:center;color:var(--muted)}
+.mr-d{border-radius:8px;min-height:40px;padding:3px 4px;display:flex;flex-direction:column;justify-content:space-between;font-size:.78rem;border:1px solid transparent}.mr-d em{font-style:normal;font-weight:700}.mr-d>span{display:flex;gap:2px;flex-wrap:wrap}.mr-d>span i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mr-d.vis{background:#e7f6ec;border-color:#b7e2c4}.mr-d.pre{background:#e0f2fe}.mr-d.abs{background:#fde2e2;border-color:#f3b4b4}.mr-d.off{border:1px dashed #b9c4c0;color:var(--muted)}.mr-d.fut{background:rgba(127,140,135,.08);color:var(--muted)}
+@media (prefers-color-scheme:dark){.mr-d.vis{background:rgba(22,163,74,.18);border-color:rgba(22,163,74,.4)}.mr-d.abs{background:rgba(220,38,38,.16);border-color:rgba(220,38,38,.35)}.mr-d.pre{background:rgba(56,189,248,.16)}}
+@media (max-width:600px){.mr-people{grid-template-columns:1fr}.mr-two{grid-template-columns:1fr}}
 .ms-card .ms-kpis{gap:6px;margin:6px 0}.ms-card .ms-kpis>div{background:#f4f8f6;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column}.ms-card .ms-kpis>div b{font-size:1rem}.ms-card .ms-kpis>div small{color:var(--muted);font-size:.72rem}
 @media (prefers-color-scheme:dark){.ms-card .ms-kpis>div{background:rgba(255,255,255,.06)}}
 .ms-kpi{border:1px solid var(--line2);border-radius:14px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:start;font:inherit;color:inherit;position:relative;overflow:hidden}
@@ -2792,34 +2807,63 @@ function msLeaves(B,d,{canE}){
 function msMonthly(box,d){
   const lm=(()=>{const [y,m]=d.today.split("-").map(Number);const t=new Date(Date.UTC(y,m-2,1));return t.toISOString().slice(0,7)})();
   const M=S.msMon,n=v=>Number(v||0).toLocaleString("en"),canE=PG("masar","e");
-  const card=(p)=>`<article class="ms-card" style="--c:var(--ms-green);break-inside:avoid">
-    <h3 style="margin:0 0 6px">${esc(p.name)}</h3>
-    <div class="ms-kpis" style="grid-template-columns:repeat(auto-fit,minmax(108px,1fr))">
-      <div><b>${p.visitDays}/${p.workDays}</b><small>أيام الزيارة</small></div><div><b>${p.visits}</b><small>الزيارات</small></div>
-      <div><b>${p.photos}/${p.videos}</b><small>صور/فيديو</small></div><div><b>${n(p.tripCost)}</b><small>المشاوير ৳ (${p.trips})</small></div>
-      <div><b>${n(p.food)}</b><small>الأكل ৳</small></div><div><b>${p.presentDays} · ${p.hours}س</b><small>حضور بالموقع</small></div>
-      <div><b>${p.achv}</b><small>إنجازات</small></div><div><b>${n(p.cost)}</b><small>الإجمالي ৳</small></div></div>
-    <div class="small" style="margin:6px 0">${Object.keys(p.byMosque).map(m=>`🕌 ${esc(m)}: <b>${p.byMosque[m]}</b>`).join(" · ")||"لا زيارات مسجّلة"}${p.tripPending?` · ⏳ ${p.tripPending} مشوار بانتظار الاعتماد`:""}</div>
-    ${p.siteHours.length?`<div class="small">⏱ ${p.siteHours.map(x=>esc(x.site)+": "+x.hours+" س").join("، ")}</div>`:""}
-    <div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px" dir="ltr">${p.calendar.map(c=>`<span title="${esc(c.day)} ${esc(c.mosques.join("، "))}" style="width:22px;height:22px;border-radius:5px;display:inline-grid;place-items:center;font-size:.68rem;background:${c.mosques.length?"var(--ms-green)":c.present?"#38bdf8":c.off?"transparent":"#e5ebe8"};color:${c.mosques.length||c.present?"#fff":"#5a6f67"};${c.off?"border:1px dashed #cbd5d1":""}">${+c.day.slice(8)}</span>`).join("")}</div>
-    ${p.notes.length?`<details class="small" style="margin-top:6px"><summary>الإنجازات (${p.notes.length})</summary>${p.notes.map(x=>`<div>• ${esc(x.day.slice(5))} ${esc(x.site)}: ${esc(x.text)}</div>`).join("")}</details>`:""}
-  </article>`;
-  box.innerHTML=`<section class="panel" id="monRep"><h3 class="sec-h">📅 التقرير الشهري — لكل موظف وعام</h3>
-   <div class="ms-bar"><label>الشهر <input type="month" id="mn_m" value="${esc(M?M.month:lm)}"></label><button class="btn primary small" type="button" id="mn_go">عرض</button>
-    ${M?`<button class="btn small" type="button" id="mn_pr">🖨 طباعة / PDF</button>${canE?`<button class="btn small" type="button" id="mn_mail">✉️ إرسال بالبريد (لكل موظف + الملخص لك)</button>`:""}`:""}</div>
-   ${M?`<div class="small muted" style="margin:6px 0">${esc(M.from)} → ${esc(M.to)} · ${M.workDays} يوم عمل (بدون الجمعة)${M.masarStarted?"":" · الحضور بالموقع لم يكن مفعّلاً في هذا الشهر، فالأرقام من الشواهد والمشاوير"}</div>
-    <div class="tscroll"><table class="ms-tbl"><thead><tr><th>الموظف</th><th>أيام الزيارة</th><th>الزيارات</th><th>صور/فيديو</th><th>المشاوير ৳</th><th>الأكل ৳</th><th>ساعات الموقع</th><th>الإنجازات</th><th>الإجمالي ৳</th></tr></thead><tbody>
-     ${M.people.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="num">${p.visitDays}/${M.workDays}</td><td class="num">${p.visits}</td><td class="num">${p.photos}/${p.videos}</td><td class="num">${n(p.tripCost)}</td><td class="num">${n(p.food)}</td><td class="num">${p.hours}</td><td class="num">${p.achv}</td><td class="num"><b>${n(p.cost)}</b></td></tr>`).join("")}
-     <tr style="font-weight:800;background:var(--soft,#f2f7f5)"><td>المجموع</td><td class="num">${M.total.visitDays}</td><td class="num">${M.total.visits}</td><td class="num">${M.total.photos}/${M.total.videos}</td><td class="num">${n(M.total.tripCost)}</td><td class="num">${n(M.total.food)}</td><td class="num">${M.total.hours}</td><td class="num">${M.total.achv}</td><td class="num">${n(M.total.cost)}</td></tr></tbody></table></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0">
-     <div class="ms-card" style="--c:var(--ms-green)"><b>🕌 الزيارات حسب الجامع</b>${Object.keys(M.byMosque).map(m=>`<div class="small">${esc(m)}: <b>${M.byMosque[m].visits}</b> — ${Object.keys(M.byMosque[m].people).map(k=>esc(k)+" "+M.byMosque[m].people[k]).join("، ")}</div>`).join("")||`<div class="small">—</div>`}</div>
-     <div class="ms-card" style="--c:#b45309"><b>💰 مصروفات الشهر حسب الجامع</b>${Object.keys(M.expenses).map(m=>`<div class="small">${esc(m)}: <b>${n(M.expenses[m])} ৳</b></div>`).join("")}<div class="small"><b>الإجمالي: ${n(M.expTotal)} ৳</b></div>${M.recTotal?`<div class="small">الدفعات المستلمة: ${n(M.recTotal)} ৳</div>`:""}</div></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px">${M.people.map(card).join("")}</div>
-    <div class="small muted" style="margin-top:6px">🟩 يوم فيه زيارة موثّقة · 🟦 حضور بالموقع فقط · المربع المنقّط: يوم الجمعة</div>`:""}
-  </section>`;
+  const mosN=nm=>{const m=(S.mosques||[]).find(x=>x.name===nm||mName(x.n)===nm);return m?m.n:0};
+  const mCol=nm=>{const k=mosN(nm);return k?mColor(k):"var(--ms-gray)"};
+  const pct=(a,b)=>b?Math.round(a*100/b):0;
+  const tone=p=>p>=90?"var(--ms-green)":p>=60?"var(--ms-yellow)":"var(--ms-red)";
+  const bar=(v,max,c)=>`<span class="mr-bar"><i style="width:${max?Math.max(3,Math.round(v*100/max)):0}%;background:${c}"></i></span>`;
+  const chip=(nm,v)=>`<span class="mr-chip"><i style="background:${mCol(nm)}"></i>${esc(nm)}${v!=null?` <b>${v}</b>`:""}</span>`;
+  let html=`<section class="panel mr" id="monRep"><h3 class="sec-h">📅 التقرير الشهري</h3>
+   <div class="ms-bar mr-noprint"><label>الشهر <input type="month" id="mn_m" value="${esc(M?M.month:lm)}"></label><button class="btn primary small" type="button" id="mn_go">عرض</button>
+    ${M?`<button class="btn small" type="button" id="mn_pr">🖨 طباعة / PDF</button>${canE?`<button class="btn small" type="button" id="mn_mail">✉️ إرسال بالبريد</button>`:""}`:""}</div>`;
+  if(M){
+    const P=M.people,T=M.total,has=k=>P.some(p=>+p[k]),mosques=Object.keys(M.byMosque).sort((x,y)=>mosN(x)-mosN(y));
+    const maxV=Math.max(1,...mosques.map(m=>M.byMosque[m].visits)),maxE=Math.max(1,...Object.values(M.expenses));
+    const monthName=(()=>{try{return new Intl.DateTimeFormat("ar-EG",{month:"long",year:"numeric"}).format(new Date(M.month+"-15T12:00:00Z"))}catch(_){return M.month}})();
+    html+=`<div class="mr-title">${esc(monthName)} <small>${M.workDays} يوم عمل · الجمعة إجازة</small></div>
+    <div class="mr-tiles">
+      <div><b>${P.length}</b><span>موظفون</span></div>
+      <div><b>${T.visits}</b><span>زيارة موثّقة</span></div>
+      <div><b>${T.photos}<small> صورة</small> · ${T.videos}<small> فيديو</small></b><span>الشواهد</span></div>
+      <div><b>${n(T.cost)} <small>৳</small></b><span>تكاليف الموظفين</span></div>
+    </div>
+    <h4 class="mr-h">👥 ملخص الموظفين</h4>
+    <div class="tscroll"><table class="ms-tbl mr-tbl"><thead><tr><th>الموظف</th><th style="min-width:170px">أيام الحضور الميداني</th><th>الزيارات</th><th>صور / فيديو</th>${has("tripCost")||has("food")?`<th>المشاوير والأكل ৳</th>`:""}${has("hours")?`<th>ساعات في المواقع</th>`:""}${has("achv")?`<th>الإنجازات</th>`:""}</tr></thead><tbody>
+     ${P.map(p=>{const pc=pct(p.visitDays,M.workDays);return`<tr><td><b>${esc(p.name)}</b></td>
+       <td><div class="mr-att">${bar(p.visitDays,M.workDays,tone(pc))}<b style="color:${tone(pc)}">${pc}%</b><small>${p.visitDays} من ${M.workDays}</small></div></td>
+       <td class="num"><b>${p.visits}</b></td><td class="num">${p.photos} / ${p.videos}</td>
+       ${has("tripCost")||has("food")?`<td class="num">${p.tripCost+p.food?n(p.tripCost+p.food):"—"}${p.tripPending?` <small class="mr-warn">⏳ ${p.tripPending} بانتظار الاعتماد</small>`:""}</td>`:""}
+       ${has("hours")?`<td class="num">${p.hours||"—"}</td>`:""}${has("achv")?`<td class="num">${p.achv||"—"}</td>`:""}</tr>`}).join("")}
+    </tbody></table></div>
+    <div class="mr-two">
+     <div><h4 class="mr-h">🕌 الزيارات حسب الجامع</h4>
+      <table class="ms-tbl mr-tbl"><thead><tr><th>الجامع</th>${P.filter(p=>p.visits).map(p=>`<th>${esc(p.name)}</th>`).join("")}<th>المجموع</th></tr></thead><tbody>
+      ${mosques.map(m=>`<tr><td>${chip(m)}</td>${P.filter(p=>p.visits).map(p=>`<td class="num">${p.byMosque[m]||"—"}</td>`).join("")}<td><div class="mr-att">${bar(M.byMosque[m].visits,maxV,mCol(m))}<b>${M.byMosque[m].visits}</b></div></td></tr>`).join("")}
+      </tbody></table></div>
+     <div><h4 class="mr-h">💰 مصروفات الشهر حسب الجامع</h4>
+      <table class="ms-tbl mr-tbl"><tbody>${Object.keys(M.expenses).sort((x,y)=>mosN(x)-mosN(y)).map(m=>`<tr><td>${chip(m)}</td><td><div class="mr-att">${bar(M.expenses[m],maxE,mCol(m))}<b>${n(M.expenses[m])} ৳</b></div></td></tr>`).join("")}
+      <tr class="mr-sum"><td>الإجمالي</td><td><b>${n(M.expTotal)} ৳</b></td></tr>${M.recTotal?`<tr><td>الدفعات المستلمة</td><td><b>${n(M.recTotal)} ৳</b></td></tr>`:""}</tbody></table></div>
+    </div>
+    <h4 class="mr-h">🗓 تقرير كل موظف</h4>
+    <div class="mr-legend">${mosques.map(m=>chip(m)).join("")}<span class="mr-chip"><i class="mr-abs"></i>يوم عمل بلا زيارة</span><span class="mr-chip"><i style="background:transparent;border:1px dashed #9aa"></i>جمعة</span></div>
+    <div class="mr-people">${P.map(p=>{const pc=pct(p.visitDays,M.workDays),first=new Date(M.month+"-01T12:00:00Z").getUTCDay(),lead=(first+1)%7;
+      const miss=p.calendar.filter(c=>!c.off&&!c.mosques.length&&!c.present&&c.day<=d.today).length;
+      return `<article class="mr-card"><header><h3>${esc(p.name)}</h3><span class="mr-badge" style="background:${tone(pc)}">${pc}%</span></header>
+       <p class="mr-line">حضر ميدانياً <b>${p.visitDays}</b> يوماً من <b>${M.workDays}</b>${miss?` · <span style="color:var(--ms-red)">${miss} يوم بلا زيارة</span>`:""} · <b>${p.visits}</b> زيارة · ${p.photos} صورة · ${p.videos} فيديو</p>
+       ${p.visits?`<div class="mr-chips">${Object.keys(p.byMosque).sort((x,y)=>mosN(x)-mosN(y)).map(m=>chip(m,p.byMosque[m])).join("")}</div>`:`<p class="mr-line muted">لا زيارات مسجّلة هذا الشهر</p>`}
+       ${p.tripCost+p.food+p.achvCost+p.purchases?`<p class="mr-line">💰 ${p.tripCost?`مشاوير ${n(p.tripCost)} ৳ `:""}${p.food?`· أكل ${n(p.food)} ৳ `:""}${p.achvCost+p.purchases?`· إنجازات ومشتريات ${n(p.achvCost+p.purchases)} ৳ `:""}= <b>${n(p.cost)} ৳</b>${p.tripPending?` <small class="mr-warn">⏳ ${p.tripPending} بانتظار الاعتماد</small>`:""}</p>`:""}
+       ${p.hours?`<p class="mr-line">⏱ ${p.hours} ساعة في المواقع${p.siteHours.length?": "+p.siteHours.map(x=>esc(x.site)+" "+x.hours+"س").join("، "):""}</p>`:""}
+       <div class="mr-cal">${["سبت","أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة"].map(w=>`<span class="mr-wd">${w}</span>`).join("")}${"<span></span>".repeat(lead)}
+        ${p.calendar.map(c=>{const fut=c.day>d.today,cls=c.off?"off":c.mosques.length?"vis":c.present?"pre":fut?"fut":"abs";
+          return `<span class="mr-d ${cls}" title="${esc(c.day)}${c.mosques.length?" — "+esc(c.mosques.join("، ")):""}"><em>${+c.day.slice(8)}</em><span>${c.mosques.map(m=>`<i style="background:${mCol(m)}"></i>`).join("")}</span></span>`}).join("")}</div>
+       ${p.notes.length?`<details class="mr-line"><summary>الإنجازات المكتوبة (${p.notes.length})</summary>${p.notes.map(x=>`<div>• ${esc(x.day.slice(5))} ${esc(x.site)}: ${esc(x.text)}</div>`).join("")}</details>`:""}
+      </article>`}).join("")}</div>
+    <p class="small muted">المصدر: الزيارات من «الشواهد» المرفوعة، والتكاليف من «المشاوير». ${M.masarStarted?"":"الحضور بالموقع لم يكن مفعّلاً في هذا الشهر."}</p>`;
+  }
+  box.innerHTML=html+`</section>`;
   $("#mn_go").onclick=async()=>{const b=$("#mn_go");b.disabled=true;b.textContent="…";try{S.msMon=await api("attMonthly",{month:$("#mn_m").value});msMonthly(box,d)}catch(e){toast(errText(e));b.disabled=false;b.textContent="عرض"}};
   $("#mn_pr")&&($("#mn_pr").onclick=()=>{const w=window.open("","_blank");if(!w){toast("اسمح بالنوافذ المنبثقة");return}
-    w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>التقرير الشهري ${esc(M.month)}</title><style>${[...document.styleSheets].map(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).join("\n")}catch(_){return""}}).join("\n")}body{background:#fff;padding:16px}.ms-bar button,.ms-bar label{display:none}details{display:block}</style></head><body>${$("#monRep").outerHTML}</body></html>`);w.document.close();setTimeout(()=>w.print(),400)});
+    w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>التقرير الشهري ${esc(M.month)}</title><style>${[...document.styleSheets].map(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).join("\n")}catch(_){return""}}).join("\n")}body{background:#fff!important;padding:16px}.mr-noprint{display:none!important}details{display:block}.mr-card{break-inside:avoid}</style></head><body>${$("#monRep").outerHTML}</body></html>`);w.document.close();setTimeout(()=>w.print(),500)});
   $("#mn_mail")&&($("#mn_mail").onclick=async()=>{if(!confirm("إرسال التقرير الشهري "+M.month+" لكل موظف على بريده، والملخص العام لك؟"))return;const b=$("#mn_mail");b.disabled=true;try{const r=await api("attMonthlyMail",{month:M.month});toast("✉️ أُرسل إلى "+r.sent+" عنوان")}catch(e){toast(errText(e))}finally{b.disabled=false}});
 }
 function msReport(B,d){
