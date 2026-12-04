@@ -713,6 +713,8 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
 .mr-d.vis{background:#e7f6ec;border-color:#b7e2c4}.mr-d.pre{background:#e0f2fe}.mr-d.abs{background:#fde2e2;border-color:#f3b4b4}.mr-d.off{border:1px dashed #b9c4c0;color:var(--muted)}.mr-d.fut{background:rgba(127,140,135,.08);color:var(--muted)}
 @media (prefers-color-scheme:dark){.mr-d.vis{background:rgba(22,163,74,.18);border-color:rgba(22,163,74,.4)}.mr-d.abs{background:rgba(220,38,38,.16);border-color:rgba(220,38,38,.35)}.mr-d.pre{background:rgba(56,189,248,.16)}}
 @media (max-width:600px){.mr-people{grid-template-columns:1fr}.mr-two{grid-template-columns:1fr}}
+.mr-sheet th{background:#06352f;color:#fff;font-size:.78rem;line-height:1.35;white-space:nowrap;vertical-align:bottom}.mr-sheet td{white-space:nowrap;font-size:.9rem}.mr-sheet td.num{text-align:center;font-variant-numeric:tabular-nums}.mr-sheet tr.mr-sum td{background:#e7f6ec;font-weight:800}.mr-sheet .mr-first{position:sticky;right:0;z-index:1}.mr-sheet th.mr-first{background:#06352f}.mr-sheet td.mr-first{background:var(--card,#fff)}.mr-sheet tr.mr-sum td.mr-first{background:#e7f6ec}
+@media (prefers-color-scheme:dark){.mr-sheet tr.mr-sum td,.mr-sheet tr.mr-sum td.mr-first{background:rgba(22,163,74,.18)}}
 .ms-card .ms-kpis{gap:6px;margin:6px 0}.ms-card .ms-kpis>div{background:#f4f8f6;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column}.ms-card .ms-kpis>div b{font-size:1rem}.ms-card .ms-kpis>div small{color:var(--muted);font-size:.72rem}
 @media (prefers-color-scheme:dark){.ms-card .ms-kpis>div{background:rgba(255,255,255,.06)}}
 .ms-kpi{border:1px solid var(--line2);border-radius:14px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:start;font:inherit;color:inherit;position:relative;overflow:hidden}
@@ -2836,15 +2838,16 @@ function msMonthly(box,d){
        ${has("tripCost")||has("food")?`<td class="num">${p.tripCost+p.food?n(p.tripCost+p.food):"—"}${p.tripPending?` <small class="mr-warn">⏳ ${p.tripPending} بانتظار الاعتماد</small>`:""}</td>`:""}
        ${has("hours")?`<td class="num">${p.hours||"—"}</td>`:""}${has("achv")?`<td class="num">${p.achv||"—"}</td>`:""}</tr>`}).join("")}
     </tbody></table></div>
-    <div class="mr-two">
+    <div>
      <div><h4 class="mr-h">🕌 الزيارات حسب الجامع</h4>
       <table class="ms-tbl mr-tbl"><thead><tr><th>الجامع</th>${P.filter(p=>p.visits).map(p=>`<th>${esc(p.name)}</th>`).join("")}<th>المجموع</th></tr></thead><tbody>
       ${mosques.map(m=>`<tr><td>${chip(m)}</td>${P.filter(p=>p.visits).map(p=>`<td class="num">${p.byMosque[m]||"—"}</td>`).join("")}<td><div class="mr-att">${bar(M.byMosque[m].visits,maxV,mCol(m))}<b>${M.byMosque[m].visits}</b></div></td></tr>`).join("")}
       </tbody></table></div>
-     <div><h4 class="mr-h">💰 مصروفات الشهر حسب الجامع</h4>
-      <table class="ms-tbl mr-tbl"><tbody>${Object.keys(M.expenses).sort((x,y)=>mosN(x)-mosN(y)).map(m=>`<tr><td>${chip(m)}</td><td><div class="mr-att">${bar(M.expenses[m],maxE,mCol(m))}<b>${n(M.expenses[m])} ৳</b></div></td></tr>`).join("")}
-      <tr class="mr-sum"><td>الإجمالي</td><td><b>${n(M.expTotal)} ৳</b></td></tr>${M.recTotal?`<tr><td>الدفعات المستلمة</td><td><b>${n(M.recTotal)} ৳</b></td></tr>`:""}</tbody></table></div>
     </div>
+    ${M.sheetSummary?`<h4 class="mr-h">📊 حسابات الجوامع <small class="muted" style="font-weight:500">— من ورقة «${esc(M.sheetSummary.sheet)}» مباشرة، كما هي</small></h4>
+     <div class="tscroll"><table class="ms-tbl mr-sheet"><thead><tr>${M.sheetSummary.headers.map((h,i)=>`<th${i?"":` class="mr-first"`}>${esc(h).replace(/\n/g,"<br>")}</th>`).join("")}</tr></thead><tbody>
+     ${M.sheetSummary.rows.map((r,ri)=>`<tr class="${ri===M.sheetSummary.rows.length-1?"mr-sum":""}">${r.map((c,i)=>i?`<td class="num" dir="ltr">${esc(c)}</td>`:`<td class="mr-first">${(()=>{const nm=c.replace(/\s*\d+$/,"");return mosN(nm)?`<span class="mr-chip"><i style="background:${mCol(nm)}"></i>${esc(c)}</span>`:`<b>${esc(c)}</b>`})()}</td>`).join("")}</tr>`).join("")}
+     </tbody></table></div>`:""}
     <h4 class="mr-h">🗓 تقرير كل موظف</h4>
     <div class="mr-legend">${mosques.map(m=>chip(m)).join("")}<span class="mr-chip"><i class="mr-abs"></i>يوم عمل بلا زيارة</span><span class="mr-chip"><i style="background:transparent;border:1px dashed #9aa"></i>جمعة</span></div>
     <div class="mr-people">${P.map(p=>{const pc=pct(p.visitDays,M.workDays),first=new Date(M.month+"-01T12:00:00Z").getUTCDay(),lead=(first+1)%7;
