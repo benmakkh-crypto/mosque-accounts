@@ -684,7 +684,7 @@ svg.chart .dot{stroke:var(--surface);stroke-width:2}
 
 /* ================= مسار GPS AUTO ================= */
 nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.6'/%3E%3C/svg%3E")}
-:root{--ms-green:#16a34a;--ms-red:#dc2626;--ms-orange:#ea580c;--ms-blue:#2563eb;--ms-purple:#7c3aed;--ms-yellow:#d4a106;--ms-brown:#8a4b1c;--ms-gray:#7b8794;--ms-black:#1b1f24}
+:root{--ms-green:#16a34a;--ms-red:#dc2626;--ms-orange:#ea580c;--ms-blue:#2563eb;--ms-purple:#7c3aed;--ms-yellow:#d4a106;--ms-brown:#8a4b1c;--ms-gray:#7b8794;--ms-black:#1b1f24;--ms-darkred:#7f1d1d}
 .ms-hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--r);color:#fff;
   background:linear-gradient(125deg,#06352f,#0b7a62 55%,#0a5560);box-shadow:var(--sh1);position:relative;overflow:hidden}
 .ms-hero::after{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.06)}
@@ -759,6 +759,13 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
     <div class="field"><label for="loginCode" data-t="loginCode"></label><input id="loginCode" type="password" inputmode="numeric" autocomplete="current-password" required></div>
     <div class="err" id="loginErr" hidden></div>
     <button class="btn primary" type="submit" id="loginBtn" data-t="loginBtn"></button>
+    <div id="otpBox" style="display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:14px">
+      <div class="small muted" id="otpHint"></div>
+      <div class="field"><label for="otpEmail" id="otpEmailL"></label><input id="otpEmail" type="email" dir="ltr" autocomplete="email" inputmode="email"></div>
+      <div class="field" id="otpCodeF" hidden><label for="otpCode" id="otpCodeL"></label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6"></div>
+      <div class="err" id="otpErr" hidden></div>
+      <button class="btn" type="button" id="otpBtn"></button>
+    </div>
     <button class="btn installbtn" type="button" id="loginInstall" hidden>📲 <span data-t="installApp"></span></button>
     <div id="apiBox" class="notice info" hidden style="display:flex;flex-direction:column;gap:8px">
       <strong data-t="apiTitle"></strong>
@@ -1135,7 +1142,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if
 $("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const err=$("#loginErr");err.hidden=true;const btn=$("#loginBtn");btn.disabled=true;
   try{const r=await api("login",{code:$("#loginCode").value});S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token)}catch(_){}$("#loginCode").value="";await boot()}
   catch(x){showErr(err,errText(x))}finally{btn.disabled=false}});
-function logout(expired){if(S.token&&!expired)api("logout").catch(()=>{});S.token=null;S.user=null;try{localStorage.removeItem("tok")}catch(_){}
+function logout(expired){if(S.token&&!expired)api("logout").catch(()=>{});S.token=null;S.user=null;clearInterval(S.presTimer);S.presTimer=null;
+  try{localStorage.removeItem("tok");if(!expired)localStorage.removeItem("trust")}catch(_){}
+  if(expired&&!S.reTrust){let tr=null;try{tr=localStorage.getItem("trust")}catch(_){}
+    if(tr){S.reTrust=true;tryTrusted().then(ok=>{S.reTrust=false;if(!ok){$("#appView").hidden=true;$("#loginView").hidden=false}});return}}
   $("#appView").hidden=true;$("#loginView").hidden=false;if(expired)showErr($("#loginErr"),t("no_session"))}
 $("#btnLogout").onclick=()=>logout(false);
 $("#btnRefresh").onclick=async()=>{$("#btnRefresh").disabled=true;try{await loadAll();render();toast(t("refresh")+" ✓")}catch(e){toast(errText(e))}finally{$("#btnRefresh").disabled=false}};
@@ -2486,17 +2496,37 @@ async function doExport(btn){
     try{const r=await fetch(u,{redirect:"follow"});const j=await r.json();if(!j.ok)throw 0;try{localStorage.setItem("apiUrl",u)}catch(_){}m.style.color="var(--ok)";m.textContent=t("apiOk");setTimeout(()=>showApi(false),900)}
     catch(e){m.style.color="var(--bad)";m.textContent=t("apiFail")}};
   try{S.token=localStorage.getItem("tok")}catch(_){}
-  if(S.token){try{await boot();return}catch(_){}}
+  if(S.token){try{await boot();if(S.user&&!$("#appView").hidden)return}catch(_){}}
+  if(await tryTrusted())return;
   $("#loginView").hidden=false;
 })();
 
+/* ============================ الدخول بالبريد برمز تحقق (مرة واحدة لكل جهاز) ============================ */
+const OT={ar:{hint:"أو ادخل بإيميلك: نرسل لك رمز تحقق مرة واحدة فقط، ثم يتذكّر البرنامج هذا الجهاز.",email:"البريد الإلكتروني",code:"رمز التحقق (6 أرقام)",send:"أرسل رمز التحقق",verify:"تأكيد الرمز والدخول",sent:"إذا كان البريد مسجّلاً فقد أُرسل إليه رمز. افحص البريد (والرسائل غير المرغوبة).",wait:"انتظر دقيقة قبل طلب رمز جديد.",wrong:"الرمز غير صحيح.",exp:"انتهت صلاحية الرمز، اطلب رمزاً جديداً."},
+ en:{hint:"Or sign in with your email: we send a code once, then this device is remembered.",email:"Email",code:"Verification code (6 digits)",send:"Send code",verify:"Verify & sign in",sent:"If the email is registered, a code was sent. Check your inbox (and spam).",wait:"Wait a minute before requesting a new code.",wrong:"Wrong code.",exp:"The code expired, request a new one."},
+ bn:{hint:"অথবা ইমেইল দিয়ে প্রবেশ করুন: একবার কোড পাঠানো হবে, এরপর এই ডিভাইস মনে রাখা হবে।",email:"ইমেইল",code:"যাচাই কোড (৬ সংখ্যা)",send:"কোড পাঠান",verify:"কোড নিশ্চিত করে প্রবেশ",sent:"ইমেইল নিবন্ধিত থাকলে কোড পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম) দেখুন।",wait:"নতুন কোডের আগে এক মিনিট অপেক্ষা করুন।",wrong:"কোড ভুল।",exp:"কোডের মেয়াদ শেষ, নতুন কোড চান।"}};
+const ot=k=>(OT[LANG]||OT.ar)[k];
+function otpDraw(){if(!$("#otpBox"))return;$("#otpHint").textContent=ot("hint");$("#otpEmailL").textContent=ot("email");$("#otpCodeL").textContent=ot("code");$("#otpBtn").textContent=$("#otpCodeF").hidden?ot("send"):ot("verify")}
+document.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(otpDraw,0)});
+otpDraw();
+$("#otpBtn").onclick=async()=>{const b=$("#otpBtn"),er=$("#otpErr");er.hidden=true;b.disabled=true;const email=$("#otpEmail").value.trim();
+  try{
+    if($("#otpCodeF").hidden){await api("otpSend",{email,lang:LANG});$("#otpCodeF").hidden=false;er.hidden=false;er.style.color="var(--ok)";er.textContent=ot("sent");$("#otpCode").focus()}
+    else{const r=await api("otpVerify",{email,code:$("#otpCode").value.trim(),device:navigator.userAgent.slice(0,120)});
+      S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token);localStorage.setItem("trust",r.trust)}catch(_){}$("#otpCode").value="";$("#otpCodeF").hidden=true;await boot()}
+  }catch(x){er.hidden=false;er.style.color="";er.textContent=x.message==="otp_wait"?ot("wait"):x.message==="otp_wrong"?ot("wrong"):x.message==="otp_expired"?ot("exp"):errText(x)}
+  finally{b.disabled=false;otpDraw()}};
+async function tryTrusted(){let tr=null;try{tr=localStorage.getItem("trust")}catch(_){}if(!tr)return false;
+  try{const r=await api("loginTrusted",{trust:tr});S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token)}catch(_){}await boot();return true}
+  catch(e){if(e.code==="no_session"){try{localStorage.removeItem("trust")}catch(_){}}return false}}
+
 /* ============================ مسار GPS AUTO — لوحة الإدارة ============================ */
-const MS_C={green:"var(--ms-green)",red:"var(--ms-red)",orange:"var(--ms-orange)",blue:"var(--ms-blue)",purple:"var(--ms-purple)",yellow:"var(--ms-yellow)",brown:"var(--ms-brown)",gray:"var(--ms-gray)",black:"var(--ms-black)"};
-const MS_EMO={green:"🟢",red:"🔴",orange:"🟠",blue:"🔵",purple:"🟣",yellow:"🟡",brown:"🟤",gray:"⚪",black:"⚫"};
+const MS_C={green:"var(--ms-green)",red:"var(--ms-red)",orange:"var(--ms-orange)",blue:"var(--ms-blue)",purple:"var(--ms-purple)",yellow:"var(--ms-yellow)",brown:"var(--ms-brown)",gray:"var(--ms-gray)",black:"var(--ms-black)",darkred:"var(--ms-darkred)"};
+const MS_EMO={green:"🟢",red:"🔴",orange:"🟠",blue:"🔵",purple:"🟣",yellow:"🟡",brown:"🟤",gray:"⚪",black:"⚫",darkred:"🟥"};
 const MS_TXT={
  ar:{title:"مسار — الحضور والمهام الميدانية",sub:"حضور وانصراف تلقائي عند مقرات العمل المعتمدة فقط · بلا تتبّع مستمر",live:"تحديث تلقائي كل دقيقة",
   s_board:"لوحة اليوم",s_tl:"سجل اليوم",s_achv:"الإنجازات والموقع",s_sites:"المقرات والمهام",s_leaves:"الإجازات والاستئذان",s_rep:"التقارير",s_dev:"الأجهزة",s_set:"الإعدادات",
-  k_total:"إجمالي الموظفين",k_present:"الحاضرون",k_left:"المنصرفون",k_late:"المتأخرون",k_absent:"لم يسجّلوا بعد",k_field:"في مهام ميدانية",k_leave:"في إجازة/استئذان",k_stale:"بيانات قديمة",k_inactive:"غير نشط",
+  k_total:"إجمالي الموظفين",k_present:"الحاضرون",k_left:"المنصرفون",k_late:"المتأخرون",k_absent:"لم يسجّلوا بعد",k_field:"في مهام ميدانية",k_leave:"في إجازة/استئذان",k_stale:"بيانات قديمة",k_inactive:"غير نشط",k_away:"بعيدون عن المواقع",
   lastEv:"آخر حدث",src:"المصدر",site:"المقر",firstIn:"أول حضور",hours:"ساعات اليوم",device:"الجهاز",noDev:"لا يوجد جهاز مسجّل",never:"لا توجد أحداث",
   caveat:"الحالة مبنية على آخر حدث مسجّل ووقته — وليست دليلاً على مكان الموظف الآن.",enter:"دخول",exit:"خروج",lateBy:"متأخر {n} د",
   addSite:"إضافة مقر",suggest:"اقتراحات من الجوامع والمشاريع",name:"الاسم",kind:"النوع",radius:"نصف القطر (م)",coords:"الإحداثيات",assignees:"المكلَّفون",period:"الفترة",active:"نشط",
@@ -2512,7 +2542,7 @@ const MS_TXT={
   appGuide:"دليل التطبيق",filterAll:"عرض الكل",dowN:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]},
  en:{title:"Masar — attendance & field tasks",sub:"Automatic check-in/out at approved sites only · no continuous tracking",live:"Auto-refresh every minute",
   s_board:"Today",s_tl:"Today's log",s_achv:"Achievements & location",s_sites:"Sites & tasks",s_leaves:"Leave & permissions",s_rep:"Reports",s_dev:"Devices",s_set:"Settings",
-  k_total:"Employees",k_present:"Present",k_left:"Left",k_late:"Late",k_absent:"Not checked in",k_field:"On field tasks",k_leave:"On leave",k_stale:"Stale data",k_inactive:"Inactive",
+  k_total:"Employees",k_present:"Present",k_left:"Left",k_late:"Late",k_absent:"Not checked in",k_field:"On field tasks",k_leave:"On leave",k_stale:"Stale data",k_inactive:"Inactive",k_away:"Away from sites",
   lastEv:"Last event",src:"Source",site:"Site",firstIn:"First in",hours:"Hours today",device:"Device",noDev:"No device registered",never:"No events",
   caveat:"Status reflects the last recorded event and its time — not proof of where the employee is now.",enter:"Enter",exit:"Exit",lateBy:"{n} min late",
   addSite:"Add site",suggest:"Suggestions from mosques & projects",name:"Name",kind:"Type",radius:"Radius (m)",coords:"Coordinates",assignees:"Assigned",period:"Period",active:"Active",
@@ -2561,9 +2591,9 @@ function vMasar(v){
 
 function msBoard(B,d){
   const K=d.kpi,f=S.msF||"";
-  const kp=[["total","",""],["present","green","present,late"],["left","red","left"],["late","yellow","late"],["absent","orange","absent"],["field","purple","arrived,field"],["leave","brown","leave"],["stale","gray","stale"],["inactive","black","inactive"]];
+  const kp=[["total","",""],["present","green","present,late,onsite"],["left","yellow","left,leftsite"],["late","yellow","late"],["absent","orange","absent,away"],["field","purple","arrived,field"],["leave","brown","leave"],["stale","gray","stale"],["inactive","black","inactive"],["away","darkred","away"]];
   const rows=(d.rows||[]).filter(r=>!f||f.split(",").includes(r.state)).sort((a,b)=>(a.state==="inactive")-(b.state==="inactive")||String(a.name).localeCompare(String(b.name),"ar"));
-  const order=["green","red","orange","blue","purple","yellow","brown","gray","black"],lab={};Object.values(d.states||{}).forEach(s=>{if(!lab[s.color])lab[s.color]=s.label});
+  const order=["green","yellow","darkred","red","orange","blue","purple","brown","gray","black"],lab={};Object.values(d.states||{}).forEach(s=>{if(!lab[s.color])lab[s.color]=s.label});
   B.innerHTML=`<div class="ms-kpis">${kp.map(([k,c,fl])=>`<button type="button" class="ms-kpi" data-f="${fl}" aria-pressed="${f===fl&&!!fl}" style="--c:${c?MS_C[c]:"var(--ink)"}"><b>${K[k]??0}</b><span>${mt("k_"+k)}</span></button>`).join("")}</div>
   <div class="ms-legend">${order.map(c=>`<span>${msDot(c)}${esc(lab[c]||"")}</span>`).join("")}</div>
   ${f?`<p><button class="btn small" type="button" id="msAll">${mt("filterAll")}</button></p>`:""}
@@ -2743,10 +2773,38 @@ function msSettings(B,d){
 }
 
 /* ============================ بوابة الحضور بالموقع + إنجازات اليوم ============================ */
+const GT={
+ ar:{title:"حضور اليوم",lockT:"لا يُفتح البرنامج إلا بتفعيل الموقع",lockB:"يُؤخذ موقعك عند الدخول، وكل 5 دقائق ما دام البرنامج مفتوحاً، وعند الانصراف، ويُقارن بمواقع العمل المعتمدة. يتغيّر لونك: أخضر داخل الموقع، أصفر بعد مغادرته، أحمر داكن إذا كنت بعيداً.",
+  btnIn:"تفعيل الموقع وتسجيل الحضور",btnRe:"تحديث موقعي",btnOut:"تسجيل الانصراف",achv:"إنجازات اليوم",what:"ما الذي أنجزته اليوم؟",ph:"مثال: متابعة صبّ سقف الطابق الأول، استلام 40 كيس إسمنت…",cost:"التكلفة (৳)",pur:"المشتريات (إن وُجدت)",item:"الصنف",amt:"المبلغ ৳",addP:"+ صنف",save:"حفظ الإنجازات",cont:"متابعة إلى البرنامج",close:"إغلاق",need:"فعّل الموقع للمتابعة",
+  onsite:"أنت في موقع العمل",left:"غادرت موقع العمل",away:"أنت بعيد عن مواقع العمل",nearest:"أقرب موقع",dist:"المسافة",since:"منذ",go:"توجّه إلى موقع العمل، واكتب إنجازات اليوم مع التكلفة والمشتريات.",out:"سُجّل انصرافك",
+  denied:"الموقع مرفوض",deniedB:"افتح إعدادات المتصفح ← أذونات الموقع ← اسمح لهذا الموقع، ثم أعد المحاولة. على iPhone: الإعدادات ← الخصوصية ← خدمات الموقع ← Safari ← أثناء الاستخدام.",fail:"تعذّر تحديد الموقع",failB:"تأكد أن GPS مفعّل وأعد المحاولة.",saved:"حُفظت إنجازات اليوم ✓",needTxt:"اكتب الإنجازات أولاً",locating:"… جارٍ تحديد الموقع",last:"آخر تحديث",outside:"خارج المواقع",km:"كم",m:"م",total:"المجموع"},
+ en:{title:"Today's attendance",lockT:"The program opens only with location turned on",lockB:"Your location is taken when you sign in, every 5 minutes while the program is open, and when you check out, and compared with the approved work sites. Your colour changes: green at the site, yellow after leaving it, dark red when far away.",
+  btnIn:"Turn on location & check in",btnRe:"Update my location",btnOut:"Check out",achv:"Today's achievements",what:"What did you get done today?",ph:"e.g. Supervised the first-floor roof casting, received 40 bags of cement…",cost:"Cost (৳)",pur:"Purchases (if any)",item:"Item",amt:"Amount ৳",addP:"+ item",save:"Save achievements",cont:"Continue to the program",close:"Close",need:"Turn on location to continue",
+  onsite:"You are at the work site",left:"You left the work site",away:"You are away from the work sites",nearest:"Nearest site",dist:"Distance",since:"since",go:"Go to the work site, then write today's achievements with the cost and purchases.",out:"Checked out",
+  denied:"Location blocked",deniedB:"Open browser settings → Site permissions → Location → allow this site, then try again. On iPhone: Settings → Privacy → Location Services → Safari → While Using.",fail:"Could not get your location",failB:"Make sure GPS is on and try again.",saved:"Today's achievements saved ✓",needTxt:"Write your achievements first",locating:"… locating",last:"Last update",outside:"Outside sites",km:"km",m:"m",total:"Total"},
+ bn:{title:"আজকের উপস্থিতি",lockT:"লোকেশন চালু না করলে প্রোগ্রাম খুলবে না",lockB:"প্রবেশের সময়, প্রোগ্রাম খোলা থাকলে প্রতি ৫ মিনিটে এবং প্রস্থানের সময় আপনার লোকেশন নেওয়া হয় এবং অনুমোদিত কর্মস্থলের সাথে মেলানো হয়। আপনার রং বদলায়: কর্মস্থলে সবুজ, বের হলে হলুদ, দূরে থাকলে গাঢ় লাল।",
+  btnIn:"লোকেশন চালু করে উপস্থিতি দিন",btnRe:"আমার লোকেশন হালনাগাদ",btnOut:"প্রস্থান",achv:"আজকের কাজ",what:"আজ কী কী কাজ করেছেন?",ph:"যেমন: দোতলার ছাদ ঢালাই তদারকি, ৪০ বস্তা সিমেন্ট গ্রহণ…",cost:"খরচ (৳)",pur:"কেনাকাটা (যদি থাকে)",item:"পণ্য",amt:"টাকা ৳",addP:"+ পণ্য",save:"কাজ সংরক্ষণ",cont:"প্রোগ্রামে যান",close:"বন্ধ",need:"চালিয়ে যেতে লোকেশন চালু করুন",
+  onsite:"আপনি কর্মস্থলে আছেন",left:"আপনি কর্মস্থল ছেড়েছেন",away:"আপনি কর্মস্থল থেকে দূরে",nearest:"নিকটতম কর্মস্থল",dist:"দূরত্ব",since:"থেকে",go:"কর্মস্থলে যান, তারপর আজকের কাজ, খরচ ও কেনাকাটা লিখুন।",out:"প্রস্থান রেকর্ড হয়েছে",
+  denied:"লোকেশন বন্ধ",deniedB:"ব্রাউজারের সেটিংস → সাইট অনুমতি → লোকেশন → এই সাইটকে অনুমতি দিন, তারপর আবার চেষ্টা করুন। iPhone-এ: Settings → Privacy → Location Services → Safari → While Using।",fail:"লোকেশন পাওয়া যায়নি",failB:"GPS চালু আছে কিনা দেখে আবার চেষ্টা করুন।",saved:"আজকের কাজ সংরক্ষিত ✓",needTxt:"আগে কাজের বিবরণ লিখুন",locating:"… লোকেশন খোঁজা হচ্ছে",last:"সর্বশেষ",outside:"কর্মস্থলের বাইরে",km:"কিমি",m:"মি",total:"মোট"}};
+const gt=k=>(GT[LANG]||GT.ar)[k]??GT.ar[k];
+const gDist=d=>d==null||d===""?"—":d>=1000?(d/1000).toFixed(1)+" "+gt("km"):d+" "+gt("m");
+const G_COL={onsite:"var(--ms-green)",leftsite:"var(--ms-yellow)",away:"var(--ms-darkred)"};
 async function msGateInit(){
   try{S.gate=await api("attGate")}catch(_){S.gate=null;return}
   const b=$("#btnPresence");if(b)b.hidden=!S.gate.tracked;
-  if(S.gate.tracked&&!S.gate.checkins.some(c=>c.kind==="in"))msGateOpen(true);
+  if(!S.gate.tracked)return;
+  if(!S.gate.checkins.some(c=>c.kind==="in"))msGateOpen(true);
+  clearInterval(S.presTimer);S.presTimer=setInterval(msPresenceTick,(S.gate.autoMin||5)*60000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.gate&&S.gate.tracked&&Date.now()-(S.presAt||0)>120000)msPresenceTick()});
+  msPresenceBtn();
+}
+function msPresenceBtn(){const b=$("#btnPresence");if(!b||!S.gate)return;const st=S.presState||(S.gate.my&&S.gate.my.status&&({onsite:"onsite",leftsite:"leftsite",away:"away"})[S.gate.my.status.state]);
+  b.innerHTML=`<span class="ms-dot" style="--c:${G_COL[st]||"var(--ms-gray)"}"></span> ${LANG==="en"?"My attendance":LANG==="bn"?"আমার উপস্থিতি":"حضوري"}`}
+async function msPresenceTick(){
+  if(document.hidden||!S.gate||!S.gate.tracked||!S.token)return;
+  try{if(navigator.permissions){const p=await navigator.permissions.query({name:"geolocation"});if(p.state!=="granted")return}}catch(_){}
+  try{const loc=await msGeo();const r=await api("attPresence",{loc});S.presAt=Date.now();S.presState=r.state;S.presLast=r;if(r.gate)S.gate=r.gate;msPresenceBtn();
+    if(r.changed){toast(r.state==="onsite"?`🟢 ${gt("onsite")}: ${r.site.name}`:r.state==="leftsite"?`🟡 ${gt("left")}`:`🔴 ${gt("away")}`);if($("#dlgGate")&&$("#dlgGate").open)msGateDraw()}}catch(_){}
 }
 function msGeo(){return new Promise((ok,no)=>{if(!navigator.geolocation){no({code:"nogeo"});return}
   navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),e=>no({code:e.code===1?"denied":"failed",message:e.message}),{enableHighAccuracy:true,timeout:20000,maximumAge:0})})}
@@ -2755,42 +2813,46 @@ function msGateOpen(blocking){
     dl.addEventListener("cancel",e=>{if(dl.dataset.block==="1")e.preventDefault()})}
   dl.dataset.block=blocking?"1":"";msGateDraw();if(!dl.open)dl.showModal();
 }
+function msGateMsg(r){const st=r.state,c=G_COL[st];
+  if(st==="onsite")return{c,t:`🟢 ${gt("onsite")}: ${esc(r.site.name)}`,d:`${gt("dist")}: ${gDist(r.distance)}`};
+  return{c,t:st==="leftsite"?`🟡 ${gt("left")}`:`🔴 ${gt("away")}`,d:r.site?`${gt("nearest")}: ${esc(r.site.name)} — ${gDist(r.distance)}. ${gt("go")}`:gt("go")}}
 function msGateDraw(msg){
-  const dl=$("#dlgGate"),G=S.gate||{},ins=(G.checkins||[]).filter(c=>c.kind==="in"),last=(G.checkins||[]).slice(-1)[0],done=ins.length>0,block=dl.dataset.block==="1"&&!done;
-  const st=G.my&&G.my.status;
-  dl.innerHTML=`<form novalidate onsubmit="return false"><h2>📍 حضور اليوم — ${esc(G.day||"")}</h2>
-   <div class="ms-priv" style="margin:0"><span style="font-size:1.3rem">🔒</span><div><b>لا يُفتح البرنامج إلا بتفعيل الموقع</b>يُؤخذ موقعك مرة واحدة عند الدخول ومرة عند الانصراف فقط، ويُقارن بمقرات العمل المعتمدة لتسجيل حضورك وساعات وجودك. لا يوجد تتبّع مستمر.</div></div>
-   ${msg?`<div class="ms-card" style="--c:${msg.c}"><b>${msg.t}</b>${msg.d?`<div class="small muted">${msg.d}</div>`:""}</div>`:""}
-   ${last?`<p class="small" style="margin:0">آخر تسجيل: ${last.kind==="out"?"انصراف":"دخول"} · ${msTime(last.at)} · ${last.inside?`<b style="color:var(--ms-green)">داخل ${esc(last.siteName)}</b>`:`<b style="color:var(--ms-orange)">خارج النطاق</b> — أقرب مقر ${esc(last.siteName||"—")} على بعد ${last.distance>=1000?(last.distance/1000).toFixed(1)+" كم":(last.distance??"?")+" م"}`}</p>`:""}
-   ${st?`<p class="small" style="margin:0">${msStateTag(st)} ${st.hours?` · ساعات اليوم: ${st.hours}`:""}</p>`:""}
+  const dl=$("#dlgGate");if(!dl)return;const G=S.gate||{},ins=(G.checkins||[]).filter(c=>c.kind==="in"),done=ins.length>0,block=dl.dataset.block==="1"&&!done;
+  const st=G.my&&G.my.status,ps=st&&G_COL[st.state]?st:null;
+  dl.dir=LANG==="ar"?"rtl":"ltr";
+  dl.innerHTML=`<form novalidate onsubmit="return false"><h2>📍 ${gt("title")} — ${esc(G.day||"")}</h2>
+   <div class="ms-priv" style="margin:0"><span style="font-size:1.3rem">🔒</span><div><b>${gt("lockT")}</b>${gt("lockB")}</div></div>
+   ${msg?`<div class="ms-card" style="--c:${msg.c}"><b>${msg.t}</b>${msg.d?`<div class="small muted">${msg.d}</div>`:""}</div>`
+     :ps?`<div class="ms-card" style="--c:${G_COL[ps.state]}"><b>${({onsite:"🟢 "+gt("onsite"),leftsite:"🟡 "+gt("left"),away:"🔴 "+gt("away")})[ps.state]}${ps.presence&&ps.presence.siteName?` — ${esc(ps.presence.siteName)}`:""}</b>
+       <div class="small muted">${ps.presence?`${gt("dist")}: ${gDist(ps.presence.distance)} · ${gt("last")}: ${msTime(ps.presence.at)}`:""}${ps.hours?` · ${ps.hours} h`:""}</div></div>`:""}
    <div style="display:flex;gap:8px;flex-wrap:wrap">
-     <button class="btn primary" type="button" id="gIn">📍 ${done?"تحديث موقعي / تسجيل الحضور":"تفعيل الموقع وتسجيل الحضور"}</button>
-     ${done?`<button class="btn" type="button" id="gOut">↩︎ تسجيل الانصراف</button>`:""}
+     <button class="btn primary" type="button" id="gIn">📍 ${done?gt("btnRe"):gt("btnIn")}</button>
+     ${done?`<button class="btn" type="button" id="gOut">↩︎ ${gt("btnOut")}</button>`:""}
    </div>
-   ${done?`<section class="panel" style="padding:14px;display:flex;flex-direction:column;gap:10px"><h3 class="sec-h" style="font-size:1rem">إنجازات اليوم</h3>
-     ${(G.achv||[]).map(a=>`<div class="small" style="border:1px dashed var(--line);border-radius:10px;padding:8px"><b>${msTime(a.createdAt)}</b> · ${esc(a.siteName||"خارج المقرات")}<div style="white-space:pre-wrap">${esc(a.text)}</div>${+a.cost?`<div>التكلفة: ${(+a.cost).toLocaleString("en")} ৳</div>`:""}${(a.purchases||[]).length?`<div>المشتريات: ${(a.purchases||[]).map(p=>esc(p.item)+(+p.amount?` (${(+p.amount).toLocaleString("en")} ৳)`:"")).join("، ")}</div>`:""}</div>`).join("")}
-     <div class="field"><label>ما الذي أنجزته اليوم؟</label><textarea id="gTxt" rows="3" placeholder="مثال: متابعة صبّ سقف الطابق الأول في جامع الرحمن، استلام 40 كيس إسمنت…"></textarea></div>
-     <div class="fgrid"><div class="field"><label>التكلفة (৳)</label><input id="gCost" inputmode="decimal" dir="ltr" placeholder="0"></div><div></div></div>
-     <div class="field"><label>المشتريات (إن وُجدت)</label><div id="gPur" style="display:flex;flex-direction:column;gap:6px"></div>
-       <button class="btn small" type="button" id="gAddP" style="align-self:flex-start">+ صنف</button></div>
+   ${done?`<section class="panel" style="padding:14px;display:flex;flex-direction:column;gap:10px"><h3 class="sec-h" style="font-size:1rem">${gt("achv")}</h3>
+     ${(G.achv||[]).map(a=>`<div class="small" style="border:1px dashed var(--line);border-radius:10px;padding:8px"><b>${msTime(a.createdAt)}</b> · ${esc(a.siteName||gt("outside"))}<div style="white-space:pre-wrap">${esc(a.text)}</div>${+a.cost?`<div>${gt("cost")}: ${(+a.cost).toLocaleString("en")}</div>`:""}${(a.purchases||[]).length?`<div>${gt("pur")}: ${(a.purchases||[]).map(p=>esc(p.item)+(+p.amount?` (${(+p.amount).toLocaleString("en")} ৳)`:"")).join("، ")}</div>`:""}</div>`).join("")}
+     <div class="field"><label>${gt("what")}</label><textarea id="gTxt" rows="3" placeholder="${esc(gt("ph"))}"></textarea></div>
+     <div class="fgrid"><div class="field"><label>${gt("cost")}</label><input id="gCost" inputmode="decimal" dir="ltr" placeholder="0"></div><div></div></div>
+     <div class="field"><label>${gt("pur")}</label><div id="gPur" style="display:flex;flex-direction:column;gap:6px"></div>
+       <button class="btn small" type="button" id="gAddP" style="align-self:flex-start">${gt("addP")}</button></div>
      <div class="err" id="gErr" hidden></div>
-     <button class="btn primary" type="button" id="gSave">حفظ الإنجازات</button></section>`:""}
-   <div class="actions"><div></div><div class="r">${block?`<span class="small muted">فعّل الموقع للمتابعة</span>`:`<button class="btn" type="button" id="gClose">${done?"متابعة إلى البرنامج":"إغلاق"}</button>`}</div></div></form>`;
-  const addP=()=>{const r=document.createElement("div");r.style.cssText="display:flex;gap:6px";r.innerHTML=`<input placeholder="الصنف" style="flex:2"><input placeholder="المبلغ ৳" inputmode="decimal" dir="ltr" style="flex:1"><button class="btn small" type="button">✕</button>`;r.querySelector("button").onclick=()=>r.remove();$("#gPur").appendChild(r)};
+     <button class="btn primary" type="button" id="gSave">${gt("save")}</button></section>`:""}
+   <div class="actions"><div class="lang" data-lang-switch></div><div class="r">${block?`<span class="small muted">${gt("need")}</span>`:`<button class="btn" type="button" id="gClose">${done?gt("cont"):gt("close")}</button>`}</div></div></form>`;
+  dl.querySelectorAll("[data-lang-switch]").forEach(w=>w.innerHTML=[["ar","عربي"],["en","EN"],["bn","বাংলা"]].map(([k,l])=>`<button type="button" data-glang="${k}" aria-pressed="${LANG===k}">${l}</button>`).join(""));
+  dl.querySelectorAll("[data-glang]").forEach(b=>b.onclick=()=>{LANG=b.dataset.glang;try{localStorage.setItem("lang",LANG)}catch(_){}renderLang();renderShell();render();msPresenceBtn();msGateDraw()});
+  const addP=()=>{const r=document.createElement("div");r.style.cssText="display:flex;gap:6px";r.innerHTML=`<input placeholder="${esc(gt("item"))}" style="flex:2"><input placeholder="${esc(gt("amt"))}" inputmode="decimal" dir="ltr" style="flex:1"><button class="btn small" type="button">✕</button>`;r.querySelector("button").onclick=()=>r.remove();$("#gPur").appendChild(r)};
   if($("#gAddP")){$("#gAddP").onclick=addP;addP()}
-  const run=async(kind,btn)=>{btn.disabled=true;btn.textContent="… جارٍ تحديد الموقع";
-    try{const loc=await msGeo();const r=await api(kind==="out"?"attCheckout":"attCheckin",{loc});S.gate=r.gate;
-      msGateDraw(kind==="out"?{c:"var(--ms-red)",t:"سُجّل انصرافك",d:r.inside?`من ${esc(r.site.name)}`:"أنت خارج النطاق، وسُجّل الانصراف من آخر مقر دخلته."}
-        :r.inside?{c:"var(--ms-green)",t:`سُجّل حضورك في ${esc(r.site.name)}`,d:`المسافة عن المركز ${r.distance} م`}
-        :{c:"var(--ms-orange)",t:"أنت خارج نطاق المقرات",d:r.site?`أقرب مقر: ${esc(r.site.name)} على بعد ${r.distance>=1000?(r.distance/1000).toFixed(1)+" كم":r.distance+" م"}. توجّه إلى موقع العمل، واكتب إنجازات اليوم مع التكلفة والمشتريات.`:"لا توجد مقرات مخصّصة لك."})}
-    catch(e){msGateDraw({c:"var(--ms-red)",t:e.code==="denied"?"الموقع مرفوض":"تعذّر تحديد الموقع",
-      d:e.code==="denied"?"افتح إعدادات المتصفح ← أذونات الموقع ← اسمح لهذا الموقع، ثم أعد المحاولة. على iPhone: الإعدادات ← الخصوصية ← خدمات الموقع ← Safari ← أثناء الاستخدام.":(e.code==="nogeo"?"هذا المتصفح لا يدعم تحديد الموقع.":"تأكد أن GPS مفعّل وأعد المحاولة. "+esc(e.message||errText(e)))})}};
+  const run=async(kind,btn)=>{btn.disabled=true;btn.textContent=gt("locating");
+    try{const loc=await msGeo();const r=await api(kind==="out"?"attCheckout":"attCheckin",{loc});S.gate=r.gate;S.presState=r.state;S.presAt=Date.now();msPresenceBtn();
+      if(kind==="in"&&!S.presTimer)S.presTimer=setInterval(msPresenceTick,(S.gate.autoMin||5)*60000);
+      msGateDraw(kind==="out"?{c:G_COL[r.state],t:`↩︎ ${gt("out")}`,d:r.site?`${gt("nearest")}: ${esc(r.site.name)} — ${gDist(r.distance)}`:""}:msGateMsg(r))}
+    catch(e){msGateDraw({c:"var(--ms-red)",t:e.code==="denied"?gt("denied"):gt("fail"),d:e.code==="denied"?gt("deniedB"):gt("failB")+" "+esc(e.message||errText(e))})}};
   $("#gIn").onclick=e=>run("in",e.currentTarget);$("#gOut")&&($("#gOut").onclick=e=>run("out",e.currentTarget));
   $("#gClose")&&($("#gClose").onclick=()=>dl.close());
   $("#gSave")&&($("#gSave").onclick=async e=>{const b=e.currentTarget;b.disabled=true;
     try{const purchases=[...$("#gPur").children].map(r=>{const i=r.querySelectorAll("input");return{item:i[0].value.trim(),amount:i[1].value}}).filter(p=>p.item);
-      const r=await api("attAchv",{achv:{text:$("#gTxt").value,cost:$("#gCost").value,purchases}});S.gate=r.gate;msGateDraw({c:"var(--ms-green)",t:"حُفظت إنجازات اليوم ✓"})}
-    catch(x){showErr($("#gErr"),x.message==="achv_required"?"اكتب الإنجازات أولاً":errText(x));b.disabled=false}});
+      const r=await api("attAchv",{achv:{text:$("#gTxt").value,cost:$("#gCost").value,purchases}});S.gate=r.gate;msGateDraw({c:"var(--ms-green)",t:gt("saved")})}
+    catch(x){showErr($("#gErr"),x.message==="achv_required"?gt("needTxt"):errText(x));b.disabled=false}});
 }
 
 </script>
