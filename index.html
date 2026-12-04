@@ -1174,6 +1174,7 @@ function showSnap(sn){
 async function boot(){
   $("#loginView").hidden=true;$("#appView").hidden=false;
   if(!S.fromSnap)$("#view").innerHTML=`<div class="panel empty">${t("loading")}</div>`;
+  try{const sn=S.user||null;if(!sn||PG("masar","v"))msLoad(true).then(()=>{if(S.tab==="masar"&&!document.querySelector("dialog[open]"))vMasar($("#view"))}).catch(()=>{})}catch(_){}
   try{await loadAll()}catch(e){if(e.code!=="no_session"&&!S.fromSnap)$("#view").innerHTML=`<div class="panel empty">${esc(errText(e))}</div>`;return}
   S.fromSnap=false;
   const tabs=allowedTabs();if(!S.tab||!tabs.includes(S.tab))S.tab=tabs[0];
@@ -2566,7 +2567,7 @@ const MS_TXT={
   run:"عرض التقرير",csv:"تصدير CSV",present:"حضور",late:"تأخير",absent:"غياب",leave:"إجازة",field:"ميداني",workDays:"أيام العمل",
   revoke:"إلغاء الجهاز",platform:"النظام",lastSeen:"آخر اتصال",consent:"الموافقة",appVer:"الإصدار",revoked:"ملغى",
   workStart:"بداية الدوام",workEnd:"نهاية الدوام",grace:"سماحية التأخير (د)",stale:"تُعدّ البيانات قديمة بعد (ساعة)",fresh:"«وصل للمهمة» ثم «قيد التنفيذ» بعد (د)",weekend:"العطلة الأسبوعية",tz:"المنطقة الزمنية",
-  privT:"الخصوصية بالتصميم",privB:"يُسجَّل موقع الموظف عند دخوله البرنامج، وكل 5 دقائق ما دام البرنامج مفتوحاً، وعند الانصراف. يظهر ذلك للموظف في نافذة «حضور اليوم»، ولا يُسجَّل شيء والبرنامج مغلق.",
+  loadingMs:"جاري تحميل الحضور…",privT:"الخصوصية بالتصميم",privB:"يُسجَّل موقع الموظف عند دخوله البرنامج، وكل 5 دقائق ما دام البرنامج مفتوحاً، وعند الانصراف. يظهر ذلك للموظف في نافذة «حضور اليوم»، ولا يُسجَّل شيء والبرنامج مغلق.",
   saved:"تم الحفظ",noSites:"لا توجد مقرات بعد — أضف أول مقر أو استخدم الاقتراحات.",needCoords:"أكمل الإحداثيات ثم احفظ",confirmDel:"حذف هذا المقر؟",confirmRev:"إلغاء هذا الجهاز؟ سيحتاج الموظف لتسجيل الدخول من جديد في التطبيق.",
   appGuide:"دليل التطبيق",filterAll:"عرض الكل",dowN:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]},
  en:{title:"Masar — attendance & field tasks",sub:"Attendance, locations and movements of the mosque staff",live:"Auto-refresh every minute",
@@ -2582,7 +2583,7 @@ const MS_TXT={
   run:"Run report",csv:"Export CSV",present:"Present",late:"Late",absent:"Absent",leave:"Leave",field:"Field",workDays:"Work days",
   revoke:"Revoke device",platform:"Platform",lastSeen:"Last seen",consent:"Consent",appVer:"Version",revoked:"Revoked",
   workStart:"Work starts",workEnd:"Work ends",grace:"Late grace (min)",stale:"Data is stale after (h)",fresh:"\"Arrived\" becomes \"in progress\" after (min)",weekend:"Weekend",tz:"Time zone",
-  privT:"Privacy by design",privB:"An employee's location is recorded at sign-in, every 5 minutes while the program is open, and at check-out. Employees are told this in the “Today's attendance” window; nothing is recorded while the program is closed.",
+  loadingMs:"Loading attendance…",privT:"Privacy by design",privB:"An employee's location is recorded at sign-in, every 5 minutes while the program is open, and at check-out. Employees are told this in the “Today's attendance” window; nothing is recorded while the program is closed.",
   saved:"Saved",noSites:"No sites yet — add one or use the suggestions.",needCoords:"Complete the coordinates, then save",confirmDel:"Delete this site?",confirmRev:"Revoke this device? The employee will need to sign in again in the app.",
   appGuide:"App guide",filterAll:"Show all",dowN:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]}};
 const mt=k=>((MS_TXT[LANG]||MS_TXT.en)[k]??MS_TXT.ar[k]??k);
@@ -2604,7 +2605,7 @@ function msTick(){clearTimeout(S.msTimer);S.msTimer=setTimeout(async()=>{if(S.ta
 
 function vMasar(v){
   if(!S.ms){try{const c=JSON.parse(localStorage.getItem("msnap")||"null");if(c&&c.ms){S.ms=c.ms;S.msAt=c.at}}catch(_){}}
-  if(!S.ms){v.innerHTML=`<div class="panel empty">${S.msErr?esc(S.msErr):t("loading")}</div>`;if(!S.msErr&&!S.msP)msLoad(true).then(()=>{if(S.tab==="masar")vMasar($("#view"))});return}
+  if(!S.ms){v.innerHTML=`<div class="panel empty">${S.msErr?esc(S.msErr):"⏳ "+mt("loadingMs")}</div>`;if(!S.msErr&&!S.msP)msLoad(true).then(()=>{if(S.tab==="masar")vMasar($("#view"))});return}
   if(Date.now()-(S.msAt||0)>45000&&!S.msP)msLoad(true).then(()=>{if(S.tab==="masar"&&!document.querySelector("dialog[open]"))vMasar($("#view"))});
   msTick();
   const d=S.ms,sub=S.msSub||"board",canE=PG("masar","e"),canA=PG("masar","a");
