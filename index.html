@@ -1954,7 +1954,7 @@ Object.assign(I18N.bn,{pCat:"বিভাগ",newType:"+ অন্য ধরন�
   const mobile=ios||/android/i.test(ua);
   let deferred=null;
   const btns=[$("#btnInstall"),$("#loginInstall")].filter(Boolean);
-  if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js?v=4").then(r=>r.update()).catch(()=>{}));
   // زر التثبيت ظاهر دائماً ما لم يكن التطبيق مثبّتاً ومفتوحاً كتطبيق
   btns.forEach(b=>b.hidden=standalone);
   let dismissed=false;try{dismissed=localStorage.getItem("installBarX")==="1"}catch(_){}
@@ -2506,9 +2506,9 @@ async function doExport(btn){
 })();
 
 /* ============================ الدخول بالبريد برمز تحقق (مرة واحدة لكل جهاز) ============================ */
-const OT={ar:{hint:"نرسل رمز تحقق إلى بريدك مرة واحدة فقط، ثم يتذكّر البرنامج هذا الجهاز.",alt:"الدخول برمز المرور بدلاً من ذلك",back:"الدخول بالإيميل",noMail:"إرسال البريد غير مفعّل بعد في الخادم. على المشرف العام فتح محرر Apps Script والموافقة على إذن «إرسال البريد»، ثم أعد المحاولة.",email:"البريد الإلكتروني",code:"رمز التحقق (6 أرقام)",send:"أرسل رمز التحقق",verify:"تأكيد الرمز والدخول",sent:"إذا كان البريد مسجّلاً فقد أُرسل إليه رمز. افحص البريد (والرسائل غير المرغوبة).",wait:"انتظر دقيقة قبل طلب رمز جديد.",wrong:"الرمز غير صحيح.",exp:"انتهت صلاحية الرمز، اطلب رمزاً جديداً."},
- en:{hint:"We email you a code once, then this device is remembered.",alt:"Sign in with a passcode instead",back:"Sign in with email",noMail:"Email sending is not enabled on the server yet. The administrator must open the Apps Script editor and approve the “send email” permission, then try again.",email:"Email",code:"Verification code (6 digits)",send:"Send code",verify:"Verify & sign in",sent:"If the email is registered, a code was sent. Check your inbox (and spam).",wait:"Wait a minute before requesting a new code.",wrong:"Wrong code.",exp:"The code expired, request a new one."},
- bn:{hint:"আপনার ইমেইলে একবার কোড পাঠানো হবে, এরপর এই ডিভাইস মনে রাখা হবে।",alt:"পাসকোড দিয়ে প্রবেশ",back:"ইমেইল দিয়ে প্রবেশ",noMail:"সার্ভারে ইমেইল পাঠানো এখনও চালু হয়নি। প্রশাসককে Apps Script এডিটরে «ইমেইল পাঠানো» অনুমতি দিতে হবে, তারপর আবার চেষ্টা করুন।",email:"ইমেইল",code:"যাচাই কোড (৬ সংখ্যা)",send:"কোড পাঠান",verify:"কোড নিশ্চিত করে প্রবেশ",sent:"ইমেইল নিবন্ধিত থাকলে কোড পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম) দেখুন।",wait:"নতুন কোডের আগে এক মিনিট অপেক্ষা করুন।",wrong:"কোড ভুল।",exp:"কোডের মেয়াদ শেষ, নতুন কোড চান।"}};
+const OT={ar:{hint:"نرسل رمز تحقق إلى بريدك مرة واحدة فقط، ثم يتذكّر البرنامج هذا الجهاز.",alt:"الدخول برمز المرور بدلاً من ذلك",back:"الدخول بالإيميل",noMail:"لم يُرسل الرمز بعد: إرسال البريد ينتظر تفعيل المشرف.",email:"البريد الإلكتروني",code:"رمز التحقق (6 أرقام)",send:"أرسل رمز التحقق",verify:"تأكيد الرمز والدخول",sent:"إذا كان البريد مسجّلاً فقد أُرسل إليه رمز. افحص البريد (والرسائل غير المرغوبة).",wait:"انتظر دقيقة قبل طلب رمز جديد.",wrong:"الرمز غير صحيح.",exp:"انتهت صلاحية الرمز، اطلب رمزاً جديداً."},
+ en:{hint:"We email you a code once, then this device is remembered.",alt:"Sign in with a passcode instead",back:"Sign in with email",noMail:"Code not sent yet: email sending is waiting for the administrator to enable it.",email:"Email",code:"Verification code (6 digits)",send:"Send code",verify:"Verify & sign in",sent:"If the email is registered, a code was sent. Check your inbox (and spam).",wait:"Wait a minute before requesting a new code.",wrong:"Wrong code.",exp:"The code expired, request a new one."},
+ bn:{hint:"আপনার ইমেইলে একবার কোড পাঠানো হবে, এরপর এই ডিভাইস মনে রাখা হবে।",alt:"পাসকোড দিয়ে প্রবেশ",back:"ইমেইল দিয়ে প্রবেশ",noMail:"কোড এখনও পাঠানো হয়নি: প্রশাসক ইমেইল পাঠানো চালু করলে কাজ করবে।",email:"ইমেইল",code:"যাচাই কোড (৬ সংখ্যা)",send:"কোড পাঠান",verify:"কোড নিশ্চিত করে প্রবেশ",sent:"ইমেইল নিবন্ধিত থাকলে কোড পাঠানো হয়েছে। ইনবক্স (এবং স্প্যাম) দেখুন।",wait:"নতুন কোডের আগে এক মিনিট অপেক্ষা করুন।",wrong:"কোড ভুল।",exp:"কোডের মেয়াদ শেষ, নতুন কোড চান।"}};
 const ot=k=>(OT[LANG]||OT.ar)[k];
 function otpDraw(){if(!$("#otpBox"))return;$("#otpHint").textContent=ot("hint");$("#otpAlt").textContent=ot("alt");$("#codeAlt").textContent=ot("back");$("#otpEmailL").textContent=ot("email");$("#otpCodeL").textContent=ot("code");$("#otpBtn").textContent=$("#otpCodeF").hidden?ot("send"):ot("verify")}
 document.addEventListener("click",e=>{if(e.target.closest("[data-lang]"))setTimeout(otpDraw,0)});
@@ -2524,7 +2524,7 @@ $("#otpBtn").onclick=async()=>{const b=$("#otpBtn"),er=$("#otpErr");er.hidden=tr
     else{const r=await api("otpVerify",{email,code:$("#otpCode").value.trim(),device:navigator.userAgent.slice(0,120)});
       S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token);localStorage.setItem("trust",r.trust)}catch(_){}$("#otpCode").value="";$("#otpCodeF").hidden=true;await boot()}
   }catch(x){
-    if(/send_mail|MailApp/.test(String(x.message||""))){er.hidden=true;$("#otpBox").hidden=true;$("#codeBox").hidden=false;$("#loginCode").focus();return}
+    if(/send_mail|MailApp/.test(String(x.message||""))){$("#otpCodeF").hidden=false;er.hidden=false;er.style.color="var(--muted)";er.textContent=ot("noMail");return}
     er.hidden=false;er.style.color="";er.textContent=x.message==="otp_wait"?ot("wait"):x.message==="otp_wrong"?ot("wrong"):x.message==="otp_expired"?ot("exp"):errText(x)}
   finally{b.disabled=false;otpDraw()}};
 async function tryTrusted(){let tr=null;try{tr=localStorage.getItem("trust")}catch(_){}if(!tr)return false;
