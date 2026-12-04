@@ -706,7 +706,9 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
 .mr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.mr-sum td{font-weight:800;border-top:2px solid var(--line)}
 .mr-warn{color:#b45309;font-weight:600}.mr-legend{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:10px}
 .mr-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}.mr-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card,#fff)}
-.mr-card header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.mr-card h3{margin:0;font-size:1.15rem}.mr-role{display:inline-block;background:#06352f;color:#fff;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:700;margin-inline-start:6px;vertical-align:middle}.mr-badge{color:#fff;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.95rem}
+.mr-card header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.mr-card h3{margin:0;font-size:1.15rem}.ms-pin{background:none;border:0}.ms-pin-b{transform:translate(-50%,-115%);display:inline-flex;align-items:center;gap:4px;background:var(--c);color:#fff;border:2px solid #fff;border-radius:99px;padding:3px 10px 3px 6px;font:700 12px/1.2 inherit;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}.ms-pin-b:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--c)}.ms-pin-b{position:relative}
+.ms-dist-tip{background:#fff;border:1px solid #999;font-weight:700;font-size:11px;padding:1px 6px}
+.mr-role{display:inline-block;background:#06352f;color:#fff;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:700;margin-inline-start:6px;vertical-align:middle}.mr-badge{color:#fff;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.95rem}
 .mr-line{margin:6px 0;font-size:.9rem;line-height:1.7}.mr-chips{margin:4px 0 8px}
 .mr-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.mr-wd{font-size:.68rem;text-align:center;color:var(--muted)}
 .mr-d{border-radius:8px;min-height:40px;padding:3px 4px;display:flex;flex-direction:column;justify-content:space-between;font-size:.78rem;border:1px solid transparent}.mr-d em{font-style:normal;font-weight:700}.mr-d>span{display:flex;gap:2px;flex-wrap:wrap}.mr-d>span i{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -2678,15 +2680,24 @@ const msDist=(a,b,c,d)=>{const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Mat
 function msLeaflet(){if(window.L)return Promise.resolve();if(S.lfP)return S.lfP;
   S.lfP=new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
     const sc=document.createElement("script");sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});return S.lfP}
+const msSiteCol=s=>{const n=+s.mosque||0;if(!n)return"#16a34a";try{return getComputedStyle(document.documentElement).getPropertyValue("--m"+(((n-1)%4)+1)).trim()||"#16a34a"}catch(_){return"#16a34a"}};
 function msDrawMap(sites,C,staff,col){const el=$("#trMap");if(!el)return;
   msLeaflet().then(()=>{if(!document.body.contains(el))return;const m=L.map(el,{scrollWheelZoom:false});
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);const pts=[];
-    sites.forEach(s=>{L.circle([+s.lat,+s.lng],{radius:+s.radius||150,color:"#16a34a",weight:2,fillOpacity:.12}).addTo(m).bindTooltip(s.name);pts.push([+s.lat,+s.lng])});
+    sites.forEach(s=>{const c=msSiteCol(s),ll=[+s.lat,+s.lng];
+      L.circle(ll,{radius:1000,color:c,weight:1,dashArray:"4 6",fill:false,opacity:.6}).addTo(m);
+      L.circle(ll,{radius:+s.radius||150,color:c,weight:3,fillColor:c,fillOpacity:.25}).addTo(m);
+      L.marker(ll,{icon:L.divIcon({className:"ms-pin",html:`<div class="ms-pin-b" style="--c:${c}"><span>🕌</span><b>${esc(s.name)}</b></div>`,iconSize:null,iconAnchor:[0,0]})}).addTo(m)
+        .bindTooltip(`${esc(s.name)} — نطاق ${+s.radius||150} م (والدائرة المتقطعة = 1 كم)`);pts.push(ll)});
     staff.forEach(x=>{const P=C.filter(c=>c.userId===x.id&&c.lat).map(c=>[+c.lat,+c.lng]);if(!P.length)return;
       if(P.length>1)L.polyline(P,{color:col[x.id],weight:3,opacity:.8}).addTo(m);
       L.circleMarker(P[0],{radius:6,color:col[x.id],fillOpacity:1}).addTo(m).bindTooltip(x.name+" — أول موقع");
-      L.circleMarker(P[P.length-1],{radius:8,color:"#fff",weight:2,fillColor:col[x.id],fillOpacity:1}).addTo(m).bindTooltip(x.name+" — آخر موقع");P.forEach(p=>pts.push(p))});
-    if(pts.length)m.fitBounds(pts,{padding:[30,30],maxZoom:15});else m.setView([21.48,92.05],11)}).catch(()=>{el.innerHTML='<div class="ms-empty">تعذّر تحميل الخريطة</div>'})}
+      const last=P[P.length-1];
+      const near=sites.map(s=>({s,d:msDist(last[0],last[1],+s.lat,+s.lng)})).sort((a,b)=>a.d-b.d)[0];
+      if(near&&near.d>(+near.s.radius||150))L.polyline([last,[+near.s.lat,+near.s.lng]],{color:col[x.id],weight:2,dashArray:"6 6",opacity:.9}).addTo(m)
+        .bindTooltip(`${esc(x.name)} ← ${esc(near.s.name)}: ${near.d>=1000?(near.d/1000).toFixed(1)+" كم":Math.round(near.d)+" م"}`,{permanent:true,direction:"center",className:"ms-dist-tip"});
+      L.circleMarker(last,{radius:9,color:"#fff",weight:3,fillColor:col[x.id],fillOpacity:1}).addTo(m).bindTooltip(x.name+" — آخر موقع",{permanent:true,direction:"top",offset:[0,-8]});P.forEach(p=>pts.push(p))});
+    if(pts.length)m.fitBounds(pts,{padding:[40,40],maxZoom:15});else m.setView([21.48,92.05],11)}).catch(()=>{el.innerHTML='<div class="ms-empty">تعذّر تحميل الخريطة</div>'})}
 function msAchv(B,d){
   const A=d.achv||[],tr=d.tracked||{},staff=(d.staff||[]).filter(x=>tr[x.id]),sites=(d.sites||[]).filter(s=>s.active&&s.lat);
   const day=S.trDay||d.today,C=(S.trDay&&S.trDay!==d.today?(S.trData||[]):(d.checkins||[])).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));
@@ -2699,7 +2710,14 @@ function msAchv(B,d){
   B.innerHTML=`<section class="panel"><div class="ph"><h3 class="sec-h">المواقع والتنقلات</h3>
     <div style="display:flex;gap:8px;align-items:center"><input type="date" id="trDay" value="${esc(day)}"><button class="btn small" type="button" id="trGo">عرض</button></div></div>
    <div id="trMap" dir="ltr" style="height:380px;margin:12px 16px;border-radius:14px;overflow:hidden;background:var(--sunk)"></div>
-   <div class="ms-legend" style="margin:0 16px 12px">${staff.map(x=>`<span><span class="ms-dot" style="--c:${col[x.id]}"></span>${esc(x.name)}</span>`).join("")}<span>⭕ نطاق الجامع</span></div>
+   <div class="ms-legend" style="margin:0 16px 12px">${sites.map(st=>`<span><span class="ms-dot" style="--c:${msSiteCol(st)}"></span>🕌 ${esc(st.name)}</span>`).join("")}${staff.map(x=>`<span><span class="ms-dot" style="--c:${col[x.id]}"></span>${esc(x.name)}</span>`).join("")}<span>الدائرة الملوّنة = نطاق ${sites[0]?(+sites[0].radius||150):150} م · المتقطعة = 1 كم</span></div>
+   <div style="margin:0 16px 14px"><h4 class="mr-h" style="margin-top:4px">📏 بُعد كل موظف عن الجوامع (آخر موقع${day===d.today?" اليوم":" في "+esc(day)})</h4>
+    <div class="tscroll"><table class="ms-tbl mr-tbl"><thead><tr><th>الموظف</th><th>آخر موقع</th>${sites.map(st=>`<th><span class="ms-dot" style="--c:${msSiteCol(st)}"></span> ${esc(st.name)}</th>`).join("")}</tr></thead><tbody>
+    ${staff.map(x=>{const Lx=C.filter(c=>c.userId===x.id&&c.lat),last=Lx[Lx.length-1];
+      if(!last)return`<tr><td><b>${esc(x.name)}</b></td><td class="muted small" colspan="${sites.length+1}">لا يوجد موقع في هذا اليوم</td></tr>`;
+      const ds=sites.map(st=>msDist(+last.lat,+last.lng,+st.lat,+st.lng)),mn=Math.min(...ds);
+      return`<tr><td><b>${esc(x.name)}</b></td><td class="num">${msTime(last.at)}</td>${ds.map((dv,i)=>{const inside=dv<=(+sites[i].radius||150);return`<td class="mr-c" style="${dv===mn?"font-weight:800;":""}color:${inside?"var(--ms-green)":dv<=1000?"#b45309":"inherit"}">${inside?"🟢 داخل الجامع":`<span dir="rtl">${km(Math.round(dv))}</span>`}${dv===mn&&!inside?` <span class="mr-role">الأقرب</span>`:""}</td>`}).join("")}</tr>`}).join("")}
+    </tbody></table></div></div>
    ${staff.map(x=>{const L=C.filter(c=>c.userId===x.id),first=L[0],mv=moves(L);return `<div style="padding:10px 16px;border-top:1px solid var(--line2)">
      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="ms-dot" style="--c:${col[x.id]}"></span><b>${esc(x.name)}</b>
      ${first?`<span class="small">أول موقع عند الدخول: <b>${msTime(first.at)}</b> — ${place(first)} <a href="https://www.google.com/maps?q=${+first.lat},${+first.lng}" target="_blank" rel="noopener">خريطة</a></span>`:`<span class="small muted">لم يدخل البرنامج في هذا اليوم</span>`}</div>
