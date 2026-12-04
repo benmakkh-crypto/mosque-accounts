@@ -2597,7 +2597,7 @@ function msSites(B,d,{canE,canA}){
   ${st.length?`<div class="tscroll"><table class="ms-tbl"><thead><tr><th>${mt("name")}</th><th>${mt("kind")}</th><th>${mt("coords")}</th><th>${mt("radius")}</th><th>${mt("assignees")}</th><th>${mt("period")}</th><th></th></tr></thead><tbody>
   ${st.map(s=>`<tr style="${s.active?"":"opacity:.55"}"><td><b>${esc(s.name)}</b>${s.branch?`<br><small class="muted">${esc(s.branch)}</small>`:""}</td><td><span class="ms-kind">${mt("k_"+s.kind)}</span></td>
     <td class="num">${s.lat&&s.lng?`<a href="https://www.google.com/maps?q=${+s.lat},${+s.lng}" target="_blank" rel="noopener">${(+s.lat).toFixed(5)}, ${(+s.lng).toFixed(5)}</a>`:"—"}</td><td class="num">${s.radius||""}</td>
-    <td>${s.kind==="task"?((s.assignees||[]).length?(s.assignees||[]).map(nm).map(esc).join("، "):mt("all")):mt("all")}</td><td class="num">${s.from||s.to?`${esc(s.from||"…")} → ${esc(s.to||"…")}`:"—"}</td>
+    <td>${(s.assignees||[]).length?(s.assignees||[]).map(nm).map(esc).join("، "):mt("all")}</td><td class="num">${s.from||s.to?`${esc(s.from||"…")} → ${esc(s.to||"…")}`:"—"}</td>
     <td>${canE?`<button class="btn small" type="button" data-se="${esc(s.id)}">${mt("edit")}</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="ms-empty">${mt("noSites")}</div>`}</section><div id="msSugBox"></div>`;
   $("#msAdd")&&($("#msAdd").onclick=()=>msSiteDlg(null,d));
   B.querySelectorAll("[data-se]").forEach(b=>b.onclick=()=>msSiteDlg(st.find(s=>s.id===b.dataset.se),d));
@@ -2626,7 +2626,7 @@ function msSiteDlg(s,d,fromSug){
    <div class="field full" style="flex-direction:row;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" id="ms_geo">📍 ${mt("myLoc")}</button><a class="btn small" id="ms_map" target="_blank" rel="noopener" href="https://www.google.com/maps">🗺️ ${mt("map")}</a></div>
    <div class="field"><label>${mt("org")}</label><input id="ms_org" value="${esc(s.org||"")}"></div>
    <div class="field"><label>${mt("branch")}</label><input id="ms_br" value="${esc(s.branch||"")}"></div>
-   <div class="field full" id="ms_taskbox"><label>${mt("assignees")}</label><div style="display:flex;flex-wrap:wrap;gap:6px 14px">${staff.map(x=>`<label style="display:inline-flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" value="${esc(x.id)}"${(s.assignees||[]).includes(x.id)?" checked":""}>${esc(x.name)}</label>`).join("")}</div><small class="muted">${mt("all")} = —</small></div>
+   <div class="field full" id="ms_taskbox"><label>${mt("assignees")}</label><div style="display:flex;flex-wrap:wrap;gap:6px 14px">${staff.map(x=>`<label style="display:inline-flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" value="${esc(x.id)}"${(s.assignees||[]).includes(x.id)?" checked":""}>${esc(x.name)}</label>`).join("")}</div><small class="muted">${LANG==="ar"?"بلا اختيار = جميع الموظفين":"None selected = everyone"}</small></div>
    <div class="field"><label>${mt("from")}</label><input id="ms_from" type="date" value="${esc(s.from||"")}"></div>
    <div class="field"><label>${mt("to")}</label><input id="ms_to" type="date" value="${esc(s.to||"")}"></div>
    <div class="field full"><label>${mt("note")}</label><input id="ms_note" value="${esc(s.note||"")}"></div>
@@ -2637,7 +2637,7 @@ function msSiteDlg(s,d,fromSug){
       assignees:[...dl.querySelectorAll("#ms_taskbox input:checked")].map(x=>x.value),from:g("ms_from").value,to:g("ms_to").value,note:g("ms_note").value,active:g("ms_act").checked,mosque:s.mosque||"",projectId:s.projectId||""};
     await api("attSaveSite",{site})},
    !isNew&&PG("masar","d")?`<button class="btn danger" type="button" id="ms_del">${mt("del")}</button>`:"");
-  const g=id=>dl.querySelector("#"+id),syncK=()=>{const tk=g("ms_kind").value==="task";g("ms_taskbox").hidden=!tk;g("ms_from").closest(".field").hidden=!tk;g("ms_to").closest(".field").hidden=!tk};
+  const g=id=>dl.querySelector("#"+id),syncK=()=>{const tk=g("ms_kind").value==="task";g("ms_from").closest(".field").hidden=!tk;g("ms_to").closest(".field").hidden=!tk};
   const syncMap=()=>{const a=+g("ms_lat").value,b=+g("ms_lng").value;g("ms_map").href=a&&b?`https://www.google.com/maps?q=${a},${b}`:"https://www.google.com/maps"};
   g("ms_kind").onchange=syncK;syncK();g("ms_lat").oninput=g("ms_lng").oninput=syncMap;syncMap();
   // نسخ "lat, lng" من خرائط Google في خانة واحدة
@@ -2712,9 +2712,15 @@ function msSettings(B,d){
    <div class="field"><label>${mt("stale")}</label><input type="number" id="st_s" min="1" max="168" value="${esc(s.staleHours)}"></div>
    <div class="field"><label>${mt("tz")}</label><select id="st_tz">${["Asia/Dhaka","Asia/Riyadh","Asia/Dubai","Asia/Karachi","Africa/Cairo","Europe/Istanbul"].map(z=>`<option${z===s.tz?" selected":""}>${z}</option>`).join("")}</select></div>
    <div class="field full"><label>${mt("weekend")}</label><div style="display:flex;gap:6px 14px;flex-wrap:wrap">${mt("dowN").map((n,i)=>`<label style="display:inline-flex;gap:6px;font-weight:600"><input type="checkbox" value="${i}"${(s.weekend||[]).includes(i)?" checked":""}>${n}</label>`).join("")}</div></div>
-   <div class="full actions"><div></div><div class="r"><button class="btn primary" type="submit">${mt("save")}</button></div></div></form></section>`;
-  $("#msSet").onsubmit=async e=>{e.preventDefault();try{await api("attSettings",{settings:{workStart:$("#st_ws").value,workEnd:$("#st_we").value,graceMin:+$("#st_g").value,taskFreshMin:+$("#st_f").value,staleHours:+$("#st_s").value,tz:$("#st_tz").value,
-    weekend:[...document.querySelectorAll("#msSet .full input[type=checkbox]:checked")].map(x=>+x.value)}});toast(mt("saved"));await msLoad(true);vMasar($("#view"))}catch(x){toast(errText(x))}};
+   <label class="full" style="display:flex;gap:8px;align-items:center;font-weight:800;border-top:1px solid var(--line2);padding-top:14px"><input type="checkbox" id="st_mon" style="width:18px;height:18px"${s.mailOn!==false?" checked":""}> 📧 ${LANG==="ar"?"التقرير اليومي بالبريد (لمن زار مقراً)":"Daily email report (for those who visited a site)"}</label>
+   <div class="field"><label>${LANG==="ar"?"وقت الإرسال":"Send at"}</label><input type="time" id="st_mat" value="${esc(s.mailAt||"21:00")}"></div>
+   <div class="field"><label>${LANG==="ar"?"بريد المشرف (الملخص الكامل)":"Admin email (full summary)"}</label><input id="st_adm" dir="ltr" value="${esc((s.adminEmails||[]).join(", "))}" placeholder="name@gmail.com"></div>
+   ${(d.staff||[]).filter(x=>x.active).map(x=>`<div class="field"><label>${esc(x.name)}</label><input data-mail="${esc(x.id)}" type="email" dir="ltr" value="${esc((s.emails||{})[x.id]||"")}" placeholder="name@gmail.com"></div>`).join("")}
+   <div class="full actions"><div><button class="btn small" type="button" id="st_send">📨 ${LANG==="ar"?"أرسل تقرير اليوم الآن":"Send today's report now"}</button></div><div class="r"><button class="btn primary" type="submit">${mt("save")}</button></div></div></form></section>`;
+  $("#st_send").onclick=async()=>{$("#st_send").disabled=true;try{const r=await api("attMailNow",{});toast((LANG==="ar"?"أُرسل إلى ":"Sent to ")+r.sent)}catch(x){toast(errText(x))}finally{$("#st_send").disabled=false}};
+  $("#msSet").onsubmit=async e=>{e.preventDefault();try{await api("attSettings",{settings:{workStart:$("#st_ws").value,workEnd:$("#st_we").value,graceMin:+$("#st_g").value,taskFreshMin:+$("#st_f").value,staleHours:+$("#st_s").value,tz:$("#st_tz").value,mailOn:$("#st_mon").checked,mailAt:$("#st_mat").value,adminEmails:$("#st_adm").value.split(/[,،\s]+/).filter(Boolean),
+    emails:Object.fromEntries([...document.querySelectorAll("#msSet [data-mail]")].map(x=>[x.dataset.mail,x.value.trim()]).filter(x=>x[1])),
+    weekend:[...document.querySelectorAll("#msSet .full input[type=checkbox][value]:checked")].map(x=>+x.value)}});toast(mt("saved"));await msLoad(true);vMasar($("#view"))}catch(x){toast(errText(x))}};
 }
 
 </script>
