@@ -681,6 +681,60 @@ svg.chart .dot{stroke:var(--surface);stroke-width:2}
   #view>*{animation:none!important}
 }
 
+
+/* ================= مسار GPS AUTO ================= */
+nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.6'/%3E%3C/svg%3E")}
+:root{--ms-green:#16a34a;--ms-red:#dc2626;--ms-orange:#ea580c;--ms-blue:#2563eb;--ms-purple:#7c3aed;--ms-yellow:#d4a106;--ms-brown:#8a4b1c;--ms-gray:#7b8794;--ms-black:#1b1f24}
+.ms-hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--r);color:#fff;
+  background:linear-gradient(125deg,#06352f,#0b7a62 55%,#0a5560);box-shadow:var(--sh1);position:relative;overflow:hidden}
+.ms-hero::after{content:"";position:absolute;inset-inline-start:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.06)}
+.ms-hero h2{margin:0;font-family:var(--f-display);font-size:1.35rem;display:flex;gap:10px;align-items:center}
+.ms-hero p{margin:4px 0 0;opacity:.85;font-size:.86rem}
+.ms-hero .ms-live{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.ms-hero .ms-live i{width:8px;height:8px;border-radius:50%;background:#5ff0b0;box-shadow:0 0 0 0 rgba(95,240,176,.7);animation:msPulse 1.8s infinite}
+@keyframes msPulse{70%{box-shadow:0 0 0 9px rgba(95,240,176,0)}100%{box-shadow:0 0 0 0 rgba(95,240,176,0)}}
+.ms-sub{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.ms-sub button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.ms-sub button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.ms-sub .tbadge{position:static;margin-inline-start:6px}
+.ms-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:14px}
+.ms-kpi{border:1px solid var(--line2);border-radius:14px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:start;font:inherit;color:inherit;position:relative;overflow:hidden}
+.ms-kpi::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c,var(--ink))}
+.ms-kpi b{font-family:var(--f-num);font-size:1.55rem;line-height:1.1}
+.ms-kpi span{font-size:.8rem;color:var(--muted);font-weight:700}
+.ms-kpi[aria-pressed="true"]{outline:2px solid var(--c,var(--ink));outline-offset:1px}
+.ms-legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.8rem;color:var(--muted);padding:10px 14px;border:1px dashed var(--line);border-radius:12px;margin-bottom:14px}
+.ms-legend span{display:inline-flex;align-items:center;gap:6px}
+.ms-hero .btn{color:var(--fg)}
+.ms-dot{display:inline-block;vertical-align:middle;width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--c)}
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ms-card{border:1px solid var(--line2);border-radius:16px;background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.ms-card::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:var(--c)}
+.ms-card .hd{display:flex;align-items:center;gap:10px}
+.ms-av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--c);flex:none;font-family:var(--f-display)}
+.ms-card h4{margin:0;font-size:1rem}
+.ms-st{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:color-mix(in srgb,var(--c) 80%,var(--fg))}
+.ms-meta{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.8rem}
+.ms-meta dt{color:var(--muted)} .ms-meta dd{margin:0;font-weight:600}
+.ms-note{font-size:.74rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.ms-tl{list-style:none;margin:0;padding:6px 16px 16px;display:flex;flex-direction:column}
+.ms-tl li{display:grid;grid-template-columns:62px 18px 1fr;gap:10px;align-items:start;padding:8px 0;position:relative}
+.ms-tl li::before{content:"";position:absolute;inset-inline-start:76px;top:0;bottom:0;width:2px;background:var(--line2)}
+.ms-tl .tm{font-family:var(--f-num);font-size:.82rem;color:var(--muted);padding-top:1px}
+.ms-tl .ms-dot{margin-top:3px;z-index:1}
+.ms-tl .tx b{font-weight:800} .ms-tl .tx small{display:block;color:var(--muted)}
+.ms-tbl td,.ms-tbl th{padding:9px 12px;border-bottom:1px solid var(--line2);text-align:start;vertical-align:middle}
+.ms-tbl td.num{font-family:var(--f-num)}
+.ms-mx td.c{width:34px;min-width:34px;text-align:center;font-size:.7rem;font-weight:800;padding:6px 2px;color:#fff}
+.ms-mx td.c.e{color:var(--muted);background:var(--sunk)}
+.ms-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 16px}
+.ms-bar input,.ms-bar select{min-width:0}
+.ms-empty{padding:28px;text-align:center;color:var(--muted)}
+.ms-priv{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--ink-soft);font-size:.84rem;margin-top:14px}
+.ms-priv b{display:block;margin-bottom:3px}
+.ms-kind{font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+#dlgMs form{display:flex;flex-direction:column}
+@media (max-width:560px){.ms-kpi b{font-size:1.25rem}.ms-hero h2{font-size:1.1rem}}
 </style>
 </head>
 <body>
@@ -1100,7 +1154,7 @@ async function boot(){
 
 /* ============================ الهيكل والتبويبات ============================ */
 function allowedTabs(){
-  const t=["master","accounts","overview","charts","excess","expenses","receipts","mistry","cats","notes","projects","wells","evidence","trips","updates"].filter(k=>PG(k,"v")||((k==="evidence"||k==="trips"||k==="wells")&&PG(k,"a")));
+  const t=["master","accounts","overview","charts","excess","expenses","receipts","mistry","cats","notes","projects","wells","evidence","trips","masar","updates"].filter(k=>PG(k,"v")||((k==="evidence"||k==="trips"||k==="wells")&&PG(k,"a")));
   if(PG("users","v"))t.push("users");else t.push("access");
   if(!t.some(k=>!["access","evidence","trips","wells"].includes(k))&&(PG("evidence","a")||PG("trips","a")||t.length<=1))t.splice(t.length-1,0,"entry");
   return t;
@@ -1122,16 +1176,16 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");i
 function syncTabSel(){document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===S.tab));document.querySelectorAll("#tabs .tgrp").forEach(g=>g.classList.toggle("is-on",!!g.querySelector(`[data-tab="${S.tab}"]`)))}
 function setTabBadge(k,n){const el=document.querySelector(`#tabs [data-badge="${k}"]`);if(!el)return;el.hidden=!n;el.textContent=n||""}
 const TAB_SHORT={
- ar:{master:"الكشف الشامل",accounts:"حسابات الجوامع",overview:"نظرة عامة",charts:"المقارنات",excess:"الصرف الزائد",expenses:"المصروفات",receipts:"الدفعات",mistry:"المعلمون",cats:"البنود",notes:"الملاحظات",projects:"سجل المشاريع",wells:"التوثيق",evidence:"الشواهد",trips:"المشاوير",entry:"الإدخال",updates:"التحديثات",users:"المستخدمون",access:"صلاحياتي"},
- en:{master:"Full statement",accounts:"Mosque accounts",overview:"Overview",charts:"Comparisons",excess:"Overspending",expenses:"Expenses",receipts:"Payments",mistry:"Contractors",cats:"Categories",notes:"Notes",projects:"Project list",wells:"Documentation",evidence:"Evidence",trips:"Trips",entry:"Entry",updates:"Updates",users:"Users",access:"My access"}};
+ ar:{master:"الكشف الشامل",accounts:"حسابات الجوامع",overview:"نظرة عامة",charts:"المقارنات",excess:"الصرف الزائد",expenses:"المصروفات",receipts:"الدفعات",mistry:"المعلمون",cats:"البنود",notes:"الملاحظات",projects:"سجل المشاريع",wells:"التوثيق",evidence:"الشواهد",trips:"المشاوير",entry:"الإدخال",updates:"التحديثات",users:"المستخدمون",access:"صلاحياتي",masar:"مسار الحضور"},
+ en:{master:"Full statement",accounts:"Mosque accounts",overview:"Overview",charts:"Comparisons",excess:"Overspending",expenses:"Expenses",receipts:"Payments",mistry:"Contractors",cats:"Categories",notes:"Notes",projects:"Project list",wells:"Documentation",evidence:"Evidence",trips:"Trips",entry:"Entry",updates:"Updates",users:"Users",access:"My access",masar:"Masar attendance"}};
 const tabShort=k=>(TAB_SHORT[LANG]||{})[k]||t("tab_"+k);
-const TAB_GROUPS=[{k:"acc",tabs:["master","accounts","overview","charts","excess","expenses","receipts","mistry","cats","notes"]},{k:"proj",tabs:["projects","wells"]},{k:"field",tabs:["evidence","trips","entry"]},{k:"admin",tabs:["updates","users","access"]}];
+const TAB_GROUPS=[{k:"acc",tabs:["master","accounts","overview","charts","excess","expenses","receipts","mistry","cats","notes"]},{k:"proj",tabs:["projects","wells"]},{k:"field",tabs:["evidence","trips","entry"]},{k:"masar",tabs:["masar"]},{k:"admin",tabs:["updates","users","access"]}];
 $("#projChip").addEventListener("click",()=>{S.tab="projects";syncTabSel();render()});
 $("#mosqueChips").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;S.mosque=+b.dataset.m;S.limit=100;document.querySelectorAll("#mosqueChips .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m==S.mosque));render()});
 function render(){
   const v=$("#view");
-  $("#mosqueChips").hidden=["projects","users","entry","evidence","trips","accounts","wells","charts","excess","access","updates"].includes(S.tab);$("#projChip").setAttribute("aria-pressed",S.tab==="projects");
-  ({updates:vUpdates,access:vAccess,charts:vCharts,excess:vExcess,wells:vWells,master:vMaster,accounts:vAccounts,overview:vOverview,expenses:vExpenses,receipts:vReceipts,mistry:vMistry,cats:vCats,notes:vNotes,projects:vProjects,users:vUsers,entry:vEntry,evidence:vEvidence,trips:vTrips})[S.tab](v);
+  $("#mosqueChips").hidden=["projects","users","entry","evidence","trips","accounts","wells","charts","excess","access","updates","masar"].includes(S.tab);$("#projChip").setAttribute("aria-pressed",S.tab==="projects");
+  ({masar:vMasar,updates:vUpdates,access:vAccess,charts:vCharts,excess:vExcess,wells:vWells,master:vMaster,accounts:vAccounts,overview:vOverview,expenses:vExpenses,receipts:vReceipts,mistry:vMistry,cats:vCats,notes:vNotes,projects:vProjects,users:vUsers,entry:vEntry,evidence:vEvidence,trips:vTrips})[S.tab](v);
   if(PG("trips","e"))setTabBadge("trips",[...S.trips.values()].filter(x=>x.status==="pending").length);
   setTabBadge("users",(S.requests||[]).filter(r=>r.status==="pending").length);
   if(S.tab!=="updates")setTabBadge("updates",updBadgeCount());
@@ -2077,7 +2131,7 @@ Object.assign(I18N.en,{evFilesT:"Each mosque's files: week by week, day by day",
 Object.assign(I18N.bn,{evFilesT:"প্রতিটি মসজিদের ফাইল: সপ্তাহ ও দিন অনুযায়ী",evDrive:"Drive-এ মসজিদের ফোল্ডার খুলুন",evDriveAll:"সব ফোল্ডার",evWeek:"সপ্তাহ {a} থেকে {b}",evWeekSum:"{n} ভিজিট · {d} দিন · {p} ছবি · {v} ভিডিও",evShow:"প্রমাণ দেখুন",used_before:"এই ফাইলটি আগে অন্য ভিজিটে আপলোড হয়েছে, পুনরায় ব্যবহার করা যাবে না"});
 
 /* ============================ صلاحيات الصفحات بفروعها ============================ */
-const PAGE_DEF=[["master","v"],["accounts","v"],["overview","v"],["charts","v"],["excess","v"],["expenses","vaed"],["receipts","vaed"],["mistry","vaed"],["cats","v"],["notes","vaed"],["projects","vaed"],["wells","vaed"],["evidence","va"],["trips","vae"],["updates","ve"],["users","v"]];
+const PAGE_DEF=[["master","v"],["accounts","v"],["overview","v"],["charts","v"],["excess","v"],["expenses","vaed"],["receipts","vaed"],["mistry","vaed"],["cats","v"],["notes","vaed"],["projects","vaed"],["wells","vaed"],["evidence","va"],["trips","vae"],["updates","ve"],["masar","vaed"],["users","v"]];
 const ACTS=["v","a","e","d"];
 const PG=(pg,act="v")=>{const m=S.user&&S.user.perms&&S.user.perms.pages;return !!(m&&m[pg]&&m[pg][act])};
 const actName=(pg,a)=>t((pg==="evidence"||pg==="trips")&&a==="v"?"act_vAll":pg==="evidence"&&a==="a"?"act_aEv":pg==="trips"&&a==="a"?"act_aTr":pg==="trips"&&a==="e"?"act_eTr":pg==="wells"&&a==="a"?"act_aW":"act_"+a);
@@ -2267,7 +2321,7 @@ async function silentRefresh(force,notify){
 }
 setInterval(()=>silentRefresh(false),3*60*1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.lastRefresh&&Date.now()-S.lastRefresh>3*60*1000)silentRefresh(false)});
-Object.assign(I18N.ar,{tg_acc:"الحسابات",tg_proj:"المشاريع العامة",tg_field:"الميدان",tg_admin:"الإدارة",dToday:"اليوم",dYesterday:"أمس",healthScore:"اكتمال المتابعة",healthSub:"متوسط المؤشرات الثلاثة",mDoc:"التوثيق",mDocSub:"مراحل المشاريع المنفذة",mInv:"الفواتير",mInvSub:"مصروفات بفاتورة",mEv:"الشواهد",mEvSub:"أيام موثّقة (7 أيام)",rf_all:"الكل",rf_invoice:"فواتير",rf_docs:"توثيق",tab_updates:"التحديثات والملاحظات",agoNow:"الآن",agoMin:"قبل {n} دقيقة",agoHour:"قبل {n} ساعة",openDrive:"فتح في Drive",pickExp:"اختر القيد الذي تخصه الفاتورة",linkInv:"ربط بالقيد",pickStage:"اختر المرحلة",addToStage:"إضافة للمرحلة",dismiss:"تجاهل",
+Object.assign(I18N.ar,{tg_acc:"الحسابات",tg_proj:"المشاريع العامة",tg_field:"الميدان",tg_admin:"الإدارة",tg_masar:"الحضور والميدان",tab_masar:"مسار — الحضور والمهام الميدانية",dToday:"اليوم",dYesterday:"أمس",healthScore:"اكتمال المتابعة",healthSub:"متوسط المؤشرات الثلاثة",mDoc:"التوثيق",mDocSub:"مراحل المشاريع المنفذة",mInv:"الفواتير",mInvSub:"مصروفات بفاتورة",mEv:"الشواهد",mEvSub:"أيام موثّقة (7 أيام)",rf_all:"الكل",rf_invoice:"فواتير",rf_docs:"توثيق",tab_updates:"التحديثات والملاحظات",agoNow:"الآن",agoMin:"قبل {n} دقيقة",agoHour:"قبل {n} ساعة",openDrive:"فتح في Drive",pickExp:"اختر القيد الذي تخصه الفاتورة",linkInv:"ربط بالقيد",pickStage:"اختر المرحلة",addToStage:"إضافة للمرحلة",dismiss:"تجاهل",
   lastSync:"آخر فحص لـ Drive",syncRes:"{d} توثيق · {e} شواهد · {i} فواتير",neverSync:"لم يُفحص بعد",needReview:"تحتاج مراجعة",fromDrive:"ملفات وردت من Drive",autoGaps:"ملاحظات النواقص",gapsSub:"تُحسب تلقائياً",todayUpd:"تحديثات اليوم",sysAndDrive:"من النظام و Drive",
   trigOff:"الفحص التلقائي غير مثبّت بعد",trigOn:"يُفحص Drive تلقائياً كل 15 دقيقة",syncNow:"افحص Drive الآن",reloadData:"تحديث البيانات",syncing:"جاري الفحص…",syncBusy:"فحص آخر يعمل الآن، أعد المحاولة بعد قليل",syncDone:"تم الفحص · {n} ملف جديد",
   dismissAllInv:"تجاهل كل الفواتير ({n})",noPending:"لا يوجد ما يحتاج مراجعة",noGaps:"لا نواقص",gapDocsT:"التوثيق",gapEvT:"الشواهد (آخر 7 أيام)",gapInvT:"الفواتير",
@@ -2276,7 +2330,7 @@ Object.assign(I18N.ar,{tg_acc:"الحسابات",tg_proj:"المشاريع ال�
   newUpdates:"وصلت {n} تحديثات جديدة",dataRefreshed:"تم تحديث البيانات",has_invoice:"هذا القيد له فاتورة مرفقة",
   act2_create:"إضافة",act2_update:"تعديل",act2_delete:"حذف",act2_upload:"رفع ملف",act2_approve:"اعتماد",act2_reject:"رفض",act2_request:"طلب صلاحية",act2_dismiss:"تجاهل",act2_user_update:"تعديل مستخدم",act2_user_create:"مستخدم جديد",act2_login:"دخول",
   tbl_expenses:"المصروفات",tbl_receipts:"الدفعات",tbl_mistries:"المعلمون",tbl_notes:"الملاحظات",tbl_projects:"المشاريع العامة",tbl_projpay:"دفعات المشاريع",tbl_wells:"توثيق المشاريع",tbl_evidence:"الشواهد",tbl_trips:"المشاوير",tbl_users:"المستخدمون",tbl_files:"الفواتير",tbl_accreq:"طلبات الصلاحيات",tbl_updates:"تحديثات Drive",tbl_mosques:"الجوامع"});
-Object.assign(I18N.en,{tg_acc:"Accounts",tg_proj:"General projects",tg_field:"Field",tg_admin:"Administration",dToday:"Today",dYesterday:"Yesterday",healthScore:"Follow-up completeness",healthSub:"Average of the three indicators",mDoc:"Documentation",mDocSub:"Stages of completed projects",mInv:"Invoices",mInvSub:"Expenses with an invoice",mEv:"Evidence",mEvSub:"Days documented (7 days)",rf_all:"All",rf_invoice:"Invoices",rf_docs:"Documentation",tab_updates:"Updates & notes",agoNow:"just now",agoMin:"{n} min ago",agoHour:"{n} h ago",openDrive:"Open in Drive",pickExp:"Choose the expense this invoice belongs to",linkInv:"Link",pickStage:"Choose stage",addToStage:"Add to stage",dismiss:"Dismiss",
+Object.assign(I18N.en,{tg_acc:"Accounts",tg_proj:"General projects",tg_field:"Field",tg_admin:"Administration",tg_masar:"Attendance",tab_masar:"Masar — attendance & field tasks",dToday:"Today",dYesterday:"Yesterday",healthScore:"Follow-up completeness",healthSub:"Average of the three indicators",mDoc:"Documentation",mDocSub:"Stages of completed projects",mInv:"Invoices",mInvSub:"Expenses with an invoice",mEv:"Evidence",mEvSub:"Days documented (7 days)",rf_all:"All",rf_invoice:"Invoices",rf_docs:"Documentation",tab_updates:"Updates & notes",agoNow:"just now",agoMin:"{n} min ago",agoHour:"{n} h ago",openDrive:"Open in Drive",pickExp:"Choose the expense this invoice belongs to",linkInv:"Link",pickStage:"Choose stage",addToStage:"Add to stage",dismiss:"Dismiss",
   lastSync:"Last Drive check",syncRes:"{d} docs · {e} evidence · {i} invoices",neverSync:"Not checked yet",needReview:"Needs review",fromDrive:"Files that came from Drive",autoGaps:"Missing items",gapsSub:"Computed automatically",todayUpd:"Today's updates",sysAndDrive:"System and Drive",
   trigOff:"Automatic check not installed yet",trigOn:"Drive is checked every 15 minutes",syncNow:"Check Drive now",reloadData:"Refresh data",syncing:"Checking…",syncBusy:"Another check is running, try again shortly",syncDone:"Checked · {n} new files",
   dismissAllInv:"Dismiss all invoices ({n})",noPending:"Nothing needs review",noGaps:"Nothing missing",gapDocsT:"Documentation",gapEvT:"Evidence (last 7 days)",gapInvT:"Invoices",
@@ -2285,7 +2339,7 @@ Object.assign(I18N.en,{tg_acc:"Accounts",tg_proj:"General projects",tg_field:"Fi
   newUpdates:"{n} new updates arrived",dataRefreshed:"Data refreshed",has_invoice:"This expense already has an invoice",
   act2_create:"Added",act2_update:"Edited",act2_delete:"Deleted",act2_upload:"Uploaded",act2_approve:"Approved",act2_reject:"Rejected",act2_request:"Access request",act2_dismiss:"Dismissed",act2_user_update:"User edited",act2_user_create:"New user",act2_login:"Login",
   tbl_expenses:"Expenses",tbl_receipts:"Payments",tbl_mistries:"Contractors",tbl_notes:"Notes",tbl_projects:"General projects",tbl_projpay:"Project payments",tbl_wells:"Project documentation",tbl_evidence:"Evidence",tbl_trips:"Trips",tbl_users:"Users",tbl_files:"Invoices",tbl_accreq:"Access requests",tbl_updates:"Drive updates",tbl_mosques:"Mosques"});
-Object.assign(I18N.bn,{tg_acc:"হিসাব",tg_proj:"সাধারণ প্রকল্প",tg_field:"মাঠ",tg_admin:"প্রশাসন",dToday:"আজ",dYesterday:"গতকাল",healthScore:"ফলো-আপ সম্পূর্ণতা",healthSub:"তিন সূচকের গড়",mDoc:"নথিভুক্তি",mDocSub:"সম্পন্ন প্রকল্পের ধাপ",mInv:"চালান",mInvSub:"চালানসহ খরচ",mEv:"প্রমাণ",mEvSub:"নথিভুক্ত দিন (৭ দিন)",rf_all:"সব",rf_invoice:"চালান",rf_docs:"নথি",tab_updates:"হালনাগাদ ও নোট",agoNow:"এইমাত্র",agoMin:"{n} মিনিট আগে",agoHour:"{n} ঘণ্টা আগে",openDrive:"Drive-এ খুলুন",pickExp:"চালানটি কোন খরচের তা বাছুন",linkInv:"যুক্ত করুন",pickStage:"ধাপ বাছুন",addToStage:"ধাপে যোগ",dismiss:"উপেক্ষা",
+Object.assign(I18N.bn,{tg_acc:"হিসাব",tg_proj:"সাধারণ প্রকল্প",tg_field:"মাঠ",tg_admin:"প্রশাসন",tg_masar:"উপস্থিতি",tab_masar:"মাসার — উপস্থিতি ও মাঠের কাজ",dToday:"আজ",dYesterday:"গতকাল",healthScore:"ফলো-আপ সম্পূর্ণতা",healthSub:"তিন সূচকের গড়",mDoc:"নথিভুক্তি",mDocSub:"সম্পন্ন প্রকল্পের ধাপ",mInv:"চালান",mInvSub:"চালানসহ খরচ",mEv:"প্রমাণ",mEvSub:"নথিভুক্ত দিন (৭ দিন)",rf_all:"সব",rf_invoice:"চালান",rf_docs:"নথি",tab_updates:"হালনাগাদ ও নোট",agoNow:"এইমাত্র",agoMin:"{n} মিনিট আগে",agoHour:"{n} ঘণ্টা আগে",openDrive:"Drive-এ খুলুন",pickExp:"চালানটি কোন খরচের তা বাছুন",linkInv:"যুক্ত করুন",pickStage:"ধাপ বাছুন",addToStage:"ধাপে যোগ",dismiss:"উপেক্ষা",
   lastSync:"শেষ Drive যাচাই",syncRes:"{d} নথি · {e} প্রমাণ · {i} চালান",neverSync:"এখনো যাচাই হয়নি",needReview:"পর্যালোচনা দরকার",fromDrive:"Drive থেকে আসা ফাইল",autoGaps:"ঘাটতি",gapsSub:"স্বয়ংক্রিয় হিসাব",todayUpd:"আজকের হালনাগাদ",sysAndDrive:"সিস্টেম ও Drive",
   trigOff:"স্বয়ংক্রিয় যাচাই এখনো চালু হয়নি",trigOn:"প্রতি ১৫ মিনিটে Drive যাচাই হয়",syncNow:"এখন Drive যাচাই",reloadData:"তথ্য রিফ্রেশ",syncing:"যাচাই চলছে…",syncBusy:"আরেকটি যাচাই চলছে, একটু পরে চেষ্টা করুন",syncDone:"যাচাই শেষ · {n}টি নতুন ফাইল",
   dismissAllInv:"সব চালান উপেক্ষা ({n})",noPending:"পর্যালোচনার কিছু নেই",noGaps:"কোনো ঘাটতি নেই",gapDocsT:"নথিভুক্তি",gapEvT:"প্রমাণ (শেষ ৭ দিন)",gapInvT:"চালান",
@@ -2433,6 +2487,236 @@ async function doExport(btn){
   if(S.token){try{await boot();return}catch(_){}}
   $("#loginView").hidden=false;
 })();
+
+/* ============================ مسار GPS AUTO — لوحة الإدارة ============================ */
+const MS_C={green:"var(--ms-green)",red:"var(--ms-red)",orange:"var(--ms-orange)",blue:"var(--ms-blue)",purple:"var(--ms-purple)",yellow:"var(--ms-yellow)",brown:"var(--ms-brown)",gray:"var(--ms-gray)",black:"var(--ms-black)"};
+const MS_EMO={green:"🟢",red:"🔴",orange:"🟠",blue:"🔵",purple:"🟣",yellow:"🟡",brown:"🟤",gray:"⚪",black:"⚫"};
+const MS_TXT={
+ ar:{title:"مسار — الحضور والمهام الميدانية",sub:"حضور وانصراف تلقائي عند مقرات العمل المعتمدة فقط · بلا تتبّع مستمر",live:"تحديث تلقائي كل دقيقة",
+  s_board:"لوحة اليوم",s_tl:"سجل اليوم",s_sites:"المقرات والمهام",s_leaves:"الإجازات والاستئذان",s_rep:"التقارير",s_dev:"الأجهزة",s_set:"الإعدادات",
+  k_total:"إجمالي الموظفين",k_present:"الحاضرون",k_left:"المنصرفون",k_late:"المتأخرون",k_absent:"لم يسجّلوا بعد",k_field:"في مهام ميدانية",k_leave:"في إجازة/استئذان",k_stale:"بيانات قديمة",k_inactive:"غير نشط",
+  lastEv:"آخر حدث",src:"المصدر",site:"المقر",firstIn:"أول حضور",hours:"ساعات اليوم",device:"الجهاز",noDev:"لا يوجد جهاز مسجّل",never:"لا توجد أحداث",
+  caveat:"الحالة مبنية على آخر حدث مسجّل ووقته — وليست دليلاً على مكان الموظف الآن.",enter:"دخول",exit:"خروج",lateBy:"متأخر {n} د",
+  addSite:"إضافة مقر",suggest:"اقتراحات من الجوامع والمشاريع",name:"الاسم",kind:"النوع",radius:"نصف القطر (م)",coords:"الإحداثيات",assignees:"المكلَّفون",period:"الفترة",active:"نشط",
+  k_office:"مكتب",k_mosque:"جامع",k_project:"موقع مشروع",k_task:"مهمة ميدانية",myLoc:"استخدم موقعي الحالي",map:"الخريطة",all:"الجميع",edit:"تعديل",del:"حذف",save:"حفظ",cancel:"إلغاء",
+  lat:"خط العرض",lng:"خط الطول",org:"المؤسسة",branch:"الفرع/المنطقة",from:"من",to:"إلى",note:"ملاحظة",iosNote:"كل جهاز يراقب حتى 19 مقراً (حدّ iPhone)، تُقدَّم المهام الحالية المكلَّف بها.",
+  manual:"تصحيح يدوي",reason:"السبب (إلزامي)",emp:"الموظف",type:"الحدث",day:"اليوم",time:"الساعة",
+  lv_leave:"إجازة",lv_sick:"إجازة مرضية",lv_permission:"استئذان",lv_mission:"مهمة رسمية",pending:"بانتظار القرار",approved:"معتمد",rejected:"مرفوض",approve:"اعتماد",reject:"رفض",addLeave:"تسجيل إجازة",
+  run:"عرض التقرير",csv:"تصدير CSV",present:"حضور",late:"تأخير",absent:"غياب",leave:"إجازة",field:"ميداني",workDays:"أيام العمل",
+  revoke:"إلغاء الجهاز",platform:"النظام",lastSeen:"آخر اتصال",consent:"الموافقة",appVer:"الإصدار",revoked:"ملغى",
+  workStart:"بداية الدوام",workEnd:"نهاية الدوام",grace:"سماحية التأخير (د)",stale:"تُعدّ البيانات قديمة بعد (ساعة)",fresh:"«وصل للمهمة» ثم «قيد التنفيذ» بعد (د)",weekend:"العطلة الأسبوعية",tz:"المنطقة الزمنية",
+  privT:"الخصوصية بالتصميم",privB:"التطبيق يرسل فقط «دخول/خروج» عند المقرات المعتمدة مع الوقت. لا تُرسل إحداثيات ولا مسار حركة ولا موقع المنزل، ويستطيع الموظف إيقاف المشاركة من التطبيق، ويستطيع المشرف إلغاء أي جهاز.",
+  saved:"تم الحفظ",noSites:"لا توجد مقرات بعد — أضف أول مقر أو استخدم الاقتراحات.",needCoords:"أكمل الإحداثيات ثم احفظ",confirmDel:"حذف هذا المقر؟",confirmRev:"إلغاء هذا الجهاز؟ سيحتاج الموظف لتسجيل الدخول من جديد في التطبيق.",
+  appGuide:"دليل التطبيق",filterAll:"عرض الكل",dowN:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]},
+ en:{title:"Masar — attendance & field tasks",sub:"Automatic check-in/out at approved sites only · no continuous tracking",live:"Auto-refresh every minute",
+  s_board:"Today",s_tl:"Today's log",s_sites:"Sites & tasks",s_leaves:"Leave & permissions",s_rep:"Reports",s_dev:"Devices",s_set:"Settings",
+  k_total:"Employees",k_present:"Present",k_left:"Left",k_late:"Late",k_absent:"Not checked in",k_field:"On field tasks",k_leave:"On leave",k_stale:"Stale data",k_inactive:"Inactive",
+  lastEv:"Last event",src:"Source",site:"Site",firstIn:"First in",hours:"Hours today",device:"Device",noDev:"No device registered",never:"No events",
+  caveat:"Status reflects the last recorded event and its time — not proof of where the employee is now.",enter:"Enter",exit:"Exit",lateBy:"{n} min late",
+  addSite:"Add site",suggest:"Suggestions from mosques & projects",name:"Name",kind:"Type",radius:"Radius (m)",coords:"Coordinates",assignees:"Assigned",period:"Period",active:"Active",
+  k_office:"Office",k_mosque:"Mosque",k_project:"Project site",k_task:"Field task",myLoc:"Use my current location",map:"Map",all:"Everyone",edit:"Edit",del:"Delete",save:"Save",cancel:"Cancel",
+  lat:"Latitude",lng:"Longitude",org:"Organisation",branch:"Branch/area",from:"From",to:"To",note:"Note",iosNote:"Each phone watches up to 19 sites (iPhone limit); current assigned tasks come first.",
+  manual:"Manual correction",reason:"Reason (required)",emp:"Employee",type:"Event",day:"Day",time:"Time",
+  lv_leave:"Leave",lv_sick:"Sick leave",lv_permission:"Permission",lv_mission:"Official mission",pending:"Pending",approved:"Approved",rejected:"Rejected",approve:"Approve",reject:"Reject",addLeave:"Record leave",
+  run:"Run report",csv:"Export CSV",present:"Present",late:"Late",absent:"Absent",leave:"Leave",field:"Field",workDays:"Work days",
+  revoke:"Revoke device",platform:"Platform",lastSeen:"Last seen",consent:"Consent",appVer:"Version",revoked:"Revoked",
+  workStart:"Work starts",workEnd:"Work ends",grace:"Late grace (min)",stale:"Data is stale after (h)",fresh:"\"Arrived\" becomes \"in progress\" after (min)",weekend:"Weekend",tz:"Time zone",
+  privT:"Privacy by design",privB:"The app only sends enter/exit at approved sites with the time. No coordinates, no movement trail, no home location. Employees can stop sharing in the app; admins can revoke any device.",
+  saved:"Saved",noSites:"No sites yet — add one or use the suggestions.",needCoords:"Complete the coordinates, then save",confirmDel:"Delete this site?",confirmRev:"Revoke this device? The employee will need to sign in again in the app.",
+  appGuide:"App guide",filterAll:"Show all",dowN:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]}};
+const mt=k=>((MS_TXT[LANG]||MS_TXT.en)[k]??MS_TXT.ar[k]??k);
+const msTz=()=>(S.ms&&S.ms.settings&&S.ms.settings.tz)||"Asia/Dhaka";
+const msTime=iso=>{if(!iso)return"—";try{return new Intl.DateTimeFormat(LANG==="ar"?"ar-EG":LANG==="bn"?"bn-BD":"en-GB",{timeZone:msTz(),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(iso))}catch(_){return String(iso).slice(11,16)}};
+const msHM=()=>{try{return new Intl.DateTimeFormat("en-GB",{timeZone:msTz(),hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date())}catch(_){return""}};
+const msDT=iso=>{if(!iso)return"—";try{return new Intl.DateTimeFormat(LANG==="ar"?"ar-EG":LANG==="bn"?"bn-BD":"en-GB",{timeZone:msTz(),day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(iso))}catch(_){return String(iso).slice(0,16)}};
+const msAgo=iso=>{if(!iso)return"";const m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return t("agoNow");if(m<60)return t("agoMin").replace("{n}",m);if(m<48*60)return t("agoHour").replace("{n}",Math.round(m/60));return msDT(iso)};
+const msDot=c=>`<span class="ms-dot" style="--c:${MS_C[c]||MS_C.gray}"></span>`;
+const msStateTag=r=>`<span class="ms-st" style="--c:${MS_C[r.color]}">${MS_EMO[r.color]||""} ${esc(r.label)}</span>`;
+
+async function msLoad(force){
+  if(S.msBusy)return;if(!force&&S.ms&&Date.now()-S.msAt<45000)return;
+  S.msBusy=true;try{S.ms=await api("attDashboard");S.msAt=Date.now();S.msErr=null}catch(e){S.msErr=errText(e)}finally{S.msBusy=false}
+}
+function msTick(){clearTimeout(S.msTimer);S.msTimer=setTimeout(async()=>{if(S.tab!=="masar"||document.hidden){msTick();return}await msLoad(true);if(S.tab==="masar"&&!document.querySelector("dialog[open]"))vMasar($("#view"));msTick()},60000)}
+
+function vMasar(v){
+  if(!S.ms){v.innerHTML=`<div class="panel empty">${S.msErr?esc(S.msErr):t("loading")}</div>`;if(!S.msErr)msLoad(true).then(()=>{if(S.tab==="masar")vMasar(v)});return}
+  msTick();
+  const d=S.ms,sub=S.msSub||"board",canE=PG("masar","e"),canA=PG("masar","a");
+  const pendL=(d.leaves||[]).filter(l=>l.status==="pending").length;
+  setTabBadge("masar",pendL);
+  const subs=["board","tl","sites","leaves","rep","dev","set"].filter(k=>k!=="set"||canE);
+  v.innerHTML=`<section class="ms-hero"><div><h2>📍 ${mt("title")}</h2><p>${mt("sub")}</p></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="ms-live"><i></i>${mt("live")} · ${msTime(new Date(S.msAt).toISOString())}</span>
+    <button class="btn small" type="button" id="msRef">↻ ${t("refresh")}</button></div></section>
+  <nav class="ms-sub" role="tablist">${subs.map(k=>`<button type="button" data-ms="${k}" aria-pressed="${sub===k}">${mt("s_"+k)}${k==="leaves"&&pendL?`<span class="tbadge">${pendL}</span>`:""}</button>`).join("")}</nav>
+  <div id="msBody"></div>`;
+  $("#msRef").onclick=async()=>{await msLoad(true);vMasar(v)};
+  v.querySelectorAll("[data-ms]").forEach(b=>b.onclick=()=>{S.msSub=b.dataset.ms;vMasar(v)});
+  const B=$("#msBody");
+  ({board:msBoard,tl:msTimeline,sites:msSites,leaves:msLeaves,rep:msReport,dev:msDevices,set:msSettings})[sub](B,d,{canE,canA});
+}
+
+function msBoard(B,d){
+  const K=d.kpi,f=S.msF||"";
+  const kp=[["total","",""],["present","green","present,late"],["left","red","left"],["late","yellow","late"],["absent","orange","absent"],["field","purple","arrived,field"],["leave","brown","leave"],["stale","gray","stale"],["inactive","black","inactive"]];
+  const rows=(d.rows||[]).filter(r=>!f||f.split(",").includes(r.state)).sort((a,b)=>(a.state==="inactive")-(b.state==="inactive")||String(a.name).localeCompare(String(b.name),"ar"));
+  const order=["green","red","orange","blue","purple","yellow","brown","gray","black"],lab={};Object.values(d.states||{}).forEach(s=>{if(!lab[s.color])lab[s.color]=s.label});
+  B.innerHTML=`<div class="ms-kpis">${kp.map(([k,c,fl])=>`<button type="button" class="ms-kpi" data-f="${fl}" aria-pressed="${f===fl&&!!fl}" style="--c:${c?MS_C[c]:"var(--ink)"}"><b>${K[k]??0}</b><span>${mt("k_"+k)}</span></button>`).join("")}</div>
+  <div class="ms-legend">${order.map(c=>`<span>${msDot(c)}${esc(lab[c]||"")}</span>`).join("")}</div>
+  ${f?`<p><button class="btn small" type="button" id="msAll">${mt("filterAll")}</button></p>`:""}
+  <div class="ms-grid">${rows.map(r=>{const L=r.last;return `<article class="ms-card" style="--c:${MS_C[r.color]}">
+    <div class="hd"><div class="ms-av">${esc(String(r.name||"?").trim().charAt(0))}</div><div style="min-width:0"><h4>${esc(r.name)}</h4>${msStateTag(r)}</div></div>
+    <dl class="ms-meta">
+      <dt>${mt("lastEv")}</dt><dd>${L?`${L.type==="exit"?"↩︎ "+mt("exit"):"↪︎ "+mt("enter")} · ${esc(L.siteName)} · ${msDT(L.at)}`:mt("never")}</dd>
+      ${L?`<dt>${mt("src")}</dt><dd>${esc(L.sourceLabel||L.source)}</dd>`:""}
+      ${r.firstIn?`<dt>${mt("firstIn")}</dt><dd>${esc(r.firstIn)}${r.lateMin?` · <span style="color:var(--warn)">${mt("lateBy").replace("{n}",r.lateMin)}</span>`:""}</dd>`:""}
+      ${r.hours?`<dt>${mt("hours")}</dt><dd>${r.hours}</dd>`:""}
+      <dt>${mt("device")}</dt><dd>${r.device?`${esc(r.device.platform||"")} · ${msAgo(r.device.lastSeenAt)}`:`<span style="color:var(--muted)">${mt("noDev")}</span>`}</dd>
+    </dl>${r.why?`<div class="ms-note">${esc(r.why)}</div>`:""}</article>`}).join("")||`<div class="ms-empty">—</div>`}</div>
+  <p class="ms-note" style="margin-top:12px">ⓘ ${mt("caveat")}</p>
+  <div class="ms-priv"><span style="font-size:1.4rem">🔒</span><div><b>${mt("privT")}</b>${mt("privB")}</div></div>`;
+  B.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{S.msF=S.msF===b.dataset.f?"":b.dataset.f;msBoard(B,d)});
+  $("#msAll")&&($("#msAll").onclick=()=>{S.msF="";msBoard(B,d)});
+}
+
+function msTimeline(B,d,{canA}){
+  const ev=d.events||[];
+  const colorOf=e=>e.type==="exit"?(e.siteKind==="task"?"purple":"red"):(e.siteKind==="task"?"blue":"green");
+  B.innerHTML=`<section class="panel"><div class="ph"><h3 class="sec-h">${mt("s_tl")} · ${esc(d.today)}</h3>${canA?`<button class="btn small" type="button" id="msMan">✎ ${mt("manual")}</button>`:""}</div>
+  ${ev.length?`<ol class="ms-tl">${ev.map(e=>`<li><span class="tm">${msTime(e.eventAt)}</span>${msDot(colorOf(e))}<div class="tx"><b>${esc(e.userName)}</b> — ${e.type==="exit"?mt("exit"):mt("enter")} · ${esc(e.siteName)}
+    <small>${esc(e.sourceLabel||e.source)}${e.note?` · ${esc(e.note)}`:""}${e.by?` · ${esc(e.by)}`:""}</small></div></li>`).join("")}</ol>`:`<div class="ms-empty">${mt("never")}</div>`}</section>`;
+  $("#msMan")&&($("#msMan").onclick=()=>msManualDlg(d));
+}
+
+function msSites(B,d,{canE,canA}){
+  const st=d.sites||[],staff=d.staff||[],nm=id=>(staff.find(s=>s.id===id)||{}).name||id;
+  B.innerHTML=`<section class="panel"><div class="ph"><h3 class="sec-h">${mt("s_sites")} <span class="ms-kind">${st.filter(s=>s.active).length}</span></h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${canA?`<button class="btn small" type="button" id="msSug">✨ ${mt("suggest")}</button><button class="btn primary small" type="button" id="msAdd">+ ${mt("addSite")}</button>`:""}</div></div>
+  <p class="ms-note" style="padding:0 16px;border:0">ⓘ ${mt("iosNote")}</p>
+  ${st.length?`<div class="tscroll"><table class="ms-tbl"><thead><tr><th>${mt("name")}</th><th>${mt("kind")}</th><th>${mt("coords")}</th><th>${mt("radius")}</th><th>${mt("assignees")}</th><th>${mt("period")}</th><th></th></tr></thead><tbody>
+  ${st.map(s=>`<tr style="${s.active?"":"opacity:.55"}"><td><b>${esc(s.name)}</b>${s.branch?`<br><small class="muted">${esc(s.branch)}</small>`:""}</td><td><span class="ms-kind">${mt("k_"+s.kind)}</span></td>
+    <td class="num">${s.lat&&s.lng?`<a href="https://www.google.com/maps?q=${+s.lat},${+s.lng}" target="_blank" rel="noopener">${(+s.lat).toFixed(5)}, ${(+s.lng).toFixed(5)}</a>`:"—"}</td><td class="num">${s.radius||""}</td>
+    <td>${s.kind==="task"?((s.assignees||[]).length?(s.assignees||[]).map(nm).map(esc).join("، "):mt("all")):mt("all")}</td><td class="num">${s.from||s.to?`${esc(s.from||"…")} → ${esc(s.to||"…")}`:"—"}</td>
+    <td>${canE?`<button class="btn small" type="button" data-se="${esc(s.id)}">${mt("edit")}</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="ms-empty">${mt("noSites")}</div>`}</section><div id="msSugBox"></div>`;
+  $("#msAdd")&&($("#msAdd").onclick=()=>msSiteDlg(null,d));
+  B.querySelectorAll("[data-se]").forEach(b=>b.onclick=()=>msSiteDlg(st.find(s=>s.id===b.dataset.se),d));
+  $("#msSug")&&($("#msSug").onclick=async()=>{const box=$("#msSugBox");box.innerHTML=`<div class="panel empty">${t("loading")}</div>`;
+    try{const r=await api("attSuggest");box.innerHTML=`<section class="panel" style="margin-top:14px"><div class="ph"><h3 class="sec-h">${mt("suggest")}</h3></div>${r.suggestions.length?`<div class="tscroll"><table class="ms-tbl"><tbody>${r.suggestions.map((x,i)=>`<tr><td><b>${esc(x.name)}</b>${x.branch?` <small class="muted">${esc(x.branch)}</small>`:""}</td><td><span class="ms-kind">${mt("k_"+x.kind)}</span></td><td><button class="btn small" type="button" data-sg="${i}">+ ${mt("addSite")}</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="ms-empty">—</div>`}</section>`;
+      box.querySelectorAll("[data-sg]").forEach(b=>b.onclick=()=>msSiteDlg(Object.assign({active:true,radius:150},r.suggestions[+b.dataset.sg]),d,true))}catch(e){box.innerHTML=`<div class="panel empty">${esc(errText(e))}</div>`}});
+}
+
+function msDlg(title,html,onSave,extra){
+  let dl=$("#dlgMs");if(!dl){dl=document.createElement("dialog");dl.id="dlgMs";dl.className="wide";document.body.appendChild(dl)}
+  dl.innerHTML=`<form novalidate><h2>${title}</h2>${html}<div class="err" id="msErr" hidden></div>
+   <div class="actions"><div>${extra||""}</div><div class="r"><button class="btn" type="button" data-x>${mt("cancel")}</button><button class="btn primary" type="submit">${mt("save")}</button></div></div></form>`;
+  dl.querySelector("[data-x]").onclick=()=>dl.close();
+  dl.querySelector("form").onsubmit=async e=>{e.preventDefault();const btn=dl.querySelector("[type=submit]");btn.disabled=true;
+    try{await onSave(dl);dl.close();toast(mt("saved"));await msLoad(true);vMasar($("#view"))}catch(x){showErr(dl.querySelector("#msErr"),x&&x.code?errText(x):String(x&&x.message||x))}finally{btn.disabled=false}};
+  dl.showModal();return dl;
+}
+function msSiteDlg(s,d,fromSug){
+  s=s||{kind:"office",radius:150,active:true};const isNew=!s.id,staff=(d.staff||[]).filter(x=>x.active);
+  const dl=msDlg((isNew?"+ ":"✎ ")+(s.name?esc(s.name):mt("addSite")),`<div class="fgrid">
+   <div class="field req full"><label>${mt("name")}</label><input id="ms_name" value="${esc(s.name||"")}"></div>
+   <div class="field"><label>${mt("kind")}</label><select id="ms_kind">${["office","mosque","project","task"].map(k=>`<option value="${k}"${s.kind===k?" selected":""}>${mt("k_"+k)}</option>`).join("")}</select></div>
+   <div class="field"><label>${mt("radius")}</label><input id="ms_rad" type="number" min="50" max="2000" step="10" value="${esc(s.radius||150)}"></div>
+   <div class="field req"><label>${mt("lat")}</label><input id="ms_lat" inputmode="decimal" dir="ltr" value="${esc(s.lat||"")}" placeholder="23.810331"></div>
+   <div class="field req"><label>${mt("lng")}</label><input id="ms_lng" inputmode="decimal" dir="ltr" value="${esc(s.lng||"")}" placeholder="90.412521"></div>
+   <div class="field full" style="flex-direction:row;gap:8px;flex-wrap:wrap"><button class="btn small" type="button" id="ms_geo">📍 ${mt("myLoc")}</button><a class="btn small" id="ms_map" target="_blank" rel="noopener" href="https://www.google.com/maps">🗺️ ${mt("map")}</a></div>
+   <div class="field"><label>${mt("org")}</label><input id="ms_org" value="${esc(s.org||"")}"></div>
+   <div class="field"><label>${mt("branch")}</label><input id="ms_br" value="${esc(s.branch||"")}"></div>
+   <div class="field full" id="ms_taskbox"><label>${mt("assignees")}</label><div style="display:flex;flex-wrap:wrap;gap:6px 14px">${staff.map(x=>`<label style="display:inline-flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" value="${esc(x.id)}"${(s.assignees||[]).includes(x.id)?" checked":""}>${esc(x.name)}</label>`).join("")}</div><small class="muted">${mt("all")} = —</small></div>
+   <div class="field"><label>${mt("from")}</label><input id="ms_from" type="date" value="${esc(s.from||"")}"></div>
+   <div class="field"><label>${mt("to")}</label><input id="ms_to" type="date" value="${esc(s.to||"")}"></div>
+   <div class="field full"><label>${mt("note")}</label><input id="ms_note" value="${esc(s.note||"")}"></div>
+   <label class="full" style="display:inline-flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="ms_act" style="width:18px;height:18px"${s.active!==false?" checked":""}>${mt("active")}</label>
+  </div>${fromSug?`<p class="ms-note">${mt("needCoords")}</p>`:""}`,async dl=>{
+    const g=id=>dl.querySelector("#"+id);
+    const site={id:s.id,name:g("ms_name").value,kind:g("ms_kind").value,radius:+g("ms_rad").value,lat:+String(g("ms_lat").value).replace(",","."),lng:+String(g("ms_lng").value).replace(",","."),org:g("ms_org").value,branch:g("ms_br").value,
+      assignees:[...dl.querySelectorAll("#ms_taskbox input:checked")].map(x=>x.value),from:g("ms_from").value,to:g("ms_to").value,note:g("ms_note").value,active:g("ms_act").checked,mosque:s.mosque||"",projectId:s.projectId||""};
+    await api("attSaveSite",{site})},
+   !isNew&&PG("masar","d")?`<button class="btn danger" type="button" id="ms_del">${mt("del")}</button>`:"");
+  const g=id=>dl.querySelector("#"+id),syncK=()=>{const tk=g("ms_kind").value==="task";g("ms_taskbox").hidden=!tk;g("ms_from").closest(".field").hidden=!tk;g("ms_to").closest(".field").hidden=!tk};
+  const syncMap=()=>{const a=+g("ms_lat").value,b=+g("ms_lng").value;g("ms_map").href=a&&b?`https://www.google.com/maps?q=${a},${b}`:"https://www.google.com/maps"};
+  g("ms_kind").onchange=syncK;syncK();g("ms_lat").oninput=g("ms_lng").oninput=syncMap;syncMap();
+  // نسخ "lat, lng" من خرائط Google في خانة واحدة
+  g("ms_lat").addEventListener("paste",e=>{const tx=(e.clipboardData||window.clipboardData).getData("text");const m=tx.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);if(m){e.preventDefault();g("ms_lat").value=m[1];g("ms_lng").value=m[2];syncMap()}});
+  g("ms_geo").onclick=()=>{if(!navigator.geolocation){toast("GPS ✗");return}g("ms_geo").disabled=true;
+    navigator.geolocation.getCurrentPosition(p=>{g("ms_lat").value=p.coords.latitude.toFixed(6);g("ms_lng").value=p.coords.longitude.toFixed(6);syncMap();g("ms_geo").disabled=false;toast(`± ${Math.round(p.coords.accuracy)} m`)},
+      err=>{g("ms_geo").disabled=false;toast(err.message)},{enableHighAccuracy:true,timeout:15000})};
+  g("ms_del")&&(g("ms_del").onclick=async()=>{dl.close();if(!await confirmDel(mt("confirmDel")))return;try{await api("attDeleteSite",{id:s.id});await msLoad(true);vMasar($("#view"))}catch(e){toast(errText(e))}});
+}
+
+function msManualDlg(d){
+  const staff=(d.staff||[]).filter(x=>x.active),sites=(d.sites||[]).filter(s=>s.active);
+  msDlg("✎ "+mt("manual"),`<div class="fgrid">
+   <div class="field req"><label>${mt("emp")}</label><select id="mm_u">${staff.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select></div>
+   <div class="field req"><label>${mt("site")}</label><select id="mm_s">${sites.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select></div>
+   <div class="field"><label>${mt("type")}</label><select id="mm_t"><option value="enter">${mt("enter")}</option><option value="exit">${mt("exit")}</option></select></div>
+   <div class="field"><label>${mt("day")}</label><input id="mm_d" type="date" value="${esc(d.today)}"></div>
+   <div class="field"><label>${mt("time")}</label><input id="mm_h" type="time" value="${msHM()}"></div>
+   <div class="field req full"><label>${mt("reason")}</label><input id="mm_n"></div></div>`,async dl=>{
+    const g=id=>dl.querySelector("#"+id);
+    await api("attManual",{event:{userId:g("mm_u").value,siteId:g("mm_s").value,type:g("mm_t").value,day:g("mm_d").value,time:g("mm_h").value,note:g("mm_n").value}})});
+}
+
+function msLeaves(B,d,{canE}){
+  const L=d.leaves||[],stC={pending:"warn",approved:"ok",rejected:"bad"};
+  B.innerHTML=`<section class="panel"><div class="ph"><h3 class="sec-h">${mt("s_leaves")}</h3>${PG("masar","a")?`<button class="btn small" type="button" id="msLv">+ ${mt("addLeave")}</button>`:""}</div>
+  ${L.length?`<div class="tscroll"><table class="ms-tbl"><thead><tr><th>${mt("emp")}</th><th>${mt("kind")}</th><th>${mt("period")}</th><th>${mt("note")}</th><th></th></tr></thead><tbody>
+  ${L.map(l=>`<tr><td><b>${esc(l.userName)}</b><br><small class="muted">${msDT(l.createdAt)}</small></td><td>${msDot("brown")} ${mt("lv_"+l.type)}</td>
+   <td class="num">${esc(l.from)}${l.to&&l.to!==l.from?" → "+esc(l.to):""}${l.fromTime?` · ${esc(l.fromTime)}–${esc(l.toTime||"")}`:""}</td><td>${esc(l.note||"")}</td>
+   <td>${l.status==="pending"&&canE?`<button class="btn small primary" type="button" data-ok="${esc(l.id)}">${mt("approve")}</button> <button class="btn small" type="button" data-no="${esc(l.id)}">${mt("reject")}</button>`:`<span class="pill ${stC[l.status]||"mute"}">${mt(l.status)}</span>${l.decidedBy?`<br><small class="muted">${esc(l.decidedBy)}</small>`:""}`}</td></tr>`).join("")}</tbody></table></div>`:`<div class="ms-empty">—</div>`}</section>`;
+  const dec=async(id,ok)=>{try{await api("attDecideLeave",{id,approve:ok});await msLoad(true);vMasar($("#view"))}catch(e){toast(errText(e))}};
+  B.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>dec(b.dataset.ok,true));B.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>dec(b.dataset.no,false));
+  $("#msLv")&&($("#msLv").onclick=()=>{const staff=(d.staff||[]).filter(x=>x.active);msDlg("+ "+mt("addLeave"),`<div class="fgrid">
+    <div class="field req"><label>${mt("emp")}</label><select id="lv_u">${staff.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select></div>
+    <div class="field"><label>${mt("kind")}</label><select id="lv_t">${["leave","sick","permission","mission"].map(k=>`<option value="${k}">${mt("lv_"+k)}</option>`).join("")}</select></div>
+    <div class="field req"><label>${mt("from")}</label><input id="lv_f" type="date" value="${esc(d.today)}"></div><div class="field"><label>${mt("to")}</label><input id="lv_to" type="date" value="${esc(d.today)}"></div>
+    <div class="field"><label>${mt("from")} (${mt("time")})</label><input id="lv_ft" type="time"></div><div class="field"><label>${mt("to")} (${mt("time")})</label><input id="lv_tt" type="time"></div>
+    <div class="field full"><label>${mt("note")}</label><input id="lv_n"></div></div>`,async dl=>{const g=id=>dl.querySelector("#"+id);
+      await api("attLeave",{leave:{forUser:g("lv_u").value,type:g("lv_t").value,from:g("lv_f").value,to:g("lv_to").value,fromTime:g("lv_ft").value,toTime:g("lv_tt").value,note:g("lv_n").value}})})});
+}
+
+function msReport(B,d){
+  const td=d.today,first=td.slice(0,8)+"01",R=S.msRep;
+  const stC={present:"green",late:"yellow",absent:"orange",leave:"brown",off:"",field:"purple"},stL={present:"✓",late:"⏱",absent:"✗",leave:"إ",off:""};
+  B.innerHTML=`<section class="panel"><div class="ms-bar"><label>${mt("from")} <input type="date" id="rp_f" value="${esc(R?R.from:first)}"></label><label>${mt("to")} <input type="date" id="rp_t" value="${esc(R?R.to:td)}"></label>
+   <button class="btn primary small" type="button" id="rp_go">${mt("run")}</button>${R?`<button class="btn small" type="button" id="rp_csv">⬇ ${mt("csv")}</button>`:""}</div>
+  ${R?`<div class="tscroll"><table class="ms-tbl"><thead><tr><th>${mt("emp")}</th><th>${mt("workDays")}</th><th>${msDot("green")} ${mt("present")}</th><th>${msDot("yellow")} ${mt("late")}</th><th>${msDot("orange")} ${mt("absent")}</th><th>${msDot("brown")} ${mt("leave")}</th><th>${msDot("purple")} ${mt("field")}</th><th>${mt("hours")}</th></tr></thead><tbody>
+   ${R.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td class="num">${r.workDays}</td><td class="num">${r.present}</td><td class="num">${r.late}</td><td class="num">${r.absent}</td><td class="num">${r.leave}</td><td class="num">${r.field}</td><td class="num">${r.hours}</td></tr>`).join("")}</tbody></table></div>
+   <div class="tscroll" style="padding:10px 0"><table class="ms-tbl ms-mx"><thead><tr><th>${mt("emp")}</th>${R.days.map(x=>`<th style="text-align:center;font-size:.7rem">${x.slice(8)}<br>${mt("dowN")[new Date(x+"T12:00:00Z").getUTCDay()].slice(0,3)}</th>`).join("")}</tr></thead><tbody>
+   ${R.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td>${r.daily.map(x=>`<td class="c${stC[x.state]?"":" e"}" style="${stC[x.state]?`background:${MS_C[stC[x.state]]}`:""}" title="${esc(x.day)} ${esc(x.in)}–${esc(x.out)} · ${x.hours}h">${stL[x.state]??""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}</section>`;
+  $("#rp_go").onclick=async()=>{$("#rp_go").disabled=true;try{S.msRep=await api("attReport",{from:$("#rp_f").value,to:$("#rp_t").value});msReport(B,d)}catch(e){toast(errText(e));$("#rp_go").disabled=false}};
+  $("#rp_csv")&&($("#rp_csv").onclick=()=>{const rows=[];R.rows.forEach(r=>r.daily.forEach(x=>rows.push([r.name,x.day,x.state?mt(x.state==="off"?"weekend":x.state):"",x.in,x.out,x.hours,x.sources])));
+    downloadCsv(`masar-${R.from}_${R.to}.csv`,[mt("emp"),mt("day"),mt("kind"),mt("enter"),mt("exit"),mt("hours"),mt("src")],rows)});
+}
+
+function msDevices(B,d,{canE}){
+  const D=(d.devices||[]).slice().sort((a,b)=>(b.active===true)-(a.active===true)||String(b.lastSeenAt).localeCompare(String(a.lastSeenAt)));
+  B.innerHTML=`<section class="panel"><div class="ph"><h3 class="sec-h">${mt("s_dev")}</h3></div>${D.length?`<div class="tscroll"><table class="ms-tbl"><thead><tr><th>${mt("emp")}</th><th>${mt("platform")}</th><th>${mt("appVer")}</th><th>${mt("consent")}</th><th>${mt("lastSeen")}</th><th></th></tr></thead><tbody>
+  ${D.map(x=>`<tr style="${x.active?"":"opacity:.55"}"><td><b>${esc(x.userName)}</b></td><td>${esc(x.platform)} ${esc(x.model||"")}</td><td class="num">${esc(x.appVersion||"")}</td><td class="num">${msDT(x.consentAt)}</td><td>${msAgo(x.lastSeenAt)}</td>
+   <td>${x.active?(canE?`<button class="btn small danger" type="button" data-rv="${esc(x.id)}">${mt("revoke")}</button>`:""):`<span class="pill mute">${mt("revoked")}</span>`}</td></tr>`).join("")}</tbody></table></div>`:`<div class="ms-empty">${mt("noDev")}</div>`}</section>
+  <div class="ms-priv"><span style="font-size:1.4rem">📱</span><div><b>${mt("appGuide")}</b>${LANG==="ar"?"ثبّت تطبيق «مسار» على جوال الموظف، وسجّل الدخول برمزه نفسه في النظام، ووافق على شاشة الخصوصية، ثم اسمح بالموقع «دائماً». يظهر الجهاز هنا تلقائياً.":"Install the Masar app on the employee's phone, sign in with the same system code, accept the privacy screen, then allow location \"Always\". The device appears here automatically."}</div></div>`;
+  B.querySelectorAll("[data-rv]").forEach(b=>b.onclick=async()=>{if(!await confirmDel(mt("confirmRev")))return;try{await api("attRevoke",{id:b.dataset.rv});await msLoad(true);vMasar($("#view"))}catch(e){toast(errText(e))}});
+}
+
+function msSettings(B,d){
+  const s=d.settings||{};
+  B.innerHTML=`<section class="panel" style="padding:18px"><form id="msSet" class="fgrid" novalidate>
+   <div class="field"><label>${mt("workStart")}</label><input type="time" id="st_ws" value="${esc(s.workStart)}"></div>
+   <div class="field"><label>${mt("workEnd")}</label><input type="time" id="st_we" value="${esc(s.workEnd)}"></div>
+   <div class="field"><label>${mt("grace")}</label><input type="number" id="st_g" min="0" max="180" value="${esc(s.graceMin)}"></div>
+   <div class="field"><label>${mt("fresh")}</label><input type="number" id="st_f" min="5" max="240" value="${esc(s.taskFreshMin)}"></div>
+   <div class="field"><label>${mt("stale")}</label><input type="number" id="st_s" min="1" max="168" value="${esc(s.staleHours)}"></div>
+   <div class="field"><label>${mt("tz")}</label><select id="st_tz">${["Asia/Dhaka","Asia/Riyadh","Asia/Dubai","Asia/Karachi","Africa/Cairo","Europe/Istanbul"].map(z=>`<option${z===s.tz?" selected":""}>${z}</option>`).join("")}</select></div>
+   <div class="field full"><label>${mt("weekend")}</label><div style="display:flex;gap:6px 14px;flex-wrap:wrap">${mt("dowN").map((n,i)=>`<label style="display:inline-flex;gap:6px;font-weight:600"><input type="checkbox" value="${i}"${(s.weekend||[]).includes(i)?" checked":""}>${n}</label>`).join("")}</div></div>
+   <div class="full actions"><div></div><div class="r"><button class="btn primary" type="submit">${mt("save")}</button></div></div></form></section>`;
+  $("#msSet").onsubmit=async e=>{e.preventDefault();try{await api("attSettings",{settings:{workStart:$("#st_ws").value,workEnd:$("#st_we").value,graceMin:+$("#st_g").value,taskFreshMin:+$("#st_f").value,staleHours:+$("#st_s").value,tz:$("#st_tz").value,
+    weekend:[...document.querySelectorAll("#msSet .full input[type=checkbox]:checked")].map(x=>+x.value)}});toast(mt("saved"));await msLoad(true);vMasar($("#view"))}catch(x){toast(errText(x))}};
+}
+
 </script>
 <script>
 /* ميلان ثلاثي الأبعاد يتبع المؤشر — يتوقف عند تفضيل تقليل الحركة أو اللمس */
