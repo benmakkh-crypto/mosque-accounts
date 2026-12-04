@@ -697,7 +697,7 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
 .ms-sub button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
 .ms-sub button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .ms-sub .tbadge{position:static;margin-inline-start:6px}
-.ms-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:14px}
+.ms-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin-bottom:14px}
 .ms-kpi{border:1px solid var(--line2);border-radius:14px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:start;font:inherit;color:inherit;position:relative;overflow:hidden}
 .ms-kpi::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c,var(--ink))}
 .ms-kpi b{font-family:var(--f-num);font-size:1.55rem;line-height:1.1}
@@ -1147,7 +1147,7 @@ $("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const err=$(
   try{const r=await api("login",{code:$("#loginCode").value});S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token)}catch(_){}$("#loginCode").value="";await boot()}
   catch(x){showErr(err,errText(x))}finally{btn.disabled=false}});
 function logout(expired){if(S.token&&!expired)api("logout").catch(()=>{});S.token=null;S.user=null;clearInterval(S.presTimer);S.presTimer=null;
-  try{localStorage.removeItem("tok");if(!expired){localStorage.removeItem("trust");localStorage.removeItem("snap")}}catch(_){}
+  try{localStorage.removeItem("tok");if(!expired){localStorage.removeItem("trust");localStorage.removeItem("snap");localStorage.removeItem("msnap")}}catch(_){}
   if(expired&&!S.reTrust){let tr=null;try{tr=localStorage.getItem("trust")}catch(_){}
     if(tr){S.reTrust=true;tryTrusted().then(ok=>{S.reTrust=false;if(!ok){$("#appView").hidden=true;$("#loginView").hidden=false}});return}}
   $("#appView").hidden=true;$("#loginView").hidden=false}
@@ -2553,8 +2553,8 @@ async function tryTrusted(){let tr=null;try{tr=localStorage.getItem("trust")}cat
 const MS_C={green:"var(--ms-green)",red:"var(--ms-red)",orange:"var(--ms-orange)",blue:"var(--ms-blue)",purple:"var(--ms-purple)",yellow:"var(--ms-yellow)",brown:"var(--ms-brown)",gray:"var(--ms-gray)",black:"var(--ms-black)",darkred:"var(--ms-darkred)"};
 const MS_EMO={green:"🟢",red:"🔴",orange:"🟠",blue:"🔵",purple:"🟣",yellow:"🟡",brown:"🟤",gray:"⚪",black:"⚫",darkred:"🟥"};
 const MS_TXT={
- ar:{title:"مسار — الحضور والمهام الميدانية",sub:"حضور وانصراف تلقائي عند مقرات العمل المعتمدة فقط · بلا تتبّع مستمر",live:"تحديث تلقائي كل دقيقة",
-  s_board:"لوحة اليوم",s_tl:"سجل اليوم",s_achv:"الإنجازات والموقع",s_sites:"المقرات والمهام",s_leaves:"الإجازات والاستئذان",s_rep:"التقارير",s_dev:"الأجهزة",s_set:"الإعدادات",
+ ar:{title:"مسار — الحضور والمهام الميدانية",sub:"الحضور والمواقع والتنقلات لموظفي الجوامع",live:"تحديث تلقائي كل دقيقة",
+  s_board:"لوحة اليوم",s_tl:"سجل اليوم",s_achv:"المواقع والتنقلات",s_sites:"المقرات والمهام",s_leaves:"الإجازات والاستئذان",s_rep:"التقارير",s_dev:"الأجهزة",s_set:"الإعدادات",
   k_total:"إجمالي الموظفين",k_present:"الحاضرون",k_left:"المنصرفون",k_late:"المتأخرون",k_absent:"لم يسجّلوا بعد",k_field:"في مهام ميدانية",k_leave:"في إجازة/استئذان",k_stale:"بيانات قديمة",k_inactive:"غير نشط",k_away:"بعيدون عن المواقع",
   lastEv:"آخر حدث",src:"المصدر",site:"المقر",firstIn:"أول حضور",hours:"ساعات اليوم",device:"الجهاز",noDev:"لا يوجد جهاز مسجّل",never:"لا توجد أحداث",
   caveat:"الحالة مبنية على آخر حدث مسجّل ووقته — وليست دليلاً على مكان الموظف الآن.",enter:"دخول",exit:"خروج",lateBy:"متأخر {n} د",
@@ -2566,11 +2566,11 @@ const MS_TXT={
   run:"عرض التقرير",csv:"تصدير CSV",present:"حضور",late:"تأخير",absent:"غياب",leave:"إجازة",field:"ميداني",workDays:"أيام العمل",
   revoke:"إلغاء الجهاز",platform:"النظام",lastSeen:"آخر اتصال",consent:"الموافقة",appVer:"الإصدار",revoked:"ملغى",
   workStart:"بداية الدوام",workEnd:"نهاية الدوام",grace:"سماحية التأخير (د)",stale:"تُعدّ البيانات قديمة بعد (ساعة)",fresh:"«وصل للمهمة» ثم «قيد التنفيذ» بعد (د)",weekend:"العطلة الأسبوعية",tz:"المنطقة الزمنية",
-  privT:"الخصوصية بالتصميم",privB:"التطبيق يرسل فقط «دخول/خروج» عند المقرات المعتمدة مع الوقت. لا تُرسل إحداثيات ولا مسار حركة ولا موقع المنزل، ويستطيع الموظف إيقاف المشاركة من التطبيق، ويستطيع المشرف إلغاء أي جهاز.",
+  privT:"الخصوصية بالتصميم",privB:"يُسجَّل موقع الموظف عند دخوله البرنامج، وكل 5 دقائق ما دام البرنامج مفتوحاً، وعند الانصراف. يظهر ذلك للموظف في نافذة «حضور اليوم»، ولا يُسجَّل شيء والبرنامج مغلق.",
   saved:"تم الحفظ",noSites:"لا توجد مقرات بعد — أضف أول مقر أو استخدم الاقتراحات.",needCoords:"أكمل الإحداثيات ثم احفظ",confirmDel:"حذف هذا المقر؟",confirmRev:"إلغاء هذا الجهاز؟ سيحتاج الموظف لتسجيل الدخول من جديد في التطبيق.",
   appGuide:"دليل التطبيق",filterAll:"عرض الكل",dowN:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]},
- en:{title:"Masar — attendance & field tasks",sub:"Automatic check-in/out at approved sites only · no continuous tracking",live:"Auto-refresh every minute",
-  s_board:"Today",s_tl:"Today's log",s_achv:"Achievements & location",s_sites:"Sites & tasks",s_leaves:"Leave & permissions",s_rep:"Reports",s_dev:"Devices",s_set:"Settings",
+ en:{title:"Masar — attendance & field tasks",sub:"Attendance, locations and movements of the mosque staff",live:"Auto-refresh every minute",
+  s_board:"Today",s_tl:"Today's log",s_achv:"Locations & movements",s_sites:"Sites & tasks",s_leaves:"Leave & permissions",s_rep:"Reports",s_dev:"Devices",s_set:"Settings",
   k_total:"Employees",k_present:"Present",k_left:"Left",k_late:"Late",k_absent:"Not checked in",k_field:"On field tasks",k_leave:"On leave",k_stale:"Stale data",k_inactive:"Inactive",k_away:"Away from sites",
   lastEv:"Last event",src:"Source",site:"Site",firstIn:"First in",hours:"Hours today",device:"Device",noDev:"No device registered",never:"No events",
   caveat:"Status reflects the last recorded event and its time — not proof of where the employee is now.",enter:"Enter",exit:"Exit",lateBy:"{n} min late",
@@ -2582,7 +2582,7 @@ const MS_TXT={
   run:"Run report",csv:"Export CSV",present:"Present",late:"Late",absent:"Absent",leave:"Leave",field:"Field",workDays:"Work days",
   revoke:"Revoke device",platform:"Platform",lastSeen:"Last seen",consent:"Consent",appVer:"Version",revoked:"Revoked",
   workStart:"Work starts",workEnd:"Work ends",grace:"Late grace (min)",stale:"Data is stale after (h)",fresh:"\"Arrived\" becomes \"in progress\" after (min)",weekend:"Weekend",tz:"Time zone",
-  privT:"Privacy by design",privB:"The app only sends enter/exit at approved sites with the time. No coordinates, no movement trail, no home location. Employees can stop sharing in the app; admins can revoke any device.",
+  privT:"Privacy by design",privB:"An employee's location is recorded at sign-in, every 5 minutes while the program is open, and at check-out. Employees are told this in the “Today's attendance” window; nothing is recorded while the program is closed.",
   saved:"Saved",noSites:"No sites yet — add one or use the suggestions.",needCoords:"Complete the coordinates, then save",confirmDel:"Delete this site?",confirmRev:"Revoke this device? The employee will need to sign in again in the app.",
   appGuide:"App guide",filterAll:"Show all",dowN:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]}};
 const mt=k=>((MS_TXT[LANG]||MS_TXT.en)[k]??MS_TXT.ar[k]??k);
@@ -2594,14 +2594,18 @@ const msAgo=iso=>{if(!iso)return"";const m=Math.round((Date.now()-new Date(iso))
 const msDot=c=>`<span class="ms-dot" style="--c:${MS_C[c]||MS_C.gray}"></span>`;
 const msStateTag=r=>`<span class="ms-st" style="--c:${MS_C[r.color]}">${MS_EMO[r.color]||""} ${esc(r.label)}</span>`;
 
-async function msLoad(force){
-  if(S.msBusy)return;if(!force&&S.ms&&Date.now()-S.msAt<45000)return;
-  S.msBusy=true;try{S.ms=await api("attDashboard");S.msAt=Date.now();S.msErr=null}catch(e){S.msErr=errText(e)}finally{S.msBusy=false}
+function msLoad(force){
+  if(S.msP)return S.msP;if(!force&&S.ms&&Date.now()-S.msAt<45000)return Promise.resolve();
+  S.msP=(async()=>{try{S.ms=await api("attDashboard");S.msAt=Date.now();S.msErr=null;try{localStorage.setItem("msnap",JSON.stringify({at:S.msAt,ms:S.ms}))}catch(_){}}
+    catch(e){S.msErr=errText(e)}finally{S.msP=null}})();
+  return S.msP;
 }
 function msTick(){clearTimeout(S.msTimer);S.msTimer=setTimeout(async()=>{if(S.tab!=="masar"||document.hidden){msTick();return}await msLoad(true);if(S.tab==="masar"&&!document.querySelector("dialog[open]"))vMasar($("#view"));msTick()},60000)}
 
 function vMasar(v){
-  if(!S.ms){v.innerHTML=`<div class="panel empty">${S.msErr?esc(S.msErr):t("loading")}</div>`;if(!S.msErr)msLoad(true).then(()=>{if(S.tab==="masar")vMasar(v)});return}
+  if(!S.ms){try{const c=JSON.parse(localStorage.getItem("msnap")||"null");if(c&&c.ms){S.ms=c.ms;S.msAt=c.at}}catch(_){}}
+  if(!S.ms){v.innerHTML=`<div class="panel empty">${S.msErr?esc(S.msErr):t("loading")}</div>`;if(!S.msErr&&!S.msP)msLoad(true).then(()=>{if(S.tab==="masar")vMasar($("#view"))});return}
+  if(Date.now()-(S.msAt||0)>45000&&!S.msP)msLoad(true).then(()=>{if(S.tab==="masar"&&!document.querySelector("dialog[open]"))vMasar($("#view"))});
   msTick();
   const d=S.ms,sub=S.msSub||"board",canE=PG("masar","e"),canA=PG("masar","a");
   const pendL=(d.leaves||[]).filter(l=>l.status==="pending").length;
@@ -2650,20 +2654,47 @@ function msTimeline(B,d,{canA}){
   $("#msMan")&&($("#msMan").onclick=()=>msManualDlg(d));
 }
 
+const msDist=(a,b,c,d)=>{const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))};
+function msLeaflet(){if(window.L)return Promise.resolve();if(S.lfP)return S.lfP;
+  S.lfP=new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
+    const sc=document.createElement("script");sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});return S.lfP}
+function msDrawMap(sites,C,staff,col){const el=$("#trMap");if(!el)return;
+  msLeaflet().then(()=>{if(!document.body.contains(el))return;const m=L.map(el,{scrollWheelZoom:false});
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);const pts=[];
+    sites.forEach(s=>{L.circle([+s.lat,+s.lng],{radius:+s.radius||150,color:"#16a34a",weight:2,fillOpacity:.12}).addTo(m).bindTooltip(s.name);pts.push([+s.lat,+s.lng])});
+    staff.forEach(x=>{const P=C.filter(c=>c.userId===x.id&&c.lat).map(c=>[+c.lat,+c.lng]);if(!P.length)return;
+      if(P.length>1)L.polyline(P,{color:col[x.id],weight:3,opacity:.8}).addTo(m);
+      L.circleMarker(P[0],{radius:6,color:col[x.id],fillOpacity:1}).addTo(m).bindTooltip(x.name+" — أول موقع");
+      L.circleMarker(P[P.length-1],{radius:8,color:"#fff",weight:2,fillColor:col[x.id],fillOpacity:1}).addTo(m).bindTooltip(x.name+" — آخر موقع");P.forEach(p=>pts.push(p))});
+    if(pts.length)m.fitBounds(pts,{padding:[30,30],maxZoom:15});else m.setView([21.48,92.05],11)}).catch(()=>{el.innerHTML='<div class="ms-empty">تعذّر تحميل الخريطة</div>'})}
 function msAchv(B,d){
-  const A=d.achv||[],C=d.checkins||[],tr=d.tracked||{},staff=(d.staff||[]).filter(x=>tr[x.id]);
+  const A=d.achv||[],tr=d.tracked||{},staff=(d.staff||[]).filter(x=>tr[x.id]),sites=(d.sites||[]).filter(s=>s.active&&s.lat);
+  const day=S.trDay||d.today,C=(S.trDay&&S.trDay!==d.today?(S.trData||[]):(d.checkins||[])).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));
   const byDay={};A.forEach(a=>(byDay[a.day]=byDay[a.day]||[]).push(a));
-  B.innerHTML=`<section class="panel"><div class="ph"><h3 class="sec-h">الموقع عند الدخول اليوم</h3><span class="small muted">نقطة واحدة عند الدخول والانصراف فقط</span></div>
-   <div class="tscroll"><table class="ms-tbl"><thead><tr><th>${mt("emp")}</th><th>الحالة</th><th>الوقت</th><th>أقرب مقر</th><th>المسافة</th><th>${mt("map")}</th></tr></thead><tbody>
-   ${staff.map(x=>{const L=C.filter(c=>c.userId===x.id);const c=L[0];return `<tr><td><b>${esc(x.name)}</b></td><td>${c?(c.inside?`${msDot("green")} داخل النطاق`:`${msDot("orange")} خارج النطاق`)+(c.kind==="out"?" · انصراف":""):`${msDot("gray")} لم يدخل البرنامج اليوم`}</td>
-     <td class="num">${c?msTime(c.at):"—"}</td><td>${c?esc(c.siteName||"—"):"—"}</td><td class="num">${c&&c.distance!==""?(c.distance>=1000?(c.distance/1000).toFixed(1)+" كم":c.distance+" م"):"—"}</td>
-     <td>${c&&c.lat?`<a href="https://www.google.com/maps?q=${+c.lat},${+c.lng}" target="_blank" rel="noopener">📍</a>`:""}</td></tr>`}).join("")||`<tr><td colspan="6" class="ms-empty">—</td></tr>`}</tbody></table></div></section>
+  const PAL=["#2563eb","#dc2626","#7c3aed","#ea580c","#0891b2","#be185d"],col={};staff.forEach((x,i)=>col[x.id]=PAL[i%PAL.length]);
+  const km=m=>m===""||m==null?"—":m>=1000?(m/1000).toFixed(1)+" كم":m+" م";
+  const place=c=>c.inside?`🟢 ${esc(c.siteName)}`:`📍 ${km(c.distance)} عن ${esc(c.siteName||"—")}`;
+  const moves=L=>{const out=[];let prev=null;L.forEach(c=>{const key=c.inside?"in:"+c.siteName:"out";const far=prev&&!c.inside&&!prev.inside&&prev.lat&&c.lat?msDist(prev.lat,prev.lng,c.lat,c.lng):0;
+    if(!prev||key!==(prev.inside?"in:"+prev.siteName:"out")||far>300||c.kind!=="auto"){out.push({c,from:prev});prev=c}});return out};
+  B.innerHTML=`<section class="panel"><div class="ph"><h3 class="sec-h">المواقع والتنقلات</h3>
+    <div style="display:flex;gap:8px;align-items:center"><input type="date" id="trDay" value="${esc(day)}"><button class="btn small" type="button" id="trGo">عرض</button></div></div>
+   <div id="trMap" dir="ltr" style="height:380px;margin:12px 16px;border-radius:14px;overflow:hidden;background:var(--sunk)"></div>
+   <div class="ms-legend" style="margin:0 16px 12px">${staff.map(x=>`<span><span class="ms-dot" style="--c:${col[x.id]}"></span>${esc(x.name)}</span>`).join("")}<span>⭕ نطاق الجامع</span></div>
+   ${staff.map(x=>{const L=C.filter(c=>c.userId===x.id),first=L[0],mv=moves(L);return `<div style="padding:10px 16px;border-top:1px solid var(--line2)">
+     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="ms-dot" style="--c:${col[x.id]}"></span><b>${esc(x.name)}</b>
+     ${first?`<span class="small">أول موقع عند الدخول: <b>${msTime(first.at)}</b> — ${place(first)} <a href="https://www.google.com/maps?q=${+first.lat},${+first.lng}" target="_blank" rel="noopener">خريطة</a></span>`:`<span class="small muted">لم يدخل البرنامج في هذا اليوم</span>`}</div>
+     ${mv.length>1?`<ol class="ms-tl" style="padding:6px 0 0">${mv.map(({c,from})=>`<li><span class="tm">${msTime(c.at)}</span><span class="ms-dot" style="--c:${c.inside?"var(--ms-green)":from&&from.inside?"var(--ms-yellow)":"var(--ms-darkred)"}"></span>
+       <div class="tx">${from?`من ${place(from)} ← إلى `:""}<b>${place(c)}</b> <a href="https://www.google.com/maps?q=${+c.lat},${+c.lng}" target="_blank" rel="noopener">📍</a><small>${c.kind==="in"?"دخول البرنامج":c.kind==="out"?"تسجيل انصراف":"فحص تلقائي"} · دقة ${c.acc||"?"} م</small></div></li>`).join("")}</ol>`:""}
+     ${L.length>1?`<div class="small" style="margin-top:4px"><a href="https://www.google.com/maps/dir/${L.filter((c,i)=>i===0||i===L.length-1||i%Math.ceil(L.length/8)===0).slice(0,10).map(c=>(+c.lat)+","+(+c.lng)).join("/")}" target="_blank" rel="noopener">🗺️ مسار اليوم على خرائط Google</a> · ${L.length} نقطة</div>`:""}</div>`}).join("")}
+  </section>
   <section class="panel" style="margin-top:14px"><div class="ph"><h3 class="sec-h">الإنجازات اليومية (آخر 7 أيام)</h3></div>
    ${Object.keys(byDay).length?Object.keys(byDay).sort().reverse().map(day=>`<div style="padding:10px 16px"><h4 style="margin:6px 0">${esc(day)}</h4>${byDay[day].map(a=>`<div class="ms-card" style="--c:${a.inside?"var(--ms-green)":"var(--ms-orange)"};margin-bottom:8px">
      <div class="hd"><b>${esc(a.userName)}</b><span class="ms-kind">${esc(a.siteName||"خارج المقرات")}</span><span class="small muted">${msTime(a.createdAt)}</span></div>
      <div style="white-space:pre-wrap">${esc(a.text)}</div>
      ${+a.cost?`<div class="small"><b>التكلفة:</b> ${(+a.cost).toLocaleString("en")} ৳</div>`:""}
      ${(a.purchases||[]).length?`<div class="small"><b>المشتريات (${(+a.purchasesTotal||0).toLocaleString("en")} ৳):</b> ${(a.purchases||[]).map(p=>esc(p.item)+(+p.amount?` (${(+p.amount).toLocaleString("en")})`:"")).join("، ")}</div>`:""}</div>`).join("")}</div>`).join(""):`<div class="ms-empty">لا توجد إنجازات مكتوبة بعد.</div>`}</section>`;
+  msDrawMap(sites,C,staff,col);
+  $("#trGo").onclick=async()=>{const v=$("#trDay").value;if(!v)return;S.trDay=v;if(v!==d.today){try{S.trData=(await api("attTrail",{day:v})).checkins||[]}catch(x){toast(errText(x));return}}msAchv(B,d)};
 }
 function msSites(B,d,{canE,canA}){
   const st=d.sites||[],staff=d.staff||[],nm=id=>(staff.find(s=>s.id===id)||{}).name||id;
