@@ -762,7 +762,7 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
       <div class="err" id="otpErr" hidden></div>
       <button class="btn primary" type="button" id="otpBtn"></button>
       <div class="small muted" id="otpHint" style="text-align:center"></div>
-      <button class="btn small" type="button" id="otpAlt" style="align-self:center;background:none;border:0;box-shadow:none;text-decoration:underline;color:var(--muted)"></button>
+      <button class="btn small" type="button" id="otpAlt" hidden style="display:none;align-self:center;background:none;border:0;box-shadow:none;text-decoration:underline;color:var(--muted)"></button>
     </div>
     <div id="codeBox" hidden style="display:flex;flex-direction:column;gap:12px">
       <div class="field"><label for="loginCode" data-t="loginCode"></label><input id="loginCode" type="password" inputmode="numeric" autocomplete="current-password"></div>
@@ -2855,6 +2855,7 @@ async function msGateInit(){
   const b=$("#btnPresence");if(b)b.hidden=!S.gate.tracked;
   if(!S.gate.tracked)return;
   if(!S.gate.checkins.some(c=>c.kind==="in"))msGateOpen(true);
+  else msGeo().then(loc=>{S.needLoc=false;return api("attPresence",{loc}).then(r=>{S.presAt=Date.now();S.presState=r.state;if(r.gate)S.gate=r.gate;msPresenceBtn()})}).catch(e=>{if(e&&(e.code==="denied"||e.code==="failed"||e.code==="nogeo")){S.needLoc=true;msGateOpen(true)}});
   clearInterval(S.presTimer);S.presTimer=setInterval(msPresenceTick,(S.gate.autoMin||5)*60000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.gate&&S.gate.tracked&&Date.now()-(S.presAt||0)>120000)msPresenceTick()});
   msPresenceBtn();
@@ -2878,7 +2879,7 @@ function msGateMsg(r){const st=r.state,c=G_COL[st];
   if(st==="onsite")return{c,t:`🟢 ${gt("onsite")}: ${esc(r.site.name)}`,d:`${gt("dist")}: ${gDist(r.distance)}`};
   return{c,t:st==="leftsite"?`🟡 ${gt("left")}`:`🔴 ${gt("away")}`,d:r.site?`${gt("nearest")}: ${esc(r.site.name)} — ${gDist(r.distance)}. ${gt("go")}`:gt("go")}}
 function msGateDraw(msg){
-  const dl=$("#dlgGate");if(!dl)return;const G=S.gate||{},ins=(G.checkins||[]).filter(c=>c.kind==="in"),done=ins.length>0,block=dl.dataset.block==="1"&&!done;
+  const dl=$("#dlgGate");if(!dl)return;const G=S.gate||{},ins=(G.checkins||[]).filter(c=>c.kind==="in"),done=ins.length>0,block=dl.dataset.block==="1"&&(!done||S.needLoc);
   const st=G.my&&G.my.status,ps=st&&G_COL[st.state]?st:null;
   dl.dir=LANG==="ar"?"rtl":"ltr";
   dl.innerHTML=`<form novalidate onsubmit="return false"><h2>📍 ${gt("title")} — ${esc(G.day||"")}</h2>
@@ -2904,7 +2905,7 @@ function msGateDraw(msg){
   const addP=()=>{const r=document.createElement("div");r.style.cssText="display:flex;gap:6px";r.innerHTML=`<input placeholder="${esc(gt("item"))}" style="flex:2"><input placeholder="${esc(gt("amt"))}" inputmode="decimal" dir="ltr" style="flex:1"><button class="btn small" type="button">✕</button>`;r.querySelector("button").onclick=()=>r.remove();$("#gPur").appendChild(r)};
   if($("#gAddP")){$("#gAddP").onclick=addP;addP()}
   const run=async(kind,btn)=>{btn.disabled=true;btn.textContent=gt("locating");
-    try{const loc=await msGeo();const r=await api(kind==="out"?"attCheckout":"attCheckin",{loc});S.gate=r.gate;S.presState=r.state;S.presAt=Date.now();msPresenceBtn();
+    try{const loc=await msGeo();S.needLoc=false;const r=await api(kind==="out"?"attCheckout":"attCheckin",{loc});S.gate=r.gate;S.presState=r.state;S.presAt=Date.now();msPresenceBtn();
       if(kind==="in"&&!S.presTimer)S.presTimer=setInterval(msPresenceTick,(S.gate.autoMin||5)*60000);
       msGateDraw(kind==="out"?{c:G_COL[r.state],t:`↩︎ ${gt("out")}`,d:r.site?`${gt("nearest")}: ${esc(r.site.name)} — ${gDist(r.distance)}`:""}:msGateMsg(r))}
     catch(e){msGateDraw({c:"var(--ms-red)",t:e.code==="denied"?gt("denied"):gt("fail"),d:e.code==="denied"?gt("deniedB"):gt("failB")+" "+esc(e.message||errText(e))})}};
