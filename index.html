@@ -2622,7 +2622,10 @@ function msLoad(force){
     catch(e){S.msErr=errText(e)}finally{S.msP=null}})();
   return S.msP;
 }
-function msTick(){clearTimeout(S.msTimer);S.msTimer=setTimeout(async()=>{if(S.tab!=="masar"||document.hidden){msTick();return}await msLoad(true);if(S.tab==="masar"&&!document.querySelector("dialog[open]"))vMasar($("#view"));msTick()},60000)}
+function msArrivals(){const ev=((S.ms&&S.ms.events)||[]).filter(e=>e.type==="enter");S.seenEv=S.seenEv||null;
+  if(S.seenEv)ev.filter(e=>!S.seenEv.has(e.id)).slice(0,5).forEach(e=>toast(`🟢 ${e.userName} وصل ${e.siteName} — ${msTime(e.eventAt)}`));
+  S.seenEv=new Set(ev.map(e=>e.id))}
+function msTick(){clearTimeout(S.msTimer);S.msTimer=setTimeout(async()=>{if(S.tab!=="masar"||document.hidden){msTick();return}await msLoad(true);msArrivals();if(S.tab==="masar"&&!document.querySelector("dialog[open]"))vMasar($("#view"));msTick()},60000)}
 
 function vMasar(v){
   if(!S.ms){try{const c=JSON.parse(localStorage.getItem("msnap")||"null");if(c&&c.ms){S.ms=c.ms;S.msAt=c.at}}catch(_){}}
@@ -2975,7 +2978,7 @@ async function msGateInit(){
   try{S.gate=await api("attGate")}catch(_){S.gate=null;return}
   const b=$("#btnPresence");if(b)b.hidden=!S.gate.tracked;
   if(!S.gate.tracked)return;
-  if(!S.gate.checkins.some(c=>c.kind==="in"))msGateOpen(true);
+  if(!S.gate.checkins.some(c=>c.kind==="in"))msGeo().then(loc=>{S.needLoc=false;return api("attCheckin",{loc}).then(r=>{S.gate=r.gate;S.presState=r.state;S.presAt=Date.now();msPresenceBtn();toast(r.state==="onsite"?`🟢 ${gt("onsite")}: ${r.site.name}`:"📍 تم تسجيل موقعك تلقائياً")})}).catch(e=>{S.needLoc=true;msGateOpen(true)});
   else msGeo().then(loc=>{S.needLoc=false;return api("attPresence",{loc}).then(r=>{S.presAt=Date.now();S.presState=r.state;if(r.gate)S.gate=r.gate;msPresenceBtn()})}).catch(e=>{if(e&&(e.code==="denied"||e.code==="failed"||e.code==="nogeo")){S.needLoc=true;msGateOpen(true)}});
   clearInterval(S.presTimer);S.presTimer=setInterval(msPresenceTick,(S.gate.autoMin||5)*60000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.gate&&S.gate.tracked&&Date.now()-(S.presAt||0)>120000)msPresenceTick()});
@@ -3010,7 +3013,7 @@ function msGateDraw(msg){
        <div class="small muted">${ps.presence?`${gt("dist")}: ${gDist(ps.presence.distance)} · ${gt("last")}: ${msTime(ps.presence.at)}`:""}${ps.hours?` · ${ps.hours} h`:""}</div></div>`:""}
    <div style="display:flex;gap:8px;flex-wrap:wrap">
      <button class="btn primary" type="button" id="gIn">📍 ${done?gt("btnRe"):gt("btnIn")}</button>
-     ${done?`<button class="btn" type="button" id="gOut">↩︎ ${gt("btnOut")}</button>`:""}
+
    </div>
    ${done?`<section class="panel" style="padding:14px;display:flex;flex-direction:column;gap:10px"><h3 class="sec-h" style="font-size:1rem">${gt("achv")}</h3>
      ${(G.achv||[]).map(a=>`<div class="small" style="border:1px dashed var(--line);border-radius:10px;padding:8px"><b>${msTime(a.createdAt)}</b> · ${esc(a.siteName||gt("outside"))}<div style="white-space:pre-wrap">${esc(a.text)}</div>${+a.cost?`<div>${gt("cost")}: ${(+a.cost).toLocaleString("en")}</div>`:""}${(a.purchases||[]).length?`<div>${gt("pur")}: ${(a.purchases||[]).map(p=>esc(p.item)+(+p.amount?` (${(+p.amount).toLocaleString("en")} ৳)`:"")).join("، ")}</div>`:""}</div>`).join("")}
