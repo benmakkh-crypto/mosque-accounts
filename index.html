@@ -698,6 +698,8 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
 .ms-sub button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .ms-sub .tbadge{position:static;margin-inline-start:6px}
 .ms-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:10px;margin-bottom:14px}
+.ms-card .ms-kpis{gap:6px;margin:6px 0}.ms-card .ms-kpis>div{background:#f4f8f6;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column}.ms-card .ms-kpis>div b{font-size:1rem}.ms-card .ms-kpis>div small{color:var(--muted);font-size:.72rem}
+@media (prefers-color-scheme:dark){.ms-card .ms-kpis>div{background:rgba(255,255,255,.06)}}
 .ms-kpi{border:1px solid var(--line2);border-radius:14px;background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;cursor:pointer;text-align:start;font:inherit;color:inherit;position:relative;overflow:hidden}
 .ms-kpi::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c,var(--ink))}
 .ms-kpi b{font-family:var(--f-num);font-size:1.55rem;line-height:1.1}
@@ -2685,7 +2687,7 @@ function msAchv(B,d){
      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="ms-dot" style="--c:${col[x.id]}"></span><b>${esc(x.name)}</b>
      ${first?`<span class="small">أول موقع عند الدخول: <b>${msTime(first.at)}</b> — ${place(first)} <a href="https://www.google.com/maps?q=${+first.lat},${+first.lng}" target="_blank" rel="noopener">خريطة</a></span>`:`<span class="small muted">لم يدخل البرنامج في هذا اليوم</span>`}</div>
      ${mv.length>1?`<ol class="ms-tl" style="padding:6px 0 0">${mv.map(({c,from})=>`<li><span class="tm">${msTime(c.at)}</span><span class="ms-dot" style="--c:${c.inside?"var(--ms-green)":from&&from.inside?"var(--ms-yellow)":"var(--ms-darkred)"}"></span>
-       <div class="tx">${from?`من ${place(from)} ← إلى `:""}<b>${place(c)}</b> <a href="https://www.google.com/maps?q=${+c.lat},${+c.lng}" target="_blank" rel="noopener">📍</a><small>${c.kind==="in"?"دخول البرنامج":c.kind==="out"?"تسجيل انصراف":"فحص تلقائي"} · دقة ${c.acc||"?"} م</small></div></li>`).join("")}</ol>`:""}
+       <div class="tx">${from?`من ${place(from)} ← إلى `:""}<b>${place(c)}</b> <a href="https://www.google.com/maps?q=${+c.lat},${+c.lng}" target="_blank" rel="noopener">📍</a><small>${c.kind==="in"?"دخول البرنامج":c.kind==="out"?"تسجيل انصراف":c.kind==="bg"?"📱 تطبيق الجوال":"فحص تلقائي"} · دقة ${c.acc||"?"} م</small></div></li>`).join("")}</ol>`:""}
      ${L.length>1?`<div class="small" style="margin-top:4px"><a href="https://www.google.com/maps/dir/${L.filter((c,i)=>i===0||i===L.length-1||i%Math.ceil(L.length/8)===0).slice(0,10).map(c=>(+c.lat)+","+(+c.lng)).join("/")}" target="_blank" rel="noopener">🗺️ مسار اليوم على خرائط Google</a> · ${L.length} نقطة</div>`:""}</div>`}).join("")}
   </section>
   <section class="panel" style="margin-top:14px"><div class="ph"><h3 class="sec-h">الإنجازات اليومية (آخر 7 أيام)</h3></div>
@@ -2787,15 +2789,49 @@ function msLeaves(B,d,{canE}){
       await api("attLeave",{leave:{forUser:g("lv_u").value,type:g("lv_t").value,from:g("lv_f").value,to:g("lv_to").value,fromTime:g("lv_ft").value,toTime:g("lv_tt").value,note:g("lv_n").value}})})});
 }
 
+function msMonthly(box,d){
+  const lm=(()=>{const [y,m]=d.today.split("-").map(Number);const t=new Date(Date.UTC(y,m-2,1));return t.toISOString().slice(0,7)})();
+  const M=S.msMon,n=v=>Number(v||0).toLocaleString("en"),canE=PG("masar","e");
+  const card=(p)=>`<article class="ms-card" style="--c:var(--ms-green);break-inside:avoid">
+    <h3 style="margin:0 0 6px">${esc(p.name)}</h3>
+    <div class="ms-kpis" style="grid-template-columns:repeat(auto-fit,minmax(108px,1fr))">
+      <div><b>${p.visitDays}/${p.workDays}</b><small>أيام الزيارة</small></div><div><b>${p.visits}</b><small>الزيارات</small></div>
+      <div><b>${p.photos}/${p.videos}</b><small>صور/فيديو</small></div><div><b>${n(p.tripCost)}</b><small>المشاوير ৳ (${p.trips})</small></div>
+      <div><b>${n(p.food)}</b><small>الأكل ৳</small></div><div><b>${p.presentDays} · ${p.hours}س</b><small>حضور بالموقع</small></div>
+      <div><b>${p.achv}</b><small>إنجازات</small></div><div><b>${n(p.cost)}</b><small>الإجمالي ৳</small></div></div>
+    <div class="small" style="margin:6px 0">${Object.keys(p.byMosque).map(m=>`🕌 ${esc(m)}: <b>${p.byMosque[m]}</b>`).join(" · ")||"لا زيارات مسجّلة"}${p.tripPending?` · ⏳ ${p.tripPending} مشوار بانتظار الاعتماد`:""}</div>
+    ${p.siteHours.length?`<div class="small">⏱ ${p.siteHours.map(x=>esc(x.site)+": "+x.hours+" س").join("، ")}</div>`:""}
+    <div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px" dir="ltr">${p.calendar.map(c=>`<span title="${esc(c.day)} ${esc(c.mosques.join("، "))}" style="width:22px;height:22px;border-radius:5px;display:inline-grid;place-items:center;font-size:.68rem;background:${c.mosques.length?"var(--ms-green)":c.present?"#38bdf8":c.off?"transparent":"#e5ebe8"};color:${c.mosques.length||c.present?"#fff":"#5a6f67"};${c.off?"border:1px dashed #cbd5d1":""}">${+c.day.slice(8)}</span>`).join("")}</div>
+    ${p.notes.length?`<details class="small" style="margin-top:6px"><summary>الإنجازات (${p.notes.length})</summary>${p.notes.map(x=>`<div>• ${esc(x.day.slice(5))} ${esc(x.site)}: ${esc(x.text)}</div>`).join("")}</details>`:""}
+  </article>`;
+  box.innerHTML=`<section class="panel" id="monRep"><h3 class="sec-h">📅 التقرير الشهري — لكل موظف وعام</h3>
+   <div class="ms-bar"><label>الشهر <input type="month" id="mn_m" value="${esc(M?M.month:lm)}"></label><button class="btn primary small" type="button" id="mn_go">عرض</button>
+    ${M?`<button class="btn small" type="button" id="mn_pr">🖨 طباعة / PDF</button>${canE?`<button class="btn small" type="button" id="mn_mail">✉️ إرسال بالبريد (لكل موظف + الملخص لك)</button>`:""}`:""}</div>
+   ${M?`<div class="small muted" style="margin:6px 0">${esc(M.from)} → ${esc(M.to)} · ${M.workDays} يوم عمل (بدون الجمعة)${M.masarStarted?"":" · الحضور بالموقع لم يكن مفعّلاً في هذا الشهر، فالأرقام من الشواهد والمشاوير"}</div>
+    <div class="tscroll"><table class="ms-tbl"><thead><tr><th>الموظف</th><th>أيام الزيارة</th><th>الزيارات</th><th>صور/فيديو</th><th>المشاوير ৳</th><th>الأكل ৳</th><th>ساعات الموقع</th><th>الإنجازات</th><th>الإجمالي ৳</th></tr></thead><tbody>
+     ${M.people.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="num">${p.visitDays}/${M.workDays}</td><td class="num">${p.visits}</td><td class="num">${p.photos}/${p.videos}</td><td class="num">${n(p.tripCost)}</td><td class="num">${n(p.food)}</td><td class="num">${p.hours}</td><td class="num">${p.achv}</td><td class="num"><b>${n(p.cost)}</b></td></tr>`).join("")}
+     <tr style="font-weight:800;background:var(--soft,#f2f7f5)"><td>المجموع</td><td class="num">${M.total.visitDays}</td><td class="num">${M.total.visits}</td><td class="num">${M.total.photos}/${M.total.videos}</td><td class="num">${n(M.total.tripCost)}</td><td class="num">${n(M.total.food)}</td><td class="num">${M.total.hours}</td><td class="num">${M.total.achv}</td><td class="num">${n(M.total.cost)}</td></tr></tbody></table></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0">
+     <div class="ms-card" style="--c:var(--ms-green)"><b>🕌 الزيارات حسب الجامع</b>${Object.keys(M.byMosque).map(m=>`<div class="small">${esc(m)}: <b>${M.byMosque[m].visits}</b> — ${Object.keys(M.byMosque[m].people).map(k=>esc(k)+" "+M.byMosque[m].people[k]).join("، ")}</div>`).join("")||`<div class="small">—</div>`}</div>
+     <div class="ms-card" style="--c:#b45309"><b>💰 مصروفات الشهر حسب الجامع</b>${Object.keys(M.expenses).map(m=>`<div class="small">${esc(m)}: <b>${n(M.expenses[m])} ৳</b></div>`).join("")}<div class="small"><b>الإجمالي: ${n(M.expTotal)} ৳</b></div>${M.recTotal?`<div class="small">الدفعات المستلمة: ${n(M.recTotal)} ৳</div>`:""}</div></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px">${M.people.map(card).join("")}</div>
+    <div class="small muted" style="margin-top:6px">🟩 يوم فيه زيارة موثّقة · 🟦 حضور بالموقع فقط · المربع المنقّط: يوم الجمعة</div>`:""}
+  </section>`;
+  $("#mn_go").onclick=async()=>{const b=$("#mn_go");b.disabled=true;b.textContent="…";try{S.msMon=await api("attMonthly",{month:$("#mn_m").value});msMonthly(box,d)}catch(e){toast(errText(e));b.disabled=false;b.textContent="عرض"}};
+  $("#mn_pr")&&($("#mn_pr").onclick=()=>{const w=window.open("","_blank");if(!w){toast("اسمح بالنوافذ المنبثقة");return}
+    w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>التقرير الشهري ${esc(M.month)}</title><style>${[...document.styleSheets].map(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).join("\n")}catch(_){return""}}).join("\n")}body{background:#fff;padding:16px}.ms-bar button,.ms-bar label{display:none}details{display:block}</style></head><body>${$("#monRep").outerHTML}</body></html>`);w.document.close();setTimeout(()=>w.print(),400)});
+  $("#mn_mail")&&($("#mn_mail").onclick=async()=>{if(!confirm("إرسال التقرير الشهري "+M.month+" لكل موظف على بريده، والملخص العام لك؟"))return;const b=$("#mn_mail");b.disabled=true;try{const r=await api("attMonthlyMail",{month:M.month});toast("✉️ أُرسل إلى "+r.sent+" عنوان")}catch(e){toast(errText(e))}finally{b.disabled=false}});
+}
 function msReport(B,d){
   const td=d.today,first=td.slice(0,8)+"01",R=S.msRep;
   const stC={present:"green",late:"yellow",absent:"orange",leave:"brown",off:"",field:"purple"},stL={present:"✓",late:"⏱",absent:"✗",leave:"إ",off:""};
-  B.innerHTML=`<section class="panel"><div class="ms-bar"><label>${mt("from")} <input type="date" id="rp_f" value="${esc(R?R.from:first)}"></label><label>${mt("to")} <input type="date" id="rp_t" value="${esc(R?R.to:td)}"></label>
+  B.innerHTML=`<div id="monBox"></div><section class="panel"><div class="ms-bar"><label>${mt("from")} <input type="date" id="rp_f" value="${esc(R?R.from:first)}"></label><label>${mt("to")} <input type="date" id="rp_t" value="${esc(R?R.to:td)}"></label>
    <button class="btn primary small" type="button" id="rp_go">${mt("run")}</button>${R?`<button class="btn small" type="button" id="rp_csv">⬇ ${mt("csv")}</button>`:""}</div>
   ${R?`<div class="tscroll"><table class="ms-tbl"><thead><tr><th>${mt("emp")}</th><th>${mt("workDays")}</th><th>${msDot("green")} ${mt("present")}</th><th>${msDot("yellow")} ${mt("late")}</th><th>${msDot("orange")} ${mt("absent")}</th><th>${msDot("brown")} ${mt("leave")}</th><th>${msDot("purple")} ${mt("field")}</th><th>${mt("hours")}</th></tr></thead><tbody>
    ${R.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td class="num">${r.workDays}</td><td class="num">${r.present}</td><td class="num">${r.late}</td><td class="num">${r.absent}</td><td class="num">${r.leave}</td><td class="num">${r.field}</td><td class="num">${r.hours}</td></tr>`).join("")}</tbody></table></div>
    <div class="tscroll" style="padding:10px 0"><table class="ms-tbl ms-mx"><thead><tr><th>${mt("emp")}</th>${R.days.map(x=>`<th style="text-align:center;font-size:.7rem">${x.slice(8)}<br>${mt("dowN")[new Date(x+"T12:00:00Z").getUTCDay()].slice(0,3)}</th>`).join("")}</tr></thead><tbody>
    ${R.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td>${r.daily.map(x=>`<td class="c${stC[x.state]?"":" e"}" style="${stC[x.state]?`background:${MS_C[stC[x.state]]}`:""}" title="${esc(x.day)} ${esc(x.in)}–${esc(x.out)} · ${x.hours}h">${stL[x.state]??""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}</section>`;
+  msMonthly($("#monBox"),d);
   $("#rp_go").onclick=async()=>{$("#rp_go").disabled=true;try{S.msRep=await api("attReport",{from:$("#rp_f").value,to:$("#rp_t").value});msReport(B,d)}catch(e){toast(errText(e));$("#rp_go").disabled=false}};
   $("#rp_csv")&&($("#rp_csv").onclick=()=>{const rows=[];R.rows.forEach(r=>r.daily.forEach(x=>rows.push([r.name,x.day,x.state?mt(x.state==="off"?"weekend":x.state):"",x.in,x.out,x.hours,x.sources])));
     downloadCsv(`masar-${R.from}_${R.to}.csv`,[mt("emp"),mt("day"),mt("kind"),mt("enter"),mt("exit"),mt("hours"),mt("src")],rows)});
