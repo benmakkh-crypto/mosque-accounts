@@ -706,7 +706,7 @@ nav.tabs button[data-tab="masar"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
 .mr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.mr-sum td{font-weight:800;border-top:2px solid var(--line)}
 .mr-warn{color:#b45309;font-weight:600}.mr-legend{display:flex;flex-wrap:wrap;gap:2px;margin-bottom:10px}
 .mr-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}.mr-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card,#fff)}
-.mr-card header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.mr-card h3{margin:0;font-size:1.15rem}.mr-badge{color:#fff;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.95rem}
+.mr-card header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.mr-card h3{margin:0;font-size:1.15rem}.mr-role{display:inline-block;background:#06352f;color:#fff;border-radius:99px;padding:1px 9px;font-size:.72rem;font-weight:700;margin-inline-start:6px;vertical-align:middle}.mr-badge{color:#fff;font-weight:800;border-radius:99px;padding:3px 12px;font-size:.95rem}
 .mr-line{margin:6px 0;font-size:.9rem;line-height:1.7}.mr-chips{margin:4px 0 8px}
 .mr-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.mr-wd{font-size:.68rem;text-align:center;color:var(--muted)}
 .mr-d{border-radius:8px;min-height:40px;padding:3px 4px;display:flex;flex-direction:column;justify-content:space-between;font-size:.78rem;border:1px solid transparent}.mr-d em{font-style:normal;font-weight:700}.mr-d>span{display:flex;gap:2px;flex-wrap:wrap}.mr-d>span i{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -2847,8 +2847,8 @@ function msMonthly(box,d){
     </div>
     <h4 class="mr-h">👥 ملخص الموظفين</h4>
     <div class="tscroll"><table class="ms-tbl mr-tbl"><thead><tr><th>الموظف</th><th style="min-width:170px">أيام الحضور الميداني</th><th>الزيارات</th><th>صور / فيديو</th>${has("tripCost")||has("food")?`<th>المشاوير والأكل ৳</th>`:""}${has("hours")?`<th>ساعات في المواقع</th>`:""}${has("achv")?`<th>الإنجازات</th>`:""}</tr></thead><tbody>
-     ${P.map(p=>{const pc=pct(p.visitDays,M.workDays);return`<tr><td><b>${esc(p.name)}</b></td>
-       <td><div class="mr-att">${bar(p.visitDays,M.workDays,tone(pc))}<b style="color:${tone(pc)}">${pc}%</b><small>${p.visitDays} من ${M.workDays}</small></div></td>
+     ${P.map(p=>{const pc=pct(p.visitDays,M.workDays);return`<tr><td><b>${esc(p.name)}</b>${p.optional?` <span class="mr-role">${esc(p.roleLabel||"مدير")}</span>`:""}</td>
+       <td>${p.optional?`<span class="muted small">الزيارة غير مطلوبة${p.visitDays?` · زار ${p.visitDays} يوماً`:""}</span>`:`<div class="mr-att">${bar(p.visitDays,M.workDays,tone(pc))}<b style="color:${tone(pc)}">${pc}%</b><small>${p.visitDays} من ${M.workDays}</small></div>`}</td>
        <td class="num"><b>${p.visits}</b></td><td class="num">${p.photos} / ${p.videos}</td>
        ${has("tripCost")||has("food")?`<td class="num">${p.tripCost+p.food?n(p.tripCost+p.food):"—"}${p.tripPending?` <small class="mr-warn">⏳ ${p.tripPending} بانتظار الاعتماد</small>`:""}</td>`:""}
        ${has("hours")?`<td class="num">${p.hours||"—"}</td>`:""}${has("achv")?`<td class="num">${p.achv||"—"}</td>`:""}</tr>`}).join("")}
@@ -2864,13 +2864,13 @@ function msMonthly(box,d){
     <div class="mr-legend">${mosques.map(m=>chip(m)).join("")}<span class="mr-chip"><i class="mr-abs"></i>يوم عمل بلا زيارة</span><span class="mr-chip"><i style="background:transparent;border:1px dashed #9aa"></i>جمعة</span></div>
     <div class="mr-people">${P.map(p=>{const pc=pct(p.visitDays,M.workDays),first=new Date(M.month+"-01T12:00:00Z").getUTCDay(),lead=(first+1)%7;
       const miss=p.calendar.filter(c=>!c.off&&!c.mosques.length&&!c.present&&c.day<=d.today).length;
-      return `<article class="mr-card"><header><h3>${esc(p.name)}</h3><span class="mr-badge" style="background:${tone(pc)}">${pc}%</span></header>
-       <p class="mr-line">حضر ميدانياً <b>${p.visitDays}</b> يوماً من <b>${M.workDays}</b>${miss?` · <span style="color:var(--ms-red)">${miss} يوم بلا زيارة</span>`:""} · <b>${p.visits}</b> زيارة · ${p.photos} صورة · ${p.videos} فيديو</p>
+      return `<article class="mr-card"><header><h3>${esc(p.name)}</h3>${p.optional?`<span class="mr-badge" style="background:#06352f">${esc(p.roleLabel||"مدير")}</span>`:`<span class="mr-badge" style="background:${tone(pc)}">${pc}%</span>`}</header>
+       <p class="mr-line">${p.optional?`مدير — الزيارة الميدانية غير مطلوبة${p.visitDays?` · زار <b>${p.visitDays}</b> يوماً`:""}`:`حضر ميدانياً <b>${p.visitDays}</b> يوماً من <b>${M.workDays}</b>${miss?` · <span style="color:var(--ms-red)">${miss} يوم بلا زيارة</span>`:""}`} · <b>${p.visits}</b> زيارة · ${p.photos} صورة · ${p.videos} فيديو</p>
        ${p.visits?`<div class="mr-chips">${Object.keys(p.byMosque).sort((x,y)=>mosN(x)-mosN(y)).map(m=>chip(m,p.byMosque[m])).join("")}</div>`:`<p class="mr-line muted">لا زيارات مسجّلة هذا الشهر</p>`}
        ${p.tripCost+p.food+p.achvCost+p.purchases?`<p class="mr-line">💰 ${p.tripCost?`مشاوير ${n(p.tripCost)} ৳ `:""}${p.food?`· أكل ${n(p.food)} ৳ `:""}${p.achvCost+p.purchases?`· إنجازات ومشتريات ${n(p.achvCost+p.purchases)} ৳ `:""}= <b>${n(p.cost)} ৳</b>${p.tripPending?` <small class="mr-warn">⏳ ${p.tripPending} بانتظار الاعتماد</small>`:""}</p>`:""}
        ${p.hours?`<p class="mr-line">⏱ ${p.hours} ساعة في المواقع${p.siteHours.length?": "+p.siteHours.map(x=>esc(x.site)+" "+x.hours+"س").join("، "):""}</p>`:""}
        <div class="mr-cal">${["سبت","أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة"].map(w=>`<span class="mr-wd">${w}</span>`).join("")}${"<span></span>".repeat(lead)}
-        ${p.calendar.map(c=>{const fut=c.day>d.today,cls=c.off?"off":c.mosques.length?"vis":c.present?"pre":fut?"fut":"abs";
+        ${p.calendar.map(c=>{const fut=c.day>d.today,cls=c.off?"off":c.mosques.length?"vis":c.present?"pre":(fut||p.optional)?"fut":"abs";
           return `<span class="mr-d ${cls}" title="${esc(c.day)}${c.mosques.length?" — "+esc(c.mosques.join("، ")):""}"><em>${+c.day.slice(8)}</em><span>${c.mosques.map(m=>`<i style="background:${mCol(m)}"></i>`).join("")}</span></span>`}).join("")}</div>
        ${p.notes.length?`<details class="mr-line"><summary>الإنجازات المكتوبة (${p.notes.length})</summary>${p.notes.map(x=>`<div>• ${esc(x.day.slice(5))} ${esc(x.site)}: ${esc(x.text)}</div>`).join("")}</details>`:""}
       </article>`}).join("")}</div>
