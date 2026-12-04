@@ -1176,7 +1176,7 @@ $("#btnLogout").onclick=()=>logout(false);
 $("#btnRefresh").onclick=async()=>{$("#btnRefresh").disabled=true;try{await loadAll();render();toast(t("refresh")+" ✓")}catch(e){toast(errText(e))}finally{$("#btnRefresh").disabled=false}};
 
 /* نسخة محفوظة من آخر تحميل: يفتح البرنامج فوراً ثم يتحدّث في الخلفية */
-function saveSnap(d){try{const j=JSON.stringify({at:Date.now(),d,users:S.users||null});if(j.length<3500000)localStorage.setItem("snap",j)}catch(_){}}
+function saveSnap(d){if(S.imp)return;try{const j=JSON.stringify({at:Date.now(),d,users:S.users||null});if(j.length<3500000)localStorage.setItem("snap",j)}catch(_){}}
 function readSnap(){try{const j=JSON.parse(localStorage.getItem("snap")||"null");return j&&j.d&&j.d.user?j:null}catch(_){return null}}
 async function loadAll(){
   const d=await api("load");applyLoad(d);S.lastLoad=d;saveSnap(d);
@@ -1201,7 +1201,7 @@ async function boot(){
   const tabs=allowedTabs();if(!S.tab||!tabs.includes(S.tab))S.tab=tabs[0];
   if(!document.querySelector("dialog[open]")){renderShell();render()}
   if(P("users"))api("users").then(r=>{S.users=r.users;if(S.lastLoad)saveSnap(S.lastLoad);if(S.tab==="users")render()}).catch(()=>{});
-  msGateInit();
+  if(!S.imp)msGateInit();impBar();
 }
 
 /* ============================ الهيكل والتبويبات ============================ */
@@ -1473,10 +1473,22 @@ function vProjects(v){
 /* ============================ المستخدمون ============================ */
 function vUsers(v){
   v.innerHTML=`<section class="panel"><div class="ph"><h2 class="sec-h">${t("users")}</h2><button class="btn primary" type="button" id="userNew">${t("newUser")}</button></div><div class="tscroll"><table><thead><tr><th>${t("userName")}</th><th>${t("role")}</th><th>${t("permissions")}</th><th>${t("status")}</th><th>${t("lastLogin")}</th></tr></thead><tbody>
-  ${S.users.map(u=>`<tr class="row" data-uid="${esc(u.id)}" tabindex="0"><td style="font-weight:600">${esc(u.name)}</td><td>${t("role_"+u.role)}</td><td class="small">${permSummary(u)}</td><td>${u.active?`<span class="pill ok">${t("active")}</span>`:`<span class="pill mute">${t("inactive")}</span>`}</td><td class="num small">${esc((u.lastLogin||"").replace("T"," ").slice(0,16))}</td></tr>`).join("")}</tbody></table></div></section>`;
+  ${S.users.map(u=>`<tr class="row" data-uid="${esc(u.id)}" tabindex="0"><td style="font-weight:600">${esc(u.name)}</td><td>${t("role_"+u.role)}</td><td class="small">${permSummary(u)}</td><td>${u.active?`<span class="pill ok">${t("active")}</span>`:`<span class="pill mute">${t("inactive")}</span>`}</td><td class="num small">${esc((u.lastLogin||"").replace("T"," ").slice(0,16))}${u.active&&u.id!==S.user.id&&S.user.role==="admin"?` <button class="btn small" type="button" data-imp="${esc(u.id)}" title="الدخول إلى حسابه كما يراه">👁 ادخل حسابه</button>`:""}</td></tr>`).join("")}</tbody></table></div></section>`;
   v.insertAdjacentHTML("afterbegin",requestsHtml());bindRequests(v);
   $("#userNew").onclick=()=>openUser(null);v.querySelectorAll("tr[data-uid]").forEach(tr=>tr.onclick=()=>openUser(tr.dataset.uid));
+  v.querySelectorAll("[data-imp]").forEach(b=>b.onclick=e=>{e.stopPropagation();impEnter(b.dataset.imp)});
 }
+/* ======== دخول المشرف إلى حساب موظف (للاطلاع والمساعدة؛ لا يُسجَّل موقع المشرف باسمه) ======== */
+async function impEnter(id){
+  if(!confirm("الدخول إلى حساب هذا الموظف ورؤية البرنامج كما يراه؟ (يُسجَّل ذلك في سجل العمليات)"))return;
+  try{const r=await api("impersonate",{id});S.impBack={token:S.token,user:S.user};S.imp={name:r.user.name};S.token=r.token;S.user=r.user;S.ms=null;S.msMon=null;S.msSheet=null;S.tab=null;
+    clearInterval(S.presTimer);S.presTimer=null;await boot();toast("👁 أنت الآن داخل حساب "+r.user.name)}catch(e){toast(errText(e))}
+}
+async function impExit(){if(!S.impBack)return;S.token=S.impBack.token;S.user=S.impBack.user;S.imp=null;S.impBack=null;S.ms=null;S.msMon=null;S.tab=null;await boot();toast("↩︎ رجعت إلى حسابك")}
+function impBar(){let b=document.getElementById("impBar");if(!S.imp){if(b)b.remove();return}
+  if(!b){b=document.createElement("div");b.id="impBar";document.body.appendChild(b)}
+  b.style.cssText="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;background:#7f1d1d;color:#fff;border-radius:99px;padding:8px 10px 8px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);font-weight:700";
+  b.innerHTML=`👁 أنت داخل حساب <b>${esc(S.imp.name)}</b> <button type="button" class="btn small" style="background:#fff;color:#7f1d1d">↩︎ رجوع لحسابي</button>`;b.querySelector("button").onclick=impExit}
 let curU=null;
 const PERM_KEYS=["viewAll","create","attachInvoice","edit","delete","master","users","export","evidence","evidenceView","trips","food","projDocs","projManage","receipts"];
 const ROLE_DEF={admin:{viewAll:1,create:1,attachInvoice:1,edit:1,delete:1,master:1,users:1,export:1,evidence:1,evidenceView:1,trips:1,food:1,projDocs:1,projManage:1,receipts:1},exec:{viewAll:1,create:1,attachInvoice:1,evidenceView:1,projDocs:1,projManage:1},staff:{evidence:1,trips:1},monitor:{evidenceView:1},projStaff:{projDocs:1}};
@@ -2618,7 +2630,7 @@ const msStateTag=r=>`<span class="ms-st" style="--c:${MS_C[r.color]}">${MS_EMO[r
 
 function msLoad(force){
   if(S.msP)return S.msP;if(!force&&S.ms&&Date.now()-S.msAt<45000)return Promise.resolve();
-  S.msP=(async()=>{try{S.ms=await api("attDashboard");S.msAt=Date.now();S.msErr=null;try{localStorage.setItem("msnap",JSON.stringify({at:S.msAt,ms:S.ms}))}catch(_){}}
+  S.msP=(async()=>{try{S.ms=await api("attDashboard");S.msAt=Date.now();S.msErr=null;if(!S.imp)try{localStorage.setItem("msnap",JSON.stringify({at:S.msAt,ms:S.ms}))}catch(_){}}
     catch(e){S.msErr=errText(e)}finally{S.msP=null}})();
   return S.msP;
 }
@@ -2683,6 +2695,8 @@ const msDist=(a,b,c,d)=>{const R=6371000,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Mat
 function msLeaflet(){if(window.L)return Promise.resolve();if(S.lfP)return S.lfP;
   S.lfP=new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);
     const sc=document.createElement("script");sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});return S.lfP}
+const msTr3=(a,txt)=>{const t=a&&a.tr;if(!t||!t.en)return `<div style="white-space:pre-wrap">${esc(txt!=null?txt:(a&&a.text)||"")}</div>`;
+  return ["ar","en","bn"].map(l=>`<div dir="${l==="ar"?"rtl":"ltr"}" style="white-space:pre-wrap;text-align:${l==="ar"?"right":"left"};margin:2px 0"><span class="mr-role" style="background:${t.src===l?"#0b7a62":"#64748b"}">${({ar:"عربي",en:"EN",bn:"বাংলা"})[l]}${t.src===l?" ✍️":""}</span> ${esc(t[l]||"")}</div>`).join("")};
 const msSiteCol=s=>{const n=+s.mosque||0;if(!n)return"#16a34a";try{return getComputedStyle(document.documentElement).getPropertyValue("--m"+(((n-1)%4)+1)).trim()||"#16a34a"}catch(_){return"#16a34a"}};
 function msDrawMap(sites,C,staff,col){const el=$("#trMap");if(!el)return;
   msLeaflet().then(()=>{if(!document.body.contains(el))return;const m=L.map(el,{scrollWheelZoom:false});
@@ -2731,7 +2745,7 @@ function msAchv(B,d){
   <section class="panel" style="margin-top:14px"><div class="ph"><h3 class="sec-h">الإنجازات اليومية (آخر 7 أيام)</h3></div>
    ${Object.keys(byDay).length?Object.keys(byDay).sort().reverse().map(day=>`<div style="padding:10px 16px"><h4 style="margin:6px 0">${esc(day)}</h4>${byDay[day].map(a=>`<div class="ms-card" style="--c:${a.inside?"var(--ms-green)":"var(--ms-orange)"};margin-bottom:8px">
      <div class="hd"><b>${esc(a.userName)}</b><span class="ms-kind">${esc(a.siteName||"خارج المقرات")}</span><span class="small muted">${msTime(a.createdAt)}</span></div>
-     <div style="white-space:pre-wrap">${esc(a.text)}</div>
+     ${msTr3(a)}
      ${+a.cost?`<div class="small"><b>التكلفة:</b> ${(+a.cost).toLocaleString("en")} ৳</div>`:""}
      ${(a.purchases||[]).length?`<div class="small"><b>المشتريات (${(+a.purchasesTotal||0).toLocaleString("en")} ৳):</b> ${(a.purchases||[]).map(p=>esc(p.item)+(+p.amount?` (${(+p.amount).toLocaleString("en")})`:"")).join("، ")}</div>`:""}</div>`).join("")}</div>`).join(""):`<div class="ms-empty">لا توجد إنجازات مكتوبة بعد.</div>`}</section>`;
   msDrawMap(sites,C,staff,col);
@@ -2894,7 +2908,7 @@ function msMonthly(box,d){
        <div class="mr-cal">${["سبت","أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة"].map(w=>`<span class="mr-wd">${w}</span>`).join("")}${"<span></span>".repeat(lead)}
         ${p.calendar.map(c=>{const fut=c.day>d.today,cls=c.off?"off":c.mosques.length?"vis":c.present?"pre":(fut||p.optional)?"fut":"abs";
           return `<span class="mr-d ${cls}" title="${esc(c.day)}${c.mosques.length?" — "+esc(c.mosques.join("، ")):""}"><em>${+c.day.slice(8)}</em><span>${c.mosques.map(m=>`<i style="background:${mCol(m)}"></i>`).join("")}</span></span>`}).join("")}</div>
-       ${p.notes.length?`<details class="mr-line"><summary>الإنجازات المكتوبة (${p.notes.length})</summary>${p.notes.map(x=>`<div>• ${esc(x.day.slice(5))} ${esc(x.site)}: ${esc(x.text)}</div>`).join("")}</details>`:""}
+       ${p.notes.length?`<details class="mr-line"><summary>الإنجازات المكتوبة (${p.notes.length})</summary>${p.notes.map(x=>`<div style="border-top:1px dashed var(--line);padding:4px 0"><b>${esc(x.day.slice(5))} ${esc(x.site)}</b>${msTr3(x)}</div>`).join("")}</details>`:""}
       </article>`}).join("")}</div>
     <p class="small muted">المصدر: الزيارات من «الشواهد» المرفوعة، والتكاليف من «المشاوير». ${M.masarStarted?"":"الحضور بالموقع لم يكن مفعّلاً في هذا الشهر."}</p>`;
   }
@@ -2960,15 +2974,15 @@ function msSettings(B,d){
 /* ============================ بوابة الحضور بالموقع + إنجازات اليوم ============================ */
 const GT={
  ar:{title:"حضور اليوم",lockT:"لا يُفتح البرنامج إلا بتفعيل الموقع",lockB:"يُؤخذ موقعك عند الدخول، وكل 5 دقائق ما دام البرنامج مفتوحاً، وعند الانصراف، ويُقارن بمواقع العمل المعتمدة. يتغيّر لونك: أخضر داخل الموقع، أصفر بعد مغادرته، أحمر داكن إذا كنت بعيداً.",
-  btnIn:"تفعيل الموقع وتسجيل الحضور",btnRe:"تحديث موقعي",btnOut:"تسجيل الانصراف",achv:"إنجازات اليوم",what:"ما الذي أنجزته اليوم؟",ph:"مثال: متابعة صبّ سقف الطابق الأول، استلام 40 كيس إسمنت…",cost:"التكلفة (৳)",pur:"المشتريات (إن وُجدت)",item:"الصنف",amt:"المبلغ ৳",addP:"+ صنف",save:"حفظ الإنجازات",cont:"متابعة إلى البرنامج",close:"إغلاق",need:"فعّل الموقع للمتابعة",
+  btnIn:"تفعيل الموقع وتسجيل الحضور",btnRe:"تحديث موقعي",btnOut:"تسجيل الانصراف",achv:"إنجازات اليوم",what:"ما الذي أنجزته اليوم؟ (اكتب بأي لغة: عربي أو إنجليزي أو بنغالي — يُترجم تلقائياً)",ph:"مثال: متابعة صبّ سقف الطابق الأول، استلام 40 كيس إسمنت…",cost:"التكلفة (৳)",pur:"المشتريات (إن وُجدت)",item:"الصنف",amt:"المبلغ ৳",addP:"+ صنف",save:"حفظ الإنجازات",cont:"متابعة إلى البرنامج",close:"إغلاق",need:"فعّل الموقع للمتابعة",
   onsite:"أنت في موقع العمل",left:"غادرت موقع العمل",away:"أنت بعيد عن مواقع العمل",nearest:"أقرب موقع",dist:"المسافة",since:"منذ",go:"توجّه إلى موقع العمل، واكتب إنجازات اليوم مع التكلفة والمشتريات.",out:"سُجّل انصرافك",
   denied:"الموقع مرفوض",deniedB:"افتح إعدادات المتصفح ← أذونات الموقع ← اسمح لهذا الموقع، ثم أعد المحاولة. على iPhone: الإعدادات ← الخصوصية ← خدمات الموقع ← Safari ← أثناء الاستخدام.",fail:"تعذّر تحديد الموقع",failB:"تأكد أن GPS مفعّل وأعد المحاولة.",saved:"حُفظت إنجازات اليوم ✓",needTxt:"اكتب الإنجازات أولاً",locating:"… جارٍ تحديد الموقع",last:"آخر تحديث",outside:"خارج المواقع",km:"كم",m:"م",total:"المجموع"},
  en:{title:"Today's attendance",lockT:"The program opens only with location turned on",lockB:"Your location is taken when you sign in, every 5 minutes while the program is open, and when you check out, and compared with the approved work sites. Your colour changes: green at the site, yellow after leaving it, dark red when far away.",
-  btnIn:"Turn on location & check in",btnRe:"Update my location",btnOut:"Check out",achv:"Today's achievements",what:"What did you get done today?",ph:"e.g. Supervised the first-floor roof casting, received 40 bags of cement…",cost:"Cost (৳)",pur:"Purchases (if any)",item:"Item",amt:"Amount ৳",addP:"+ item",save:"Save achievements",cont:"Continue to the program",close:"Close",need:"Turn on location to continue",
+  btnIn:"Turn on location & check in",btnRe:"Update my location",btnOut:"Check out",achv:"Today's achievements",what:"What did you get done today? (write in Arabic, English or Bangla — translated automatically)",ph:"e.g. Supervised the first-floor roof casting, received 40 bags of cement…",cost:"Cost (৳)",pur:"Purchases (if any)",item:"Item",amt:"Amount ৳",addP:"+ item",save:"Save achievements",cont:"Continue to the program",close:"Close",need:"Turn on location to continue",
   onsite:"You are at the work site",left:"You left the work site",away:"You are away from the work sites",nearest:"Nearest site",dist:"Distance",since:"since",go:"Go to the work site, then write today's achievements with the cost and purchases.",out:"Checked out",
   denied:"Location blocked",deniedB:"Open browser settings → Site permissions → Location → allow this site, then try again. On iPhone: Settings → Privacy → Location Services → Safari → While Using.",fail:"Could not get your location",failB:"Make sure GPS is on and try again.",saved:"Today's achievements saved ✓",needTxt:"Write your achievements first",locating:"… locating",last:"Last update",outside:"Outside sites",km:"km",m:"m",total:"Total"},
  bn:{title:"আজকের উপস্থিতি",lockT:"লোকেশন চালু না করলে প্রোগ্রাম খুলবে না",lockB:"প্রবেশের সময়, প্রোগ্রাম খোলা থাকলে প্রতি ৫ মিনিটে এবং প্রস্থানের সময় আপনার লোকেশন নেওয়া হয় এবং অনুমোদিত কর্মস্থলের সাথে মেলানো হয়। আপনার রং বদলায়: কর্মস্থলে সবুজ, বের হলে হলুদ, দূরে থাকলে গাঢ় লাল।",
-  btnIn:"লোকেশন চালু করে উপস্থিতি দিন",btnRe:"আমার লোকেশন হালনাগাদ",btnOut:"প্রস্থান",achv:"আজকের কাজ",what:"আজ কী কী কাজ করেছেন?",ph:"যেমন: দোতলার ছাদ ঢালাই তদারকি, ৪০ বস্তা সিমেন্ট গ্রহণ…",cost:"খরচ (৳)",pur:"কেনাকাটা (যদি থাকে)",item:"পণ্য",amt:"টাকা ৳",addP:"+ পণ্য",save:"কাজ সংরক্ষণ",cont:"প্রোগ্রামে যান",close:"বন্ধ",need:"চালিয়ে যেতে লোকেশন চালু করুন",
+  btnIn:"লোকেশন চালু করে উপস্থিতি দিন",btnRe:"আমার লোকেশন হালনাগাদ",btnOut:"প্রস্থান",achv:"আজকের কাজ",what:"আজ কী কী কাজ করেছেন? (আরবি, ইংরেজি বা বাংলায় লিখুন — স্বয়ংক্রিয় অনুবাদ হবে)",ph:"যেমন: দোতলার ছাদ ঢালাই তদারকি, ৪০ বস্তা সিমেন্ট গ্রহণ…",cost:"খরচ (৳)",pur:"কেনাকাটা (যদি থাকে)",item:"পণ্য",amt:"টাকা ৳",addP:"+ পণ্য",save:"কাজ সংরক্ষণ",cont:"প্রোগ্রামে যান",close:"বন্ধ",need:"চালিয়ে যেতে লোকেশন চালু করুন",
   onsite:"আপনি কর্মস্থলে আছেন",left:"আপনি কর্মস্থল ছেড়েছেন",away:"আপনি কর্মস্থল থেকে দূরে",nearest:"নিকটতম কর্মস্থল",dist:"দূরত্ব",since:"থেকে",go:"কর্মস্থলে যান, তারপর আজকের কাজ, খরচ ও কেনাকাটা লিখুন।",out:"প্রস্থান রেকর্ড হয়েছে",
   denied:"লোকেশন বন্ধ",deniedB:"ব্রাউজারের সেটিংস → সাইট অনুমতি → লোকেশন → এই সাইটকে অনুমতি দিন, তারপর আবার চেষ্টা করুন। iPhone-এ: Settings → Privacy → Location Services → Safari → While Using।",fail:"লোকেশন পাওয়া যায়নি",failB:"GPS চালু আছে কিনা দেখে আবার চেষ্টা করুন।",saved:"আজকের কাজ সংরক্ষিত ✓",needTxt:"আগে কাজের বিবরণ লিখুন",locating:"… লোকেশন খোঁজা হচ্ছে",last:"সর্বশেষ",outside:"কর্মস্থলের বাইরে",km:"কিমি",m:"মি",total:"মোট"}};
 const gt=k=>(GT[LANG]||GT.ar)[k]??GT.ar[k];
