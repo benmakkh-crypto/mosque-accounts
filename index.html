@@ -2523,7 +2523,9 @@ $("#otpBtn").onclick=async()=>{const b=$("#otpBtn"),er=$("#otpErr");er.hidden=tr
     if($("#otpCodeF").hidden){try{localStorage.setItem("lastEmail",email)}catch(_){}await api("otpSend",{email,lang:LANG});$("#otpCodeF").hidden=false;er.hidden=false;er.style.color="var(--ok)";er.textContent=ot("sent");$("#otpCode").focus()}
     else{const r=await api("otpVerify",{email,code:$("#otpCode").value.trim(),device:navigator.userAgent.slice(0,120)});
       S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token);localStorage.setItem("trust",r.trust)}catch(_){}$("#otpCode").value="";$("#otpCodeF").hidden=true;await boot()}
-  }catch(x){er.hidden=false;er.style.color="";er.textContent=x.message==="otp_wait"?ot("wait"):x.message==="otp_wrong"?ot("wrong"):x.message==="otp_expired"?ot("exp"):/send_mail|MailApp/.test(String(x.message||""))?ot("noMail"):errText(x)}
+  }catch(x){
+    if(/send_mail|MailApp/.test(String(x.message||""))){er.hidden=true;$("#otpBox").hidden=true;$("#codeBox").hidden=false;$("#loginCode").focus();return}
+    er.hidden=false;er.style.color="";er.textContent=x.message==="otp_wait"?ot("wait"):x.message==="otp_wrong"?ot("wrong"):x.message==="otp_expired"?ot("exp"):errText(x)}
   finally{b.disabled=false;otpDraw()}};
 async function tryTrusted(){let tr=null;try{tr=localStorage.getItem("trust")}catch(_){}if(!tr)return false;
   try{const r=await api("loginTrusted",{trust:tr});S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token)}catch(_){}await boot();return true}
