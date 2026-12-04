@@ -1147,25 +1147,39 @@ $("#fLogin").addEventListener("submit",async e=>{e.preventDefault();const err=$(
   try{const r=await api("login",{code:$("#loginCode").value});S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token)}catch(_){}$("#loginCode").value="";await boot()}
   catch(x){showErr(err,errText(x))}finally{btn.disabled=false}});
 function logout(expired){if(S.token&&!expired)api("logout").catch(()=>{});S.token=null;S.user=null;clearInterval(S.presTimer);S.presTimer=null;
-  try{localStorage.removeItem("tok");if(!expired)localStorage.removeItem("trust")}catch(_){}
+  try{localStorage.removeItem("tok");if(!expired){localStorage.removeItem("trust");localStorage.removeItem("snap")}}catch(_){}
   if(expired&&!S.reTrust){let tr=null;try{tr=localStorage.getItem("trust")}catch(_){}
     if(tr){S.reTrust=true;tryTrusted().then(ok=>{S.reTrust=false;if(!ok){$("#appView").hidden=true;$("#loginView").hidden=false}});return}}
   $("#appView").hidden=true;$("#loginView").hidden=false}
 $("#btnLogout").onclick=()=>logout(false);
 $("#btnRefresh").onclick=async()=>{$("#btnRefresh").disabled=true;try{await loadAll();render();toast(t("refresh")+" ✓")}catch(e){toast(errText(e))}finally{$("#btnRefresh").disabled=false}};
 
+/* نسخة محفوظة من آخر تحميل: يفتح البرنامج فوراً ثم يتحدّث في الخلفية */
+function saveSnap(d){try{const j=JSON.stringify({at:Date.now(),d,users:S.users||null});if(j.length<3500000)localStorage.setItem("snap",j)}catch(_){}}
+function readSnap(){try{const j=JSON.parse(localStorage.getItem("snap")||"null");return j&&j.d&&j.d.user?j:null}catch(_){return null}}
 async function loadAll(){
-  const d=await api("load");S.user=d.user;S.mosques=d.mosques||[];
+  const d=await api("load");applyLoad(d);S.lastLoad=d;saveSnap(d);
+}
+function applyLoad(d){
+  S.user=d.user;S.mosques=d.mosques||[];
   const fill=(map,arr)=>{map.clear();(arr||[]).forEach(r=>map.set(String(r.id),r))};
   fill(S.exp,d.expenses);fill(S.rec,d.receipts);fill(S.mis,d.mistries);fill(S.notes,d.notes);fill(S.proj,d.projects);fill(S.ppay,d.projpay);fill(S.ev,d.evidence);fill(S.trips,d.trips);S.staffList=d.staff||[];S.evFolders=d.evFolders||{};S.requests=d.requests||[];S.myRequests=d.myRequests||[];S.updates=d.updates||[];S.activity=d.activity||[];S.syncInfo=d.syncInfo||null;S.lastRefresh=Date.now();S.wells=new Map((d.wells||[]).map(w=>[String(w.projectId),w]));
   computeDupes();
 }
+function showSnap(sn){
+  applyLoad(sn.d);if(sn.users)S.users=sn.users;S.fromSnap=true;
+  $("#loginView").hidden=true;$("#appView").hidden=false;
+  const tabs=allowedTabs();if(!S.tab||!tabs.includes(S.tab))S.tab=tabs[0];renderShell();render();
+}
 async function boot(){
-  $("#loginView").hidden=true;$("#appView").hidden=false;$("#view").innerHTML=`<div class="panel empty">${t("loading")}</div>`;
-  try{await loadAll()}catch(e){if(e.code!=="no_session")$("#view").innerHTML=`<div class="panel empty">${esc(errText(e))}</div>`;return}
-  if(P("users")){try{S.users=(await api("users")).users}catch(_){}}
+  $("#loginView").hidden=true;$("#appView").hidden=false;
+  if(!S.fromSnap)$("#view").innerHTML=`<div class="panel empty">${t("loading")}</div>`;
+  try{await loadAll()}catch(e){if(e.code!=="no_session"&&!S.fromSnap)$("#view").innerHTML=`<div class="panel empty">${esc(errText(e))}</div>`;return}
+  S.fromSnap=false;
   const tabs=allowedTabs();if(!S.tab||!tabs.includes(S.tab))S.tab=tabs[0];
-  renderShell();render();msGateInit();
+  if(!document.querySelector("dialog[open]")){renderShell();render()}
+  if(P("users"))api("users").then(r=>{S.users=r.users;if(S.lastLoad)saveSnap(S.lastLoad);if(S.tab==="users")render()}).catch(()=>{});
+  msGateInit();
 }
 
 /* ============================ الهيكل والتبويبات ============================ */
@@ -2499,10 +2513,14 @@ async function doExport(btn){
     m.style.color="";m.textContent=t("apiChecking");
     try{const r=await fetch(u,{redirect:"follow"});const j=await r.json();if(!j.ok)throw 0;try{localStorage.setItem("apiUrl",u)}catch(_){}m.style.color="var(--ok)";m.textContent=t("apiOk");setTimeout(()=>showApi(false),900)}
     catch(e){m.style.color="var(--bad)";m.textContent=t("apiFail")}};
-  try{S.token=localStorage.getItem("tok")}catch(_){}
-  if(S.token){try{await boot();if(S.user&&!$("#appView").hidden)return}catch(_){}}
+  let tr=null;try{S.token=localStorage.getItem("tok");tr=localStorage.getItem("trust")}catch(_){}
+  if(!S.token&&!tr){$("#loginView").hidden=false;return}
+  const sn=readSnap();if(sn){try{showSnap(sn)}catch(_){S.fromSnap=false}}
+  else{$("#appView").hidden=false;$("#view").innerHTML=`<div class="panel empty">${t("loading")}</div>`}
+  if(S.token){try{await boot();if(S.user&&!S.fromSnap&&!$("#appView").hidden)return}catch(_){}}
+  if(S.reTrust)return;
   if(await tryTrusted())return;
-  $("#loginView").hidden=false;
+  $("#appView").hidden=true;$("#loginView").hidden=false;
 })();
 
 /* ============================ الدخول بالبريد برمز تحقق (مرة واحدة لكل جهاز) ============================ */
