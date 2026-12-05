@@ -2548,6 +2548,11 @@ async function doExport(btn){
     m.style.color="";m.textContent=t("apiChecking");
     try{const r=await fetch(u,{redirect:"follow"});const j=await r.json();if(!j.ok)throw 0;try{localStorage.setItem("apiUrl",u)}catch(_){}m.style.color="var(--ok)";m.textContent=t("apiOk");setTimeout(()=>showApi(false),900)}
     catch(e){m.style.color="var(--bad)";m.textContent=t("apiFail")}};
+  const mlm=(location.hash||"").match(/[#&]ml=([A-Za-z0-9]+)/);
+  if(mlm){try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
+    $("#loginView").hidden=true;$("#appView").hidden=false;$("#view").innerHTML=`<div class="panel empty">⏳ ${t("loading")}</div>`;
+    try{const r=await api("mlLogin",{ml:mlm[1],device:navigator.userAgent});S.token=r.token;S.user=r.user;try{localStorage.setItem("tok",r.token);localStorage.setItem("trust",r.trust)}catch(_){}await boot();return}
+    catch(e){$("#appView").hidden=true;$("#loginView").hidden=false;setTimeout(()=>toast(e.message==="ml_expired"?"⌛ انتهت صلاحية رابط الدخول — اطلب رمزاً جديداً بإيميلك":errText(e)),300);return}}
   let tr=null;try{S.token=localStorage.getItem("tok");tr=localStorage.getItem("trust")}catch(_){}
   if(!S.token&&!tr){$("#loginView").hidden=false;return}
   const sn=readSnap();if(sn){try{showSnap(sn)}catch(_){S.fromSnap=false}}
