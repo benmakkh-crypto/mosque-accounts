@@ -1222,6 +1222,22 @@ html[dir="ltr"] .dupjump .dj-a{transform:scaleX(-1)}
 .dj-cmp tr.diff td{color:var(--ok)}
 @keyframes djFlash{0%{box-shadow:inset 0 0 0 4px var(--royal);background:color-mix(in srgb,var(--royal) 10%,transparent)}100%{box-shadow:inset 0 0 0 0 transparent;background:transparent}}
 #fExp.dj-flash{animation:djFlash 1.1s ease-out}
+
+nav.tabs button[data-tab="idris"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4M8 11h6M11 8v6'/%3E%3C/svg%3E")}
+#appView .id-sum{grid-template-columns:repeat(7,minmax(0,1fr))}
+#appView .au-k.id-add::before{background:#16a34a}#appView .au-k.id-add b{color:#16a34a}
+#appView .au-k.id-edit::before{background:#d97706}#appView .au-k.id-edit b{color:#d97706}
+#appView .au-k.id-del::before{background:#dc2626}#appView .au-k.id-del b{color:#dc2626}
+#appView .au-k.id-dup::before{background:#9333ea}#appView .au-k.id-dup b{color:#9333ea}
+#appView .au-k.id-err::before{background:#b91c1c}#appView .au-k.id-err b{color:#b91c1c}
+#appView .au-k.id-login::before{background:#2852a9}#appView .au-k.id-login b{color:#2852a9}
+#appView table.id-mt td,#appView table.id-mt th{text-align:center;padding:9px 10px}
+#appView table.id-mt tbody tr{cursor:pointer}#appView table.id-mt tbody tr.on{background:color-mix(in srgb,var(--teal2) 14%,transparent)}
+#appView table.id-mt td.z{color:var(--ds-mut);opacity:.5}
+#appView .id-t{display:inline-block;font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+#appView .id-b{color:#b91c1c;text-decoration:line-through;text-decoration-color:rgba(185,28,28,.35);max-width:200px;word-break:break-word}
+#appView .id-a{color:#15803d;font-weight:700;max-width:200px;word-break:break-word}
+@media (max-width:900px){#appView .id-sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1482,7 +1498,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyJh8Fa6IJc9-RyPqLL2YAC
 /* ============================ الترجمة ============================ */
 const I18N={
 ar:{heroHi:"أهلاً بك، {n}",heroAll:"{c} جوامع تحت المتابعة",heroSpent:"الصرف من الميزانية",heroRecv:"المستلم من المتبرع",heroInv:"مشتريات بفاتورة",apiTitle:"اربط الصفحة بالخادم أولاً",apiHelp:"الصق رابط تطبيق الويب من Apps Script (الذي ينتهي بـ /exec) واضغط حفظ. يُطلب مرة واحدة على هذا الجهاز.",apiSave:"حفظ الرابط",apiEcho:"هذا رابط مؤقت من شريط العنوان ولا يعمل. انسخ الرابط من Apps Script: نشر ← إدارة عمليات النشر ← رابط تطبيق الويب (يبدأ بـ script.google.com وينتهي بـ /exec).",apiChange:"تغيير رابط الخادم",apiBad:"الرابط غير صحيح. يجب أن يبدأ بـ https://script.google.com وينتهي بـ /exec",apiChecking:"جاري الفحص…",apiOk:"تم الربط بالخادم ✓",apiFail:"لم يستجب الخادم. تأكد من الرابط وأن النشر لـ \"أي شخص\".",appTitle:"حسابات الجوامع",appSub:"بنجلاديش · 1448هـ / 2026م · المبالغ بالتاكا ৳",loginCode:"رمز الدخول",loginBtn:"دخول",apiMissing:"لم يُضبط رابط Apps Script بعد. ضعه في API_URL داخل index.html.",bad_login:"رمز الدخول غير صحيح.",locked:"محاولات خاطئة كثيرة. انتظر 15 دقيقة ثم حاول.",no_session:"انتهت الجلسة. سجّل الدخول مرة أخرى.",forbidden:"لا تملك صلاحية لهذا الإجراء.",network:"تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.",
-refresh:"تحديث",logout:"خروج",allMosques:"كل الجوامع",tn_home:"الرئيسية",dj_now:"أنت الآن في القيد المكرر:",dj_from:"قادم من",dj_go:"انتقل إلى القيد المكرر:",dj_back:"رجوع إلى القيد",tab_audit:"مركز الملاحظات والتنبيهات",st_detail:"الجدول التفصيلي بالأرقام",pb_tag:"شركة الأمة للخدمات الإنسانية",pb_title:"لوحة الأداء المالي",pb_ring:"توزيع الجوامع",pb_out:"الخارجية: الميزانية",pb_mid:"الوسطى: المستلم",pb_in:"الداخلية: المصروف",pb_review:"تحتاج مراجعة",tn_dash:"لوحة التحكم الرئيسية",ts_sum:"الكشوف والملخصات",ts_ana:"التحليل والمقارنة",ts_ent:"القيود اليومية",ts_pm:"إدارة المشاريع",ts_doc:"التوثيق الميداني",ts_att:"الحضور والمواقع",ts_sys:"التحديثات والمزامنة",ts_usr:"المستخدمون والصلاحيات",
+refresh:"تحديث",logout:"خروج",allMosques:"كل الجوامع",tn_home:"الرئيسية",tab_idris:"الملاحظات الدقيقة — إدريس",ts_mon:"المراقبة الدقيقة",dj_now:"أنت الآن في القيد المكرر:",dj_from:"قادم من",dj_go:"انتقل إلى القيد المكرر:",dj_back:"رجوع إلى القيد",tab_audit:"مركز الملاحظات والتنبيهات",st_detail:"الجدول التفصيلي بالأرقام",pb_tag:"شركة الأمة للخدمات الإنسانية",pb_title:"لوحة الأداء المالي",pb_ring:"توزيع الجوامع",pb_out:"الخارجية: الميزانية",pb_mid:"الوسطى: المستلم",pb_in:"الداخلية: المصروف",pb_review:"تحتاج مراجعة",tn_dash:"لوحة التحكم الرئيسية",ts_sum:"الكشوف والملخصات",ts_ana:"التحليل والمقارنة",ts_ent:"القيود اليومية",ts_pm:"إدارة المشاريع",ts_doc:"التوثيق الميداني",ts_att:"الحضور والمواقع",ts_sys:"التحديثات والمزامنة",ts_usr:"المستخدمون والصلاحيات",
 tab_master:"كشف الحسابات الشامل",tab_overview:"نظرة عامة",tab_expenses:"المصروفات والفواتير",tab_receipts:"الدفعات المستلمة",tab_mistry:"المعلمون والاتفاقيات",tab_cats:"ملخص البنود",tab_notes:"الملاحظات",tab_projects:"المشاريع العامة",tab_users:"المستخدمون",tab_entry:"نموذج الإدخال",
 addExpense:"+ مصروف وفاتورة",addReceipt:"+ دفعة مستلمة",
 mosque:"الجامع",date:"التاريخ",category:"البند",paidBy:"صُرف بواسطة",desc:"الصنف / البيان",qty:"الكمية",unitPrice:"سعر الوحدة",totalTk:"المجموع (تاكا)",autoTotal:"يُحسب من الكمية × السعر ويمكن تعديله.",invoice:"الفاتورة",invoiceNo:"رقم الفاتورة",shop:"المحل / المورد",noInvoice:"لا توجد فاتورة لهذا المصروف (أجرة، مواصلات، راتب…)",invoiceImage:"صورة الفاتورة أو PDF",reviewNote:"ملاحظة مراجعة",
@@ -1516,7 +1532,7 @@ confirmDelExp:"حذف القيد \"{x}\" بمبلغ {a}؟",confirmDel:"تأكي�
 paid_yes:"تم",paid_no:"لم يتم",t_ontime:"في الموعد",t_late:"متأخر",rep_done:"مكتمل",rep_none:"لم يُستلم",none:"—"},
 
 en:{heroHi:"Welcome, {n}",heroAll:"{c} mosques under follow-up",heroSpent:"Spent of budget",heroRecv:"Received from donor",heroInv:"Purchases with invoice",apiTitle:"Connect this page to the server first",apiHelp:"Paste the Apps Script web app URL (ending in /exec) and save. Needed once per device.",apiSave:"Save URL",apiEcho:"That is a temporary address-bar link and won't work. Copy the URL from Apps Script: Deploy → Manage deployments → Web app URL (starts with script.google.com, ends with /exec).",apiChange:"Change server URL",apiBad:"Invalid URL. It must start with https://script.google.com and end with /exec",apiChecking:"Checking…",apiOk:"Connected ✓",apiFail:"The server didn't respond. Check the URL and that access is set to \"Anyone\".",appTitle:"Mosque Accounts",appSub:"Bangladesh · 1448 AH / 2026 · amounts in Taka ৳",loginCode:"Access code",loginBtn:"Sign in",apiMissing:"The Apps Script URL is not set yet. Put it in API_URL inside index.html.",bad_login:"Wrong access code.",locked:"Too many wrong attempts. Wait 15 minutes and try again.",no_session:"Your session ended. Please sign in again.",forbidden:"You don't have permission for this action.",network:"Couldn't reach the server. Check the connection and try again.",
-refresh:"Refresh",logout:"Sign out",allMosques:"All mosques",tn_home:"Home",dj_now:"You are now on the duplicate entry:",dj_from:"Came from",dj_go:"Go to the duplicate entry:",dj_back:"Back to entry",tab_audit:"Notes & alerts center",st_detail:"Detailed figures table",pb_tag:"Al-Ummah Humanitarian Services",pb_title:"Financial performance board",pb_ring:"Mosque distribution",pb_out:"Outer: budget",pb_mid:"Middle: received",pb_in:"Inner: spent",pb_review:"Need review",tn_dash:"Main dashboard",ts_sum:"Statements & summaries",ts_ana:"Analysis & comparison",ts_ent:"Daily entries",ts_pm:"Project management",ts_doc:"Field documentation",ts_att:"Attendance & locations",ts_sys:"Updates & sync",ts_usr:"Users & permissions",
+refresh:"Refresh",logout:"Sign out",allMosques:"All mosques",tn_home:"Home",tab_idris:"Detailed notes — Idris",ts_mon:"Detailed monitoring",dj_now:"You are now on the duplicate entry:",dj_from:"Came from",dj_go:"Go to the duplicate entry:",dj_back:"Back to entry",tab_audit:"Notes & alerts center",st_detail:"Detailed figures table",pb_tag:"Al-Ummah Humanitarian Services",pb_title:"Financial performance board",pb_ring:"Mosque distribution",pb_out:"Outer: budget",pb_mid:"Middle: received",pb_in:"Inner: spent",pb_review:"Need review",tn_dash:"Main dashboard",ts_sum:"Statements & summaries",ts_ana:"Analysis & comparison",ts_ent:"Daily entries",ts_pm:"Project management",ts_doc:"Field documentation",ts_att:"Attendance & locations",ts_sys:"Updates & sync",ts_usr:"Users & permissions",
 tab_master:"Full statement",tab_overview:"Overview",tab_expenses:"Expenses & invoices",tab_receipts:"Received payments",tab_mistry:"Contractors & agreements",tab_cats:"By category",tab_notes:"Notes",tab_projects:"General projects",tab_users:"Users",tab_entry:"Entry form",
 addExpense:"+ Expense & invoice",addReceipt:"+ Received payment",
 mosque:"Mosque",date:"Date",category:"Category",paidBy:"Paid by",desc:"Item / description",qty:"Quantity",unitPrice:"Unit price",totalTk:"Total (Taka)",autoTotal:"Quantity × price, editable.",invoice:"Invoice",invoiceNo:"Invoice number",shop:"Shop / supplier",noInvoice:"This expense has no invoice (wages, transport, salary…)",invoiceImage:"Invoice photo or PDF",reviewNote:"Review note",
@@ -1550,7 +1566,7 @@ confirmDelExp:"Delete \"{x}\" ({a})?",confirmDel:"Confirm delete?",loading:"Load
 paid_yes:"Paid",paid_no:"Unpaid",t_ontime:"On time",t_late:"Late",rep_done:"Complete",rep_none:"Not received",none:"—"},
 
 bn:{heroHi:"স্বাগতম, {n}",heroAll:"{c}টি মসজিদ তত্ত্বাবধানে",heroSpent:"বাজেট থেকে ব্যয়",heroRecv:"দাতার কাছ থেকে প্রাপ্ত",heroInv:"চালানসহ ক্রয়",apiTitle:"প্রথমে পেজটি সার্ভারের সাথে যুক্ত করুন",apiHelp:"Apps Script ওয়েব অ্যাপের লিংক (/exec দিয়ে শেষ) পেস্ট করে সংরক্ষণ করুন। প্রতি ডিভাইসে একবারই লাগবে।",apiSave:"লিংক সংরক্ষণ",apiEcho:"এটি ঠিকানা বারের অস্থায়ী লিংক, কাজ করবে না। Apps Script থেকে লিংক কপি করুন: Deploy → Manage deployments → Web app URL (script.google.com দিয়ে শুরু, /exec দিয়ে শেষ)।",apiChange:"সার্ভার লিংক পরিবর্তন",apiBad:"লিংক সঠিক নয়। https://script.google.com দিয়ে শুরু ও /exec দিয়ে শেষ হতে হবে",apiChecking:"যাচাই হচ্ছে…",apiOk:"সংযুক্ত হয়েছে ✓",apiFail:"সার্ভার সাড়া দেয়নি। লিংক ও \"Anyone\" অ্যাক্সেস যাচাই করুন।",appTitle:"মসজিদ হিসাব",appSub:"বাংলাদেশ · ১৪৪৮ হি. / ২০২৬ · টাকায় ৳",loginCode:"প্রবেশ কোড",loginBtn:"প্রবেশ করুন",apiMissing:"Apps Script লিংক এখনো দেওয়া হয়নি। index.html-এর API_URL-এ দিন।",bad_login:"প্রবেশ কোড ভুল।",locked:"অনেকবার ভুল চেষ্টা। ১৫ মিনিট পর আবার চেষ্টা করুন।",no_session:"সেশন শেষ হয়েছে। আবার প্রবেশ করুন।",forbidden:"এই কাজের অনুমতি আপনার নেই।",network:"সার্ভারে সংযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
-refresh:"রিফ্রেশ",logout:"বের হোন",allMosques:"সব মসজিদ",tn_home:"হোম",dj_now:"আপনি এখন ডুপ্লিকেট এন্ট্রিতে:",dj_from:"এসেছেন",dj_go:"ডুপ্লিকেট এন্ট্রিতে যান:",dj_back:"এন্ট্রিতে ফিরে যান",tab_audit:"নোট ও সতর্কতা কেন্দ্র",st_detail:"বিস্তারিত সংখ্যার সারণি",pb_tag:"আল-উম্মাহ মানবিক সেবা কোম্পানি",pb_title:"আর্থিক কর্মক্ষমতা বোর্ড",pb_ring:"মসজিদ অনুযায়ী বণ্টন",pb_out:"বাইরের: বাজেট",pb_mid:"মাঝের: প্রাপ্ত",pb_in:"ভেতরের: খরচ",pb_review:"পর্যালোচনা প্রয়োজন",tn_dash:"প্রধান ড্যাশবোর্ড",ts_sum:"বিবরণী ও সারাংশ",ts_ana:"বিশ্লেষণ ও তুলনা",ts_ent:"দৈনিক এন্ট্রি",ts_pm:"প্রকল্প ব্যবস্থাপনা",ts_doc:"মাঠ নথিভুক্তি",ts_att:"উপস্থিতি ও অবস্থান",ts_sys:"আপডেট ও সিঙ্ক",ts_usr:"ব্যবহারকারী ও অনুমতি",
+refresh:"রিফ্রেশ",logout:"বের হোন",allMosques:"সব মসজিদ",tn_home:"হোম",tab_idris:"বিস্তারিত নোট — ইদ্রিস",ts_mon:"বিস্তারিত পর্যবেক্ষণ",dj_now:"আপনি এখন ডুপ্লিকেট এন্ট্রিতে:",dj_from:"এসেছেন",dj_go:"ডুপ্লিকেট এন্ট্রিতে যান:",dj_back:"এন্ট্রিতে ফিরে যান",tab_audit:"নোট ও সতর্কতা কেন্দ্র",st_detail:"বিস্তারিত সংখ্যার সারণি",pb_tag:"আল-উম্মাহ মানবিক সেবা কোম্পানি",pb_title:"আর্থিক কর্মক্ষমতা বোর্ড",pb_ring:"মসজিদ অনুযায়ী বণ্টন",pb_out:"বাইরের: বাজেট",pb_mid:"মাঝের: প্রাপ্ত",pb_in:"ভেতরের: খরচ",pb_review:"পর্যালোচনা প্রয়োজন",tn_dash:"প্রধান ড্যাশবোর্ড",ts_sum:"বিবরণী ও সারাংশ",ts_ana:"বিশ্লেষণ ও তুলনা",ts_ent:"দৈনিক এন্ট্রি",ts_pm:"প্রকল্প ব্যবস্থাপনা",ts_doc:"মাঠ নথিভুক্তি",ts_att:"উপস্থিতি ও অবস্থান",ts_sys:"আপডেট ও সিঙ্ক",ts_usr:"ব্যবহারকারী ও অনুমতি",
 tab_master:"সম্পূর্ণ হিসাব বিবরণী",tab_overview:"সারসংক্ষেপ",tab_expenses:"খরচ ও চালান",tab_receipts:"প্রাপ্ত কিস্তি",tab_mistry:"মিস্ত্রি ও চুক্তি",tab_cats:"খাত অনুযায়ী",tab_notes:"মন্তব্য",tab_projects:"সাধারণ প্রকল্প",tab_users:"ব্যবহারকারী",tab_entry:"এন্ট্রি ফর্ম",
 addExpense:"+ খরচ ও চালান",addReceipt:"+ প্রাপ্ত কিস্তি",
 mosque:"মসজিদ",date:"তারিখ",category:"খাত",paidBy:"পরিশোধকারী",desc:"পণ্য / বিবরণ",qty:"পরিমাণ",unitPrice:"একক মূল্য",totalTk:"মোট (টাকা)",autoTotal:"পরিমাণ × মূল্য, পরিবর্তনযোগ্য।",invoice:"চালান",invoiceNo:"চালান নম্বর",shop:"দোকান / সরবরাহকারী",noInvoice:"এই খরচের চালান নেই (মজুরি, যাতায়াত, বেতন…)",invoiceImage:"চালানের ছবি বা PDF",reviewNote:"পর্যালোচনা মন্তব্য",
@@ -1689,6 +1705,7 @@ function allowedTabs(){
   const t=["master","accounts","overview","charts","excess","expenses","receipts","mistry","cats","notes","projects","wells","evidence","trips","masar","updates"].filter(k=>PG(k,"v")||((k==="evidence"||k==="trips"||k==="wells")&&PG(k,"a")));
   if(PG("expenses","v")||PG("master","v"))t.splice(t.indexOf("notes")>=0?t.indexOf("notes")+1:t.length,0,"audit");
   if(PG("users","v"))t.push("users");else t.push("access");
+  if(S.user&&S.user.role==="admin"&&!S.imp)t.push("idris");
   if(!t.some(k=>!["access","evidence","trips","wells"].includes(k))&&(PG("evidence","a")||PG("trips","a")||t.length<=1))t.splice(t.length-1,0,"entry");
   return t;
 }
@@ -1738,18 +1755,18 @@ function syncTabSel(){document.querySelectorAll("#tabs button[data-tab],#topnav 
   const h=$("#topnav .tnh");h&&h.classList.toggle("on",S.tab===homeTab());$("#sideHome")&&$("#sideHome").classList.toggle("on",S.tab===homeTab());setCrumb()}
 function setTabBadge(k,n){[document.querySelector(`#tabs [data-badge="${k}"]`),document.querySelector(`#topnav [data-badge2="${k}"]`)].forEach(el=>{if(!el)return;el.hidden=!n;el.textContent=n||""})}
 const TAB_SHORT={
- ar:{audit:"مركز التنبيهات",master:"الكشف الشامل",accounts:"حسابات الجوامع",overview:"نظرة عامة",charts:"المقارنات",excess:"الصرف الزائد",expenses:"المصروفات",receipts:"الدفعات",mistry:"المعلمون",cats:"البنود",notes:"الملاحظات",projects:"سجل المشاريع",wells:"التوثيق",evidence:"الشواهد",trips:"المشاوير",entry:"الإدخال",updates:"التحديثات",users:"المستخدمون",access:"صلاحياتي",masar:"مسار الحضور"},
- en:{audit:"Alerts center",master:"Full statement",accounts:"Mosque accounts",overview:"Overview",charts:"Comparisons",excess:"Overspending",expenses:"Expenses",receipts:"Payments",mistry:"Contractors",cats:"Categories",notes:"Notes",projects:"Project list",wells:"Documentation",evidence:"Evidence",trips:"Trips",entry:"Entry",updates:"Updates",users:"Users",access:"My access",masar:"Masar attendance"}};
+ ar:{idris:"الملاحظات الدقيقة",audit:"مركز التنبيهات",master:"الكشف الشامل",accounts:"حسابات الجوامع",overview:"نظرة عامة",charts:"المقارنات",excess:"الصرف الزائد",expenses:"المصروفات",receipts:"الدفعات",mistry:"المعلمون",cats:"البنود",notes:"الملاحظات",projects:"سجل المشاريع",wells:"التوثيق",evidence:"الشواهد",trips:"المشاوير",entry:"الإدخال",updates:"التحديثات",users:"المستخدمون",access:"صلاحياتي",masar:"مسار الحضور"},
+ en:{idris:"Detailed notes",audit:"Alerts center",master:"Full statement",accounts:"Mosque accounts",overview:"Overview",charts:"Comparisons",excess:"Overspending",expenses:"Expenses",receipts:"Payments",mistry:"Contractors",cats:"Categories",notes:"Notes",projects:"Project list",wells:"Documentation",evidence:"Evidence",trips:"Trips",entry:"Entry",updates:"Updates",users:"Users",access:"My access",masar:"Masar attendance"}};
 const tabShort=k=>(TAB_SHORT[LANG]||{})[k]||t("tab_"+k);
 const TAB_SUBS={acc:[{k:"sum",tabs:["master","accounts","overview"]},{k:"ana",tabs:["audit","charts","excess","cats"]},{k:"ent",tabs:["expenses","receipts","mistry","notes"]}],
-  proj:[{k:"pm",tabs:["projects","wells"]}],field:[{k:"doc",tabs:["evidence","trips","entry"]}],masar:[{k:"att",tabs:["masar"]}],admin:[{k:"sys",tabs:["updates"]},{k:"usr",tabs:["users","access"]}]};
-const TAB_GROUPS=[{k:"acc",tabs:["master","accounts","overview","audit","charts","excess","expenses","receipts","mistry","cats","notes"]},{k:"proj",tabs:["projects","wells"]},{k:"field",tabs:["evidence","trips","entry"]},{k:"masar",tabs:["masar"]},{k:"admin",tabs:["updates","users","access"]}];
+  proj:[{k:"pm",tabs:["projects","wells"]}],field:[{k:"doc",tabs:["evidence","trips","entry"]}],masar:[{k:"att",tabs:["masar"]}],admin:[{k:"sys",tabs:["updates"]},{k:"usr",tabs:["users","access"]},{k:"mon",tabs:["idris"]}]};
+const TAB_GROUPS=[{k:"acc",tabs:["master","accounts","overview","audit","charts","excess","expenses","receipts","mistry","cats","notes"]},{k:"proj",tabs:["projects","wells"]},{k:"field",tabs:["evidence","trips","entry"]},{k:"masar",tabs:["masar"]},{k:"admin",tabs:["updates","users","access","idris"]}];
 $("#projChip").addEventListener("click",()=>{S.tab="projects";syncTabSel();render()});
 $("#mosqueChips").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;S.mosque=+b.dataset.m;S.limit=100;document.querySelectorAll("#mosqueChips .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m==S.mosque));render()});
 function render(){
   const v=$("#view");
   $("#mosqueChips").hidden=["projects","users","entry","evidence","trips","accounts","wells","charts","excess","access","updates","masar"].includes(S.tab);$("#projChip").setAttribute("aria-pressed",S.tab==="projects");
-  ({audit:vAudit,masar:vMasar,updates:vUpdates,access:vAccess,charts:vCharts,excess:vExcess,wells:vWells,master:vMaster,accounts:vAccounts,overview:vOverview,expenses:vExpenses,receipts:vReceipts,mistry:vMistry,cats:vCats,notes:vNotes,projects:vProjects,users:vUsers,entry:vEntry,evidence:vEvidence,trips:vTrips})[S.tab](v);
+  ({idris:vIdris,audit:vAudit,masar:vMasar,updates:vUpdates,access:vAccess,charts:vCharts,excess:vExcess,wells:vWells,master:vMaster,accounts:vAccounts,overview:vOverview,expenses:vExpenses,receipts:vReceipts,mistry:vMistry,cats:vCats,notes:vNotes,projects:vProjects,users:vUsers,entry:vEntry,evidence:vEvidence,trips:vTrips})[S.tab](v);
   if(PG("trips","e"))setTabBadge("trips",[...S.trips.values()].filter(x=>x.status==="pending").length);
   setTabBadge("users",(S.requests||[]).filter(r=>r.status==="pending").length);
   if(S.tab!=="updates")setTabBadge("updates",updBadgeCount());
@@ -1981,6 +1998,88 @@ function vAudit(v){
   $("#auCopy").onclick=()=>{const txt=L.map((x,i)=>`${i+1}. [${aut(x.k)}] ${x.m?mName(x.m)+" ":""}${x.n?"#"+x.n+" ":""}${x.d||""} — ${x.t||""}: ${x.w}${x.a?" ("+fmt(x.a)+")":""}`).join("\n");navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast("✓"))};
   v.querySelectorAll("tr.au-r[data-eid]").forEach(el=>{el.onclick=e=>{const r=e.target.closest("[data-eid2]");openExp(r?r.dataset.eid2:el.dataset.eid)};el.onkeydown=e=>{if(e.key==="Enter")openExp(el.dataset.eid)}});
   v.querySelectorAll("tr.au-r[data-rid]").forEach(el=>{el.onclick=()=>openRec(el.dataset.rid)});
+}
+
+/* ============================ الملاحظات الدقيقة — إدريس (للمشرف العام فقط) ============================ */
+const IDR_T={add:"إضافة",edit:"تعديل",del:"حذف",dup:"مكرر",err:"خطأ",login:"دخول",act:"عملية في البرنامج"};
+const IDR_SRC={led:"قيود درايف",diff:"مقارنة بالنسخة المستوردة",watch:"مراقبة التعديلات",log:"سجل البرنامج",chk:"فحص البيانات"};
+function idrBuild(R){
+  const ev=[],ND=d=>{d=String(d||"").trim().replace(/\//g,"-");const m=d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;const k=d.match(/^(\d{1,2})-(\d{1,2})-(\d{4})/);return k?`${k[3]}-${k[2].padStart(2,"0")}-${k[1].padStart(2,"0")}`:""};
+  const NUM=x=>N(String(x||"").replace(/[٬,\s]/g,"").replace("٫","."));
+  const add=o=>ev.push(o),mon=d=>/^\d{4}-\d{2}/.test(d||"")?d.slice(0,7):"—";
+  const L={};Object.keys(R.ledgers||{}).forEach(m=>{L[m]=(R.ledgers[m]||[]).map(r=>({row:r[0],seq:+r[1],date:ND(r[2]),raw:r[2],cat:String(r[3]||"").trim(),desc:String(r[4]||"").trim(),qty:NUM(r[5]),price:NUM(r[6]),total:NUM(r[7]),inv:String(r[8]||"").trim(),shop:String(r[9]||"").trim(),m:+m}))});
+  const td=today();
+  Object.keys(L).forEach(mk=>{const A=L[mk],m=+mk;
+    // 1) كل قيد في درايف = إضافة
+    A.forEach(x=>add({t:"add",src:"led",m,n:x.seq,d:x.date||x.raw,mo:mon(x.date),where:`${mName(m)} · ورقة «${mName(m)} ${m}» · صف ${x.row}`,item:x.desc||x.cat,before:"",after:fmt(x.total),a:x.total,note:x.cat}));
+    // 2) فحص: تاريخ، ترقيم، حساب، بند، مكرر داخل الجامع
+    const seen={},key={};A.forEach((x,i)=>{
+      if(!x.date)add({t:"err",src:"chk",m,n:x.seq,d:x.raw,mo:"—",where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:"التاريخ فارغ أو مكتوب بصيغة غير صحيحة"});
+      else if(x.date<"2026-01-01"||x.date>td)add({t:"err",src:"chk",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:"تاريخ خارج مدة المشروع — خطأ في السنة"});
+      else{const p=A.slice(0,i).reverse().find(z=>z.date),q=A.slice(i+1).find(z=>z.date),dd=(a,b)=>(new Date(a)-new Date(b))/864e5;
+        if(p&&q&&dd(p.date,x.date)>10&&dd(q.date,x.date)>10)add({t:"err",src:"chk",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:`تاريخ أقدم بكثير مما قبله (${p.date}) وما بعده (${q.date}) — غالباً خطأ في الشهر`});
+        else if(p&&q&&dd(x.date,p.date)>10&&dd(x.date,q.date)>10)add({t:"err",src:"chk",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:`تاريخ أحدث بكثير مما قبله (${p.date}) وما بعده (${q.date}) — غالباً خطأ في الشهر`})}
+      if(seen[x.seq])add({t:"err",src:"chk",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:`رقم القيد ${x.seq} مكتوب مرتين`});seen[x.seq]=1;
+      if(x.qty>0&&x.price>0&&Math.abs(x.qty*x.price-x.total)>Math.max(1,x.total*.01))add({t:"err",src:"chk",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:`الكمية × السعر = ${fmt(x.qty*x.price)} والمجموع ${fmt(x.total)}`});
+      if(x.total<=0)add({t:"err",src:"chk",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:"المبلغ صفر"});
+      const c=x.cat;if(c&&!/أجرة|مواصلات|عامة|معلم|نقل|رواتب|بدر/.test(c)&&!AU_SELF.some(([cr,dr])=>cr.test(c)&&dr.test(x.desc))){const h=AU_KW.find(([cn,rx])=>rx.test(x.desc));if(h&&!h[1].test(c))add({t:"err",src:"chk",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:`مسجّل تحت «${c}» والوصف يدل على «${h[0]}»`})}
+      if(x.total>=500&&x.date){const k=[x.date,x.cat.replace(/\s+/g,""),x.total].join("|");if(key[k])add({t:"dup",src:"chk",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row}`,item:x.desc,a:x.total,note:`نفس التاريخ والبند والمبلغ مثل القيد #${key[k].seq}`,rel:{m,n:key[k].seq}});else key[k]=x}});
+    const ss=Object.keys(seen).map(Number).sort((a,b)=>a-b);for(let i=1;i<ss.length;i++)if(ss[i]-ss[i-1]>1)add({t:"err",src:"chk",m,n:ss[i-1]+1,d:"",mo:"—",where:mName(m),item:"",a:0,note:`أرقام قيود ناقصة بين ${ss[i-1]} و ${ss[i]}`})});
+  // 3) مكرر بين الجوامع + رقم فاتورة مكرر
+  const all=[].concat(...Object.values(L)),bk={},ik={};
+  all.forEach(x=>{if(x.total>=5000&&x.date){const k=x.date+"|"+x.total;(bk[k]=bk[k]||[]).push(x)}if(x.inv&&x.inv.length>1&&!/^0+$/.test(x.inv))(ik[x.inv]=ik[x.inv]||[]).push(x)});
+  Object.values(bk).forEach(G=>{const ms=new Set(G.map(x=>x.m));if(ms.size<2)return;G.slice(1).forEach(x=>{const o=G.find(z=>z.m!==x.m);add({t:"dup",src:"chk",m:x.m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(x.m)} · صف ${x.row}`,item:x.desc,a:x.total,note:`نفس التاريخ والمبلغ في ${mName(o.m)} قيد #${o.seq}`,rel:{m:o.m,n:o.seq}})})});
+  Object.entries(ik).forEach(([inv,G])=>{if(G.length<2)return;G.slice(1).forEach(x=>add({t:"dup",src:"chk",m:x.m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(x.m)} · صف ${x.row}`,item:x.desc,a:x.total,note:`رقم الفاتورة ${inv} مستخدم أيضاً في ${mName(G[0].m)} قيد #${G[0].seq}`,rel:{m:G[0].m,n:G[0].seq}}))});
+  // 4) مقارنة درايف الآن بالنسخة المستوردة في البرنامج: تعديل/حذف/إضافة بعد الاستيراد
+  Object.keys(L).forEach(mk=>{const m=+mk,sys=[...S.exp.values()].filter(e=>e.mosque==m&&e.seq),bySeq={};sys.forEach(e=>bySeq[e.seq]=e);const led={};L[mk].forEach(x=>led[x.seq]=x);
+    L[mk].forEach(x=>{const e=bySeq[x.seq];if(!e)return;const ch=[];if((e.date||"")!==x.date)ch.push(["التاريخ",e.date,x.date]);if(Math.abs(N(e.total)-x.total)>.5)ch.push(["المبلغ",fmt(e.total),fmt(x.total)]);
+      if(String(e.category||"").replace(/\s+/g,"")!==x.cat.replace(/\s+/g,""))ch.push(["البند",e.category,x.cat]);if(String(e.desc||"").replace(/\s+/g," ").trim()!==x.desc.replace(/\s+/g," ").trim())ch.push(["البيان",e.desc,x.desc]);
+      ch.forEach(c=>add({t:"edit",src:"diff",m,n:x.seq,d:x.date,mo:mon(x.date),where:`${mName(m)} · صف ${x.row} · ${c[0]}`,item:x.desc,before:c[1]||"—",after:c[2]||"—",a:x.total,note:`غُيّر ${c[0]} في درايف بعد الاستيراد`}))});
+    sys.forEach(e=>{if(!led[e.seq])add({t:"del",src:"diff",m,n:e.seq,d:e.date,mo:mon(e.date),where:`${mName(m)} · قيد #${e.seq}`,item:e.desc,before:fmt(e.total),after:"—",a:N(e.total),note:"موجود في النسخة المستوردة ومحذوف من درايف الآن"})})});
+  // 5) مراقبة التعديلات (خلية بخلية) — بريد إدريس
+  const em=(R.emails||[]).map(x=>String(x).toLowerCase());
+  (R.watch||[]).filter(w=>em.includes(String(w.email||"").toLowerCase())).forEach(w=>{const a=String(w.action||""),t=a.indexOf("حذف")===0?"del":a.indexOf("إضافة")===0?"add":"edit",d=String(w.at||"");
+    add({t,src:"watch",m:0,n:"",d:d.replace("T"," ").slice(0,16),mo:mon(d),where:`ورقة «${w.sheet}» · ${w.range||""}`,item:a,before:w.oldValue||"",after:w.newValue||"",a:0,note:a})});
+  // 6) سجل البرنامج
+  (R.activity||[]).forEach(x=>{const d=String(x.at||"");add({t:x.action==="login"?"login":"act",src:"log",m:0,n:"",d:d.replace("T"," ").slice(0,16),mo:mon(d),where:x.table||"البرنامج",item:x.action,before:"",after:x.summary||"",a:0,note:x.action==="login"?"دخل البرنامج":x.summary})});
+  return ev;
+}
+function vIdris(v){
+  if(S.user.role!=="admin"){v.innerHTML=`<div class="panel empty">—</div>`;return}
+  if(!S.idr){v.innerHTML=`<div class="panel empty">${t("loading")}</div>`;if(!S.idrP)S.idrP=api("idrisReport").then(r=>{S.idr=r;S.idrP=null;if(S.tab==="idris")render()}).catch(e=>{S.idrP=null;v.innerHTML=`<div class="panel empty">${esc(errText(e))}</div>`});return}
+  const E=S.idrEv||(S.idrEv=idrBuild(S.idr)),f=S.idrF=S.idrF||{mo:"",t:"",q:"",m:0};
+  const months=[...new Set(E.map(x=>x.mo).filter(x=>x!=="—"))].sort(),T=Object.keys(IDR_T);
+  const cnt=(L,k)=>L.filter(x=>x.t===k).length;
+  let L=E.filter(x=>(!f.mo||x.mo===f.mo)&&(!f.t||x.t===f.t)&&(!f.m||x.m==f.m)&&(!f.q||(x.where+" "+x.item+" "+x.before+" "+x.after+" "+x.note+" "+x.n).toLowerCase().includes(f.q.toLowerCase())));
+  L.sort((a,b)=>String(a.d).localeCompare(String(b.d))||(N(a.m)-N(b.m))||(N(a.n)-N(b.n)));
+  const first=E.filter(x=>x.src==="led"&&/^\d{4}-/.test(x.d)).map(x=>x.d).sort()[0]||"—";
+  const kp=(k,c)=>`<button type="button" class="au-k id-${k}${f.t===k?" on":""}" data-idt="${k}"><b class="num">${c}</b><span>${IDR_T[k]}</span></button>`;
+  const monthRow=mo=>{const M=E.filter(x=>x.mo===mo);return `<tr class="${f.mo===mo?"on":""}" data-idmo="${mo}"><th>${mo}</th>${T.map(k=>`<td class="num ${cnt(M,k)?"":"z"}">${cnt(M,k)||"·"}</td>`).join("")}<td class="num">${fmt(M.filter(x=>x.t==="add").reduce((a,x)=>a+x.a,0))}</td></tr>`};
+  const TYPE_C={add:"#16a34a",edit:"#d97706",del:"#dc2626",dup:"#9333ea",err:"#b91c1c",login:"#2852a9",act:"#64748b"};
+  const shown=L.slice(0,f.all?L.length:600);
+  v.innerHTML=`<section class="pg-hero" style="margin-bottom:0"><div class="pg-t"><span class="pg-ic" style="--ic:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E&quot;)"></span><div><h2>الملاحظات الدقيقة — ش. إدريس</h2><p>كل ما أدخله وعدّله وحذفه وكرّره وأخطأ فيه منذ أول قيد (${esc(first)}) · تحديث ${esc(String(S.idr.at||"").slice(0,16).replace("T"," "))} · للمشرف العام فقط</p></div></div>
+    <button class="btn" type="button" id="idRe">↻ تحديث</button></section>
+  <section class="au-sum id-sum">${T.map(k=>kp(k,cnt(E,k))).join("")}</section>
+  <section class="panel"><div class="ph"><h3 class="sec-h">الملخص الشهري</h3><span class="small muted">اضغط على الشهر لعرض تفاصيله</span></div><div class="tscroll"><table class="id-mt"><thead><tr><th>الشهر</th>${T.map(k=>`<th>${IDR_T[k]}</th>`).join("")}<th>مبلغ الإضافات</th></tr></thead>
+    <tbody>${months.map(monthRow).join("")}</tbody><tfoot><tr><td>المجموع</td>${T.map(k=>`<td class="num">${cnt(E,k)}</td>`).join("")}<td class="num">${fmt(E.filter(x=>x.t==="add"&&x.src==="led").reduce((a,x)=>a+x.a,0))}</td></tr></tfoot></table></div></section>
+  <section class="au-cats"><button type="button" class="au-c${!f.mo?" on":""}" data-idmo="">كل الأشهر</button>${months.map(mo=>`<button type="button" class="au-c${f.mo===mo?" on":""}" data-idmo="${mo}">${mo}<b class="num">${E.filter(x=>x.mo===mo&&x.t!=="add").length}</b></button>`).join("")}</section>
+  <section class="panel au-panel"><div class="toolbar au-tb"><input id="idQ" type="search" placeholder="ابحث: رقم قيد، بند، ورقة، قيمة…" value="${esc(f.q)}">
+    <select id="idM"><option value="0">كل الجوامع</option>${mosques().map(m=>`<option value="${m.n}"${f.m==m.n?" selected":""}>${esc(mName(m.n))}</option>`).join("")}</select>
+    <select id="idT"><option value="">كل الأنواع</option>${T.map(k=>`<option value="${k}"${f.t===k?" selected":""}>${IDR_T[k]}</option>`).join("")}</select>
+    <span class="small muted num">${L.length} / ${E.length}</span><button class="btn small" type="button" id="idCopy">نسخ</button></div>
+  <div class="tscroll au-scroll"><table class="au-tbl id-tbl"><thead><tr><th>#</th><th>متى</th><th>النوع</th><th>الجامع</th><th>رقم القيد</th><th>أين</th><th>البيان</th><th>قبل</th><th>بعد / المبلغ</th><th>التفاصيل</th><th>المصدر</th></tr></thead>
+  <tbody>${shown.map((x,i)=>`<tr class="id-r"><td class="num au-i">${i+1}</td><td class="num nowrap">${esc(x.d||"—")}</td><td><span class="id-t" style="--c:${TYPE_C[x.t]}">${IDR_T[x.t]}</span></td><td>${x.m?`<span class="mtag" style="--mc:${mColor(x.m)}">${x.m}</span>`:"—"}</td><td class="num">${x.n!==""&&x.n!=null?esc(x.n):"—"}</td>
+    <td class="small">${esc(x.where||"")}</td><td class="au-t">${esc(x.item||"")}</td><td class="id-b">${esc(x.before||"")}</td><td class="id-a">${esc(x.after||"")}</td><td class="au-w">${esc(x.note||"")}${x.rel?` <span class="au-rel"><span class="mtag" style="--mc:${mColor(x.rel.m)}">${x.rel.m}</span> #${esc(x.rel.n)}</span>`:""}</td><td class="small muted nowrap">${IDR_SRC[x.src]}</td></tr>`).join("")||`<tr><td colspan="11" class="empty">لا يوجد</td></tr>`}</tbody></table></div>
+  ${L.length>shown.length?`<div style="padding:12px;text-align:center"><button class="btn small" type="button" id="idAll">عرض الكل (${L.length})</button></div>`:""}</section>
+  <div class="notice info small">المصادر: <b>قيود درايف</b> = كل صف في أوراق الجوامع الأربعة منذ أول قيد · <b>مقارنة بالنسخة المستوردة</b> = ما تغيّر أو حُذف في درايف بعد استيراده للبرنامج · <b>مراقبة التعديلات</b> = كل خلية عدّلها إدريس بالضبط قبل وبعد (تعمل من 8 ديسمبر) · <b>سجل البرنامج</b> = دخوله وعملياته داخل البرنامج · <b>فحص البيانات</b> = المكررات والأخطاء المكتشفة في قيوده. Google لا يحفظ ما عُدّل في درايف قبل تشغيل المراقبة خلية بخلية، لذلك التعديلات القديمة تظهر بالمقارنة فقط.</div>`;
+  const re=()=>{render()};
+  v.querySelectorAll("[data-idt]").forEach(b=>b.onclick=()=>{f.t=f.t===b.dataset.idt?"":b.dataset.idt;re()});
+  v.querySelectorAll("[data-idmo]").forEach(b=>b.onclick=()=>{f.mo=f.mo===b.dataset.idmo?"":b.dataset.idmo;f.all=false;re()});
+  $("#idM").onchange=e=>{f.m=+e.target.value;re()};$("#idT").onchange=e=>{f.t=e.target.value;re()};
+  const q=$("#idQ");q.oninput=()=>{clearTimeout(S.idT);S.idT=setTimeout(()=>{f.q=q.value;re();const n=$("#idQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)},300)};
+  $("#idAll")&&($("#idAll").onclick=()=>{f.all=true;re()});
+  $("#idRe").onclick=()=>{S.idr=null;S.idrEv=null;re()};
+  $("#idCopy").onclick=()=>{const txt=L.map((x,i)=>`${i+1}. ${x.d||""} [${IDR_T[x.t]}] ${x.m?mName(x.m)+" ":""}${x.n?"#"+x.n+" ":""}${x.where} — ${x.item||""}${x.before?" | قبل: "+x.before:""}${x.after?" | بعد: "+x.after:""} — ${x.note||""}`).join("\n");navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast("✓"))};
 }
 
 function vOverview(v){
