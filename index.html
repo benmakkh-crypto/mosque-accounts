@@ -1197,6 +1197,7 @@ html[dir="ltr"] #appView tr.au-high td:first-child{box-shadow:inset 4px 0 0 var(
 #appView .au-cat.c-date,#appView .au-cat.c-rec{background:#fef3c7;color:#b45309}
 #appView .au-cat.c-noinv,#appView .au-cat.c-cat{background:color-mix(in srgb,var(--teal2) 12%,transparent);color:var(--teal)}
 #appView .au-rel{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border-radius:8px;border:1px dashed var(--ds-line);font-weight:700}
+#appView .au-last{margin:10px 12px 0}
 #appView .au-rel[data-eid2]:hover{border-color:var(--royal);color:var(--royal)}
 </style>
 </head>
@@ -1863,11 +1864,11 @@ function perfBoard(list,s,hS,hR){
 }
 /* ============================ مركز الملاحظات والتنبيهات ============================ */
 const AU_L={
- ar:{c_sec:"القسم",c_sev:"الأهمية",c_m:"الجامع",c_n:"رقم القيد",c_d:"التاريخ",c_t:"البيان",c_a:"المبلغ",c_w:"الملاحظة",c_rel:"القيد المرتبط",dup:"المكررات",date:"تواريخ ملخبطة أو خاطئة",seq:"أخطاء الترقيم",calc:"أخطاء الحساب",cat:"بند لا يطابق الوصف",review:"ملاحظات المراجعة",noinv:"مشتريات بلا فاتورة",rec:"الدفعات المستلمة",bal:"العجز والرصيد",mis:"المعلمون والاتفاقيات",stale:"تأخر التسجيل",notes:"الملاحظات المفتوحة",
+ ar:{drive:"نقل إلى درايف",sent:"نُقلت القائمة إلى درايف",sending:"جارٍ النقل إلى درايف…",c_sec:"القسم",c_sev:"الأهمية",c_m:"الجامع",c_n:"رقم القيد",c_d:"التاريخ",c_t:"البيان",c_a:"المبلغ",c_w:"الملاحظة",c_rel:"القيد المرتبط",dup:"المكررات",date:"تواريخ ملخبطة أو خاطئة",seq:"أخطاء الترقيم",calc:"أخطاء الحساب",cat:"بند لا يطابق الوصف",review:"ملاحظات المراجعة",noinv:"مشتريات بلا فاتورة",rec:"الدفعات المستلمة",bal:"العجز والرصيد",mis:"المعلمون والاتفاقيات",stale:"تأخر التسجيل",notes:"الملاحظات المفتوحة",
   all:"الكل",sortN:"بالرقم",sortD:"بالتاريخ",sortA:"بالمبلغ",sortS:"بالأهمية",search:"ابحث في الملاحظات…",high:"عالية",mid:"متوسطة",low:"منخفضة",total:"إجمالي الملاحظات",none:"لا توجد ملاحظات في هذا القسم",copy:"نسخ القائمة",open:"فتح"},
- en:{c_sec:"Section",c_sev:"Severity",c_m:"Mosque",c_n:"Entry #",c_d:"Date",c_t:"Item",c_a:"Amount",c_w:"Note",c_rel:"Linked entry",dup:"Duplicates",date:"Mixed-up or wrong dates",seq:"Numbering errors",calc:"Calculation errors",cat:"Category ≠ description",review:"Review notes",noinv:"Purchases without invoice",rec:"Received payments",bal:"Deficit & balance",mis:"Contractors & agreements",stale:"Late recording",notes:"Open notes",
+ en:{drive:"Send to Drive",sent:"List sent to Drive",sending:"Sending to Drive…",c_sec:"Section",c_sev:"Severity",c_m:"Mosque",c_n:"Entry #",c_d:"Date",c_t:"Item",c_a:"Amount",c_w:"Note",c_rel:"Linked entry",dup:"Duplicates",date:"Mixed-up or wrong dates",seq:"Numbering errors",calc:"Calculation errors",cat:"Category ≠ description",review:"Review notes",noinv:"Purchases without invoice",rec:"Received payments",bal:"Deficit & balance",mis:"Contractors & agreements",stale:"Late recording",notes:"Open notes",
   all:"All",sortN:"By number",sortD:"By date",sortA:"By amount",sortS:"By severity",search:"Search notes…",high:"High",mid:"Medium",low:"Low",total:"Total notes",none:"No notes in this section",copy:"Copy list",open:"Open"},
- bn:{c_sec:"অংশ",c_sev:"গুরুত্ব",c_m:"মসজিদ",c_n:"এন্ট্রি নং",c_d:"তারিখ",c_t:"বিবরণ",c_a:"পরিমাণ",c_w:"নোট",c_rel:"সংযুক্ত এন্ট্রি",dup:"ডুপ্লিকেট",date:"এলোমেলো বা ভুল তারিখ",seq:"ক্রমিক নম্বরের ভুল",calc:"হিসাবের ভুল",cat:"খাত ও বিবরণ মেলে না",review:"পর্যালোচনা নোট",noinv:"চালান ছাড়া কেনাকাটা",rec:"প্রাপ্ত কিস্তি",bal:"ঘাটতি ও ব্যালেন্স",mis:"মিস্ত্রি ও চুক্তি",stale:"দেরিতে নথিভুক্তি",notes:"খোলা নোট",
+ bn:{drive:"ড্রাইভে পাঠান",sent:"তালিকা ড্রাইভে পাঠানো হয়েছে",sending:"ড্রাইভে পাঠানো হচ্ছে…",c_sec:"অংশ",c_sev:"গুরুত্ব",c_m:"মসজিদ",c_n:"এন্ট্রি নং",c_d:"তারিখ",c_t:"বিবরণ",c_a:"পরিমাণ",c_w:"নোট",c_rel:"সংযুক্ত এন্ট্রি",dup:"ডুপ্লিকেট",date:"এলোমেলো বা ভুল তারিখ",seq:"ক্রমিক নম্বরের ভুল",calc:"হিসাবের ভুল",cat:"খাত ও বিবরণ মেলে না",review:"পর্যালোচনা নোট",noinv:"চালান ছাড়া কেনাকাটা",rec:"প্রাপ্ত কিস্তি",bal:"ঘাটতি ও ব্যালেন্স",mis:"মিস্ত্রি ও চুক্তি",stale:"দেরিতে নথিভুক্তি",notes:"খোলা নোট",
   all:"সব",sortN:"নম্বর অনুযায়ী",sortD:"তারিখ অনুযায়ী",sortA:"পরিমাণ অনুযায়ী",sortS:"গুরুত্ব অনুযায়ী",search:"নোট খুঁজুন…",high:"উচ্চ",mid:"মাঝারি",low:"নিম্ন",total:"মোট নোট",none:"এই অংশে কোনো নোট নেই",copy:"তালিকা কপি",open:"খুলুন"}};
 const aut=k=>(AU_L[LANG]||AU_L.ar)[k]||AU_L.ar[k];
 const AU_ORDER=["dup","date","seq","calc","cat","review","rec","bal","mis","stale","notes","noinv"];
@@ -1941,10 +1942,15 @@ function vAudit(v){
     <button type="button" class="au-k s-mid${f.sev==="mid"?" on":""}" data-ausev="mid"><b class="num">${mi}</b><span>${aut("mid")}</span></button>
     <button type="button" class="au-k s-low${f.sev==="low"?" on":""}" data-ausev="low"><b class="num">${lo}</b><span>${aut("low")}</span></button></section>
   <section class="au-cats">${AU_ORDER.map(k=>`<button type="button" class="au-c${f.k===k?" on":""}" data-auk="${k}"><span>${esc(aut(k))}</span><b class="num">${cnt(k)}</b></button>`).join("")}</section>
-  <section class="panel au-panel"><div class="toolbar au-tb"><input id="auQ" type="search" placeholder="${esc(aut("search"))}" value="${esc(f.q)}"><select id="auSort">${[["n","sortN"],["d","sortD"],["a","sortA"],["s","sortS"]].map(([k,l])=>`<option value="${k}"${f.sort===k?" selected":""}>${esc(aut(l))}</option>`).join("")}</select><span class="small muted num">${L.length} / ${base.length}</span><button class="btn small" type="button" id="auCopy">${esc(aut("copy"))}</button></div>
+  <section class="panel au-panel"><div class="toolbar au-tb"><input id="auQ" type="search" placeholder="${esc(aut("search"))}" value="${esc(f.q)}"><select id="auSort">${[["n","sortN"],["d","sortD"],["a","sortA"],["s","sortS"]].map(([k,l])=>`<option value="${k}"${f.sort===k?" selected":""}>${esc(aut(l))}</option>`).join("")}</select><span class="small muted num">${L.length} / ${base.length}</span><button class="btn small" type="button" id="auCopy">${esc(aut("copy"))}</button><button class="btn small primary" type="button" id="auDrive">⬆ ${esc(aut("drive"))}</button></div>
+  ${S.auLast?`<div class="notice info au-last">✓ ${esc(aut("sent"))} (${S.auLast.count}) — <a href="${esc(S.auLast.url)}" target="_blank" rel="noopener"><b>${esc(S.auLast.name)}</b> ↗</a></div>`:""}
   <div class="tscroll au-scroll"><table class="au-tbl"><thead><tr>${th("","#")}${th("",aut("c_sec"))}${th("s",aut("c_sev"))}${th("",aut("c_m"))}${th("n",aut("c_n"))}${th("d",aut("c_d"))}${th("",aut("c_t"))}${th("a",aut("c_a"))}${th("",aut("c_w"))}${th("",aut("c_rel"))}</tr></thead>
   <tbody>${L.map(tr).join("")||`<tr><td colspan="10" class="empty">✓ ${esc(aut("none"))}</td></tr>`}</tbody></table></div></section>`;
   v.querySelectorAll("[data-ausort]").forEach(h=>h.onclick=()=>{S.au.sort=h.dataset.ausort;render()});
+  $("#auDrive").onclick=async e=>{const b=e.currentTarget;b.disabled=true;const w=window.open("about:blank","_blank");toast(aut("sending"));
+    const rows=L.map((x,i)=>[i+1,aut(x.k),aut(x.sev),x.m?mName(x.m):"—",x.n!==""&&x.n!=null?String(x.n):"",x.d||"",x.t||"",x.a||"",x.w||"",x.rel?mName(x.rel.m)+" #"+x.rel.n:""]);
+    const meta=[f.k?aut(f.k):"",f.sev?aut(f.sev):"",S.mosque?mName(S.mosque):"",f.q?"«"+f.q+"»":""].filter(Boolean).join(" · ");
+    try{const r=await api("auditToSheet",{rows,meta});S.auLast=r;if(w)w.location=r.url;toast("✓ "+aut("sent"));render()}catch(err){if(w)w.close();toast(errText(err));b.disabled=false}};
   v.querySelectorAll("[data-auk]").forEach(b=>b.onclick=()=>{S.au.k=S.au.k===b.dataset.auk&&b.dataset.auk?"":b.dataset.auk;if(!b.dataset.auk)S.au.sev="";render()});
   v.querySelectorAll("[data-ausev]").forEach(b=>b.onclick=()=>{S.au.sev=S.au.sev===b.dataset.ausev?"":b.dataset.ausev;render()});
   const q=$("#auQ");q.oninput=()=>{clearTimeout(S.auT);S.auT=setTimeout(()=>{S.au.q=q.value;render();const n=$("#auQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)},300)};
