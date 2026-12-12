@@ -922,6 +922,113 @@ html[dir="rtl"] #appView .uchip{padding:4px 10px 4px 4px}
 @media (max-width:1180px){#appView .pb-body{grid-template-columns:1fr}#appView .pb-gauge{display:none}}
 @media (max-width:640px){#appView .pb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#appView .pboard{padding:16px}#appView .pboard h2{font-size:1.3rem}#appView .pb-logo{width:72px;height:50px}}
 
+
+#appView{--st-track:rgba(10,36,111,.1);--st-card:#fff;--st-line:#e3e9f4;--st-mut:#64748b}
+@media (prefers-color-scheme:dark){#appView{--st-track:rgba(255,255,255,.1);--st-card:#0e1834;--st-line:#1f2c4a;--st-mut:#94a3b8}}
+#appView .st-hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 24px;color:#eaf1fc;display:grid;grid-template-columns:1fr auto;gap:16px 20px;align-items:center;
+  background:var(--pattern),radial-gradient(520px 240px at 12% 0%,rgba(52,181,174,.25),transparent 70%),linear-gradient(130deg,#0a246f 0%,#163f99 55%,#0f6f86 100%);box-shadow:0 24px 50px -28px rgba(10,36,111,.85)}
+#appView .st-hl{display:flex;align-items:center;gap:16px}
+#appView .st-hero h2{color:#fff;font-size:1.65rem;margin:4px 0 2px}
+#appView .st-hero p{margin:0;color:rgba(234,241,252,.78);font-size:.88rem}
+#appView .st-act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#appView .st-act .btn{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);box-shadow:none}
+#appView .st-act .btn.primary{color:#04201f;background:linear-gradient(180deg,#8fe3dc,var(--teal2));border-color:transparent;box-shadow:0 3px 0 #146e68}
+#appView .st-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#appView .st-k{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14)}
+#appView .st-k>span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#8fe3dc;background:rgba(143,227,220,.14)}
+#appView .st-k>span svg{width:17px;height:17px}
+#appView .st-k b{font-size:1.3rem;color:#fff;line-height:1.15}
+#appView .st-k small{font-size:.78rem;color:rgba(234,241,252,.75)}
+#appView .st-k em{font-style:normal;font-size:.72rem;color:rgba(234,241,252,.6)}
+#appView .st-k.bad b{color:#ff9b94}#appView .st-k.ok b{color:#8fe3dc}
+#appView .st-sec{background:var(--st-card);border:1px solid var(--st-line);border-radius:22px;padding:18px;box-shadow:0 14px 34px -26px rgba(10,36,111,.45)}
+#appView .st-sh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#appView .st-sh h3{font-size:1.12rem;margin:0;flex:1}
+#appView .st-n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;background:linear-gradient(145deg,var(--teal2),var(--royal))}
+#appView .st-si{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--royal);background:rgba(40,82,169,.1);flex:none}
+#appView .st-si svg{width:18px;height:18px}
+#appView .st-sx{font-size:.8rem;font-weight:700;color:var(--teal);background:rgba(52,181,174,.1);border:1px solid rgba(52,181,174,.35);border-radius:999px;padding:4px 12px}
+#appView .st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+#appView .st-grid.c3{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+#appView .st-grid.c5{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+#appView .st-mc,#appView .st-cc,#appView .st-ic,#appView .st-vc{position:relative;border:1px solid var(--st-line);border-radius:18px;padding:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--mc,var(--royal)) 7%,transparent),transparent 120px),var(--st-card);overflow:hidden}
+#appView .st-mc::before,#appView .st-ic::before,#appView .st-vc::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--mc)}
+#appView .st-mh,#appView .st-ih,#appView .st-vh{display:flex;align-items:center;gap:10px}
+#appView .st-mn{width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--mc);box-shadow:0 4px 10px -4px var(--mc)}
+#appView .st-mt{flex:1;min-width:0;display:flex;flex-direction:column}
+#appView .st-mt small{color:var(--st-mut);font-size:.74rem}
+#appView .st-ring text{font-size:15px;font-weight:800;fill:currentColor}
+#appView .st-big{margin:12px 0 8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+#appView .st-big span{font-size:.78rem;color:var(--st-mut);width:100%}
+#appView .st-big b{font-size:1.45rem}
+#appView .st-big small{color:var(--st-mut)}
+#appView .st-bars{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+#appView .st-bar{height:8px;border-radius:99px;background:var(--st-track);overflow:hidden}
+#appView .st-bar.sm{height:6px}
+#appView .st-bar i{display:block;height:100%;border-radius:99px}
+#appView .st-bl{display:flex;gap:12px;font-size:.72rem;color:var(--st-mut)}
+#appView .st-bl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px}
+#appView .st-kv{display:grid;gap:0;margin:0}
+#appView .st-kv>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed var(--st-line)}
+#appView .st-kv dt{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--st-mut)}
+#appView .st-kv dt svg{width:14px;height:14px;opacity:.8}
+#appView .st-kv dd{margin:0;font-weight:700}
+#appView .st-kv.two{grid-template-columns:1fr 1fr;column-gap:12px}
+#appView .st-kv dd.neg,#appView .neg{color:var(--bad)}#appView .st-kv dd.ok{color:var(--ok)}
+#appView .st-foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#appView .st-pill{font-size:.78rem;border-radius:999px;padding:5px 10px;border:1px solid var(--st-line)}
+#appView .st-pill.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+#appView .st-pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+#appView .st-pill.soft{color:var(--st-mut)}
+#appView .st-det{margin-top:14px;border:1px solid var(--st-line);border-radius:16px;overflow:hidden}
+#appView .st-det summary{cursor:pointer;padding:12px 16px;font-weight:700;background:color-mix(in srgb,var(--royal) 6%,transparent)}
+#appView .st-tbl{margin:0}
+#appView .st-tbl tbody tr:nth-child(even){background:color-mix(in srgb,var(--royal) 3%,transparent)}
+#appView .st-tbl td:last-child,#appView .st-tbl th:last-child{background:color-mix(in srgb,var(--royal) 7%,transparent)}
+#appView .st-ch{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#appView .st-ch b{flex:1}
+#appView .st-cct{font-size:.78rem;color:var(--st-mut);font-weight:700}
+#appView .st-cr{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--st-line)}
+#appView .st-crb{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+#appView .st-crt{display:flex;justify-content:space-between;gap:8px;font-size:.86rem;font-weight:700}
+#appView .st-crt small{color:var(--st-mut);font-weight:500}
+#appView .st-crm{display:flex;justify-content:space-between;gap:8px;font-size:.74rem;color:var(--st-mut)}
+#appView .st-crm b{color:inherit}
+#appView .st-ih b{flex:1}
+#appView .st-tl{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:0;position:relative}
+#appView .st-tl li{display:flex;align-items:center;gap:10px;padding:6px 0;position:relative}
+#appView .st-tl li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:12px;top:30px;bottom:-6px;width:2px;background:color-mix(in srgb,var(--mc) 30%,transparent)}
+#appView .st-dot{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent);border:2px solid var(--mc);z-index:1}
+#appView .st-tl li>div{flex:1;display:flex;flex-direction:column;line-height:1.2}
+#appView .st-tl small{color:var(--st-mut);font-size:.72rem}
+#appView .st-ord{font-size:.7rem;color:var(--st-mut)}
+#appView .st-it{border-top:1px solid var(--st-line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+#appView .st-it small{font-size:.72rem;color:var(--st-mut)}
+#appView .st-vc{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#appView .st-vh{align-self:stretch}
+#appView .st-vc .st-ring text{font-size:18px}
+#appView .st-vc .st-kv{align-self:stretch;text-align:start}
+#appView .st-issues{display:flex;flex-direction:column;gap:8px}
+#appView .st-is{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--st-line);border-inline-start:4px solid var(--st-mut);border-radius:14px;cursor:default;background:var(--st-card)}
+#appView .st-is[data-eid]{cursor:pointer}
+#appView .st-is[data-eid]:hover{box-shadow:0 8px 20px -14px rgba(10,36,111,.6);border-color:var(--royal)}
+#appView .st-is.bad{border-inline-start-color:var(--bad)}#appView .st-is.warn{border-inline-start-color:#d97706}#appView .st-is.st-nt{border-inline-start-color:var(--teal2)}
+#appView .st-isi{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--st-mut)}
+#appView .st-is.bad .st-isi{background:var(--bad)}#appView .st-is.warn .st-isi{background:#d97706}#appView .st-is.st-nt .st-isi{background:var(--teal)}
+#appView .st-isb{flex:1;min-width:0}
+#appView .st-ist{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+#appView .st-ist span{font-size:.74rem;color:var(--st-mut)}
+#appView .st-isw{font-size:.84rem;margin-top:2px}
+#appView .st-is.bad .st-isw{color:var(--bad)}#appView .st-is.warn .st-isw{color:#b45309}
+#appView .st-isa{font-size:1rem;white-space:nowrap}
+#appView .st-pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+#appView .st-pk .st-k{background:color-mix(in srgb,var(--royal) 5%,var(--st-card));border-color:var(--st-line)}
+#appView .st-pk .st-k b{color:inherit}#appView .st-pk .st-k small,#appView .st-pk .st-k em{color:var(--st-mut)}#appView .st-pk .st-k>span{color:var(--royal);background:rgba(40,82,169,.1)}
+#appView .st-pk .st-k.bad b{color:var(--bad)}
+#appView .st-empty{color:var(--st-mut);padding:10px;text-align:center}
+@media (max-width:1100px){#appView .st-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}#appView .st-hero{grid-template-columns:1fr}#appView .st-act{justify-content:flex-start}}
+@media (max-width:560px){#appView .st-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#appView .st-hero h2{font-size:1.25rem}#appView .st-sec{padding:12px}#appView .st-is{flex-wrap:wrap}}
+@media print{#appView .side,#appView .topbar,#appView .topnav,#appView .band{display:none!important}#appView .mainc{margin:0!important}#appView .st-det{display:block}#appView .st-det>*{display:block}#appView .st-sec,#appView .st-mc,#appView .st-cc,#appView .st-ic,#appView .st-vc{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -1182,7 +1289,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbyJh8Fa6IJc9-RyPqLL2YAC
 /* ============================ الترجمة ============================ */
 const I18N={
 ar:{heroHi:"أهلاً بك، {n}",heroAll:"{c} جوامع تحت المتابعة",heroSpent:"الصرف من الميزانية",heroRecv:"المستلم من المتبرع",heroInv:"مشتريات بفاتورة",apiTitle:"اربط الصفحة بالخادم أولاً",apiHelp:"الصق رابط تطبيق الويب من Apps Script (الذي ينتهي بـ /exec) واضغط حفظ. يُطلب مرة واحدة على هذا الجهاز.",apiSave:"حفظ الرابط",apiEcho:"هذا رابط مؤقت من شريط العنوان ولا يعمل. انسخ الرابط من Apps Script: نشر ← إدارة عمليات النشر ← رابط تطبيق الويب (يبدأ بـ script.google.com وينتهي بـ /exec).",apiChange:"تغيير رابط الخادم",apiBad:"الرابط غير صحيح. يجب أن يبدأ بـ https://script.google.com وينتهي بـ /exec",apiChecking:"جاري الفحص…",apiOk:"تم الربط بالخادم ✓",apiFail:"لم يستجب الخادم. تأكد من الرابط وأن النشر لـ \"أي شخص\".",appTitle:"حسابات الجوامع",appSub:"بنجلاديش · 1448هـ / 2026م · المبالغ بالتاكا ৳",loginCode:"رمز الدخول",loginBtn:"دخول",apiMissing:"لم يُضبط رابط Apps Script بعد. ضعه في API_URL داخل index.html.",bad_login:"رمز الدخول غير صحيح.",locked:"محاولات خاطئة كثيرة. انتظر 15 دقيقة ثم حاول.",no_session:"انتهت الجلسة. سجّل الدخول مرة أخرى.",forbidden:"لا تملك صلاحية لهذا الإجراء.",network:"تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.",
-refresh:"تحديث",logout:"خروج",allMosques:"كل الجوامع",tn_home:"الرئيسية",pb_tag:"شركة الأمة للخدمات الإنسانية",pb_title:"لوحة الأداء المالي",pb_ring:"توزيع الجوامع",pb_out:"الخارجية: الميزانية",pb_mid:"الوسطى: المستلم",pb_in:"الداخلية: المصروف",pb_review:"تحتاج مراجعة",tn_dash:"لوحة التحكم الرئيسية",ts_sum:"الكشوف والملخصات",ts_ana:"التحليل والمقارنة",ts_ent:"القيود اليومية",ts_pm:"إدارة المشاريع",ts_doc:"التوثيق الميداني",ts_att:"الحضور والمواقع",ts_sys:"التحديثات والمزامنة",ts_usr:"المستخدمون والصلاحيات",
+refresh:"تحديث",logout:"خروج",allMosques:"كل الجوامع",tn_home:"الرئيسية",st_detail:"الجدول التفصيلي بالأرقام",pb_tag:"شركة الأمة للخدمات الإنسانية",pb_title:"لوحة الأداء المالي",pb_ring:"توزيع الجوامع",pb_out:"الخارجية: الميزانية",pb_mid:"الوسطى: المستلم",pb_in:"الداخلية: المصروف",pb_review:"تحتاج مراجعة",tn_dash:"لوحة التحكم الرئيسية",ts_sum:"الكشوف والملخصات",ts_ana:"التحليل والمقارنة",ts_ent:"القيود اليومية",ts_pm:"إدارة المشاريع",ts_doc:"التوثيق الميداني",ts_att:"الحضور والمواقع",ts_sys:"التحديثات والمزامنة",ts_usr:"المستخدمون والصلاحيات",
 tab_master:"كشف الحسابات الشامل",tab_overview:"نظرة عامة",tab_expenses:"المصروفات والفواتير",tab_receipts:"الدفعات المستلمة",tab_mistry:"المعلمون والاتفاقيات",tab_cats:"ملخص البنود",tab_notes:"الملاحظات",tab_projects:"المشاريع العامة",tab_users:"المستخدمون",tab_entry:"نموذج الإدخال",
 addExpense:"+ مصروف وفاتورة",addReceipt:"+ دفعة مستلمة",
 mosque:"الجامع",date:"التاريخ",category:"البند",paidBy:"صُرف بواسطة",desc:"الصنف / البيان",qty:"الكمية",unitPrice:"سعر الوحدة",totalTk:"المجموع (تاكا)",autoTotal:"يُحسب من الكمية × السعر ويمكن تعديله.",invoice:"الفاتورة",invoiceNo:"رقم الفاتورة",shop:"المحل / المورد",noInvoice:"لا توجد فاتورة لهذا المصروف (أجرة، مواصلات، راتب…)",invoiceImage:"صورة الفاتورة أو PDF",reviewNote:"ملاحظة مراجعة",
@@ -1216,7 +1323,7 @@ confirmDelExp:"حذف القيد \"{x}\" بمبلغ {a}؟",confirmDel:"تأكي�
 paid_yes:"تم",paid_no:"لم يتم",t_ontime:"في الموعد",t_late:"متأخر",rep_done:"مكتمل",rep_none:"لم يُستلم",none:"—"},
 
 en:{heroHi:"Welcome, {n}",heroAll:"{c} mosques under follow-up",heroSpent:"Spent of budget",heroRecv:"Received from donor",heroInv:"Purchases with invoice",apiTitle:"Connect this page to the server first",apiHelp:"Paste the Apps Script web app URL (ending in /exec) and save. Needed once per device.",apiSave:"Save URL",apiEcho:"That is a temporary address-bar link and won't work. Copy the URL from Apps Script: Deploy → Manage deployments → Web app URL (starts with script.google.com, ends with /exec).",apiChange:"Change server URL",apiBad:"Invalid URL. It must start with https://script.google.com and end with /exec",apiChecking:"Checking…",apiOk:"Connected ✓",apiFail:"The server didn't respond. Check the URL and that access is set to \"Anyone\".",appTitle:"Mosque Accounts",appSub:"Bangladesh · 1448 AH / 2026 · amounts in Taka ৳",loginCode:"Access code",loginBtn:"Sign in",apiMissing:"The Apps Script URL is not set yet. Put it in API_URL inside index.html.",bad_login:"Wrong access code.",locked:"Too many wrong attempts. Wait 15 minutes and try again.",no_session:"Your session ended. Please sign in again.",forbidden:"You don't have permission for this action.",network:"Couldn't reach the server. Check the connection and try again.",
-refresh:"Refresh",logout:"Sign out",allMosques:"All mosques",tn_home:"Home",pb_tag:"Al-Ummah Humanitarian Services",pb_title:"Financial performance board",pb_ring:"Mosque distribution",pb_out:"Outer: budget",pb_mid:"Middle: received",pb_in:"Inner: spent",pb_review:"Need review",tn_dash:"Main dashboard",ts_sum:"Statements & summaries",ts_ana:"Analysis & comparison",ts_ent:"Daily entries",ts_pm:"Project management",ts_doc:"Field documentation",ts_att:"Attendance & locations",ts_sys:"Updates & sync",ts_usr:"Users & permissions",
+refresh:"Refresh",logout:"Sign out",allMosques:"All mosques",tn_home:"Home",st_detail:"Detailed figures table",pb_tag:"Al-Ummah Humanitarian Services",pb_title:"Financial performance board",pb_ring:"Mosque distribution",pb_out:"Outer: budget",pb_mid:"Middle: received",pb_in:"Inner: spent",pb_review:"Need review",tn_dash:"Main dashboard",ts_sum:"Statements & summaries",ts_ana:"Analysis & comparison",ts_ent:"Daily entries",ts_pm:"Project management",ts_doc:"Field documentation",ts_att:"Attendance & locations",ts_sys:"Updates & sync",ts_usr:"Users & permissions",
 tab_master:"Full statement",tab_overview:"Overview",tab_expenses:"Expenses & invoices",tab_receipts:"Received payments",tab_mistry:"Contractors & agreements",tab_cats:"By category",tab_notes:"Notes",tab_projects:"General projects",tab_users:"Users",tab_entry:"Entry form",
 addExpense:"+ Expense & invoice",addReceipt:"+ Received payment",
 mosque:"Mosque",date:"Date",category:"Category",paidBy:"Paid by",desc:"Item / description",qty:"Quantity",unitPrice:"Unit price",totalTk:"Total (Taka)",autoTotal:"Quantity × price, editable.",invoice:"Invoice",invoiceNo:"Invoice number",shop:"Shop / supplier",noInvoice:"This expense has no invoice (wages, transport, salary…)",invoiceImage:"Invoice photo or PDF",reviewNote:"Review note",
@@ -1250,7 +1357,7 @@ confirmDelExp:"Delete \"{x}\" ({a})?",confirmDel:"Confirm delete?",loading:"Load
 paid_yes:"Paid",paid_no:"Unpaid",t_ontime:"On time",t_late:"Late",rep_done:"Complete",rep_none:"Not received",none:"—"},
 
 bn:{heroHi:"স্বাগতম, {n}",heroAll:"{c}টি মসজিদ তত্ত্বাবধানে",heroSpent:"বাজেট থেকে ব্যয়",heroRecv:"দাতার কাছ থেকে প্রাপ্ত",heroInv:"চালানসহ ক্রয়",apiTitle:"প্রথমে পেজটি সার্ভারের সাথে যুক্ত করুন",apiHelp:"Apps Script ওয়েব অ্যাপের লিংক (/exec দিয়ে শেষ) পেস্ট করে সংরক্ষণ করুন। প্রতি ডিভাইসে একবারই লাগবে।",apiSave:"লিংক সংরক্ষণ",apiEcho:"এটি ঠিকানা বারের অস্থায়ী লিংক, কাজ করবে না। Apps Script থেকে লিংক কপি করুন: Deploy → Manage deployments → Web app URL (script.google.com দিয়ে শুরু, /exec দিয়ে শেষ)।",apiChange:"সার্ভার লিংক পরিবর্তন",apiBad:"লিংক সঠিক নয়। https://script.google.com দিয়ে শুরু ও /exec দিয়ে শেষ হতে হবে",apiChecking:"যাচাই হচ্ছে…",apiOk:"সংযুক্ত হয়েছে ✓",apiFail:"সার্ভার সাড়া দেয়নি। লিংক ও \"Anyone\" অ্যাক্সেস যাচাই করুন।",appTitle:"মসজিদ হিসাব",appSub:"বাংলাদেশ · ১৪৪৮ হি. / ২০২৬ · টাকায় ৳",loginCode:"প্রবেশ কোড",loginBtn:"প্রবেশ করুন",apiMissing:"Apps Script লিংক এখনো দেওয়া হয়নি। index.html-এর API_URL-এ দিন।",bad_login:"প্রবেশ কোড ভুল।",locked:"অনেকবার ভুল চেষ্টা। ১৫ মিনিট পর আবার চেষ্টা করুন।",no_session:"সেশন শেষ হয়েছে। আবার প্রবেশ করুন।",forbidden:"এই কাজের অনুমতি আপনার নেই।",network:"সার্ভারে সংযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
-refresh:"রিফ্রেশ",logout:"বের হোন",allMosques:"সব মসজিদ",tn_home:"হোম",pb_tag:"আল-উম্মাহ মানবিক সেবা কোম্পানি",pb_title:"আর্থিক কর্মক্ষমতা বোর্ড",pb_ring:"মসজিদ অনুযায়ী বণ্টন",pb_out:"বাইরের: বাজেট",pb_mid:"মাঝের: প্রাপ্ত",pb_in:"ভেতরের: খরচ",pb_review:"পর্যালোচনা প্রয়োজন",tn_dash:"প্রধান ড্যাশবোর্ড",ts_sum:"বিবরণী ও সারাংশ",ts_ana:"বিশ্লেষণ ও তুলনা",ts_ent:"দৈনিক এন্ট্রি",ts_pm:"প্রকল্প ব্যবস্থাপনা",ts_doc:"মাঠ নথিভুক্তি",ts_att:"উপস্থিতি ও অবস্থান",ts_sys:"আপডেট ও সিঙ্ক",ts_usr:"ব্যবহারকারী ও অনুমতি",
+refresh:"রিফ্রেশ",logout:"বের হোন",allMosques:"সব মসজিদ",tn_home:"হোম",st_detail:"বিস্তারিত সংখ্যার সারণি",pb_tag:"আল-উম্মাহ মানবিক সেবা কোম্পানি",pb_title:"আর্থিক কর্মক্ষমতা বোর্ড",pb_ring:"মসজিদ অনুযায়ী বণ্টন",pb_out:"বাইরের: বাজেট",pb_mid:"মাঝের: প্রাপ্ত",pb_in:"ভেতরের: খরচ",pb_review:"পর্যালোচনা প্রয়োজন",tn_dash:"প্রধান ড্যাশবোর্ড",ts_sum:"বিবরণী ও সারাংশ",ts_ana:"বিশ্লেষণ ও তুলনা",ts_ent:"দৈনিক এন্ট্রি",ts_pm:"প্রকল্প ব্যবস্থাপনা",ts_doc:"মাঠ নথিভুক্তি",ts_att:"উপস্থিতি ও অবস্থান",ts_sys:"আপডেট ও সিঙ্ক",ts_usr:"ব্যবহারকারী ও অনুমতি",
 tab_master:"সম্পূর্ণ হিসাব বিবরণী",tab_overview:"সারসংক্ষেপ",tab_expenses:"খরচ ও চালান",tab_receipts:"প্রাপ্ত কিস্তি",tab_mistry:"মিস্ত্রি ও চুক্তি",tab_cats:"খাত অনুযায়ী",tab_notes:"মন্তব্য",tab_projects:"সাধারণ প্রকল্প",tab_users:"ব্যবহারকারী",tab_entry:"এন্ট্রি ফর্ম",
 addExpense:"+ খরচ ও চালান",addReceipt:"+ প্রাপ্ত কিস্তি",
 mosque:"মসজিদ",date:"তারিখ",category:"খাত",paidBy:"পরিশোধকারী",desc:"পণ্য / বিবরণ",qty:"পরিমাণ",unitPrice:"একক মূল্য",totalTk:"মোট (টাকা)",autoTotal:"পরিমাণ × মূল্য, পরিবর্তনযোগ্য।",invoice:"চালান",invoiceNo:"চালান নম্বর",shop:"দোকান / সরবরাহকারী",noInvoice:"এই খরচের চালান নেই (মজুরি, যাতায়াত, বেতন…)",invoiceImage:"চালানের ছবি বা PDF",reviewNote:"পর্যালোচনা মন্তব্য",
@@ -1503,32 +1610,55 @@ function vMaster(v){
   const openNotes=[...S.notes.values()].filter(n=>(n.status||"open")==="open");
   // المشاريع
   const pj=[...S.proj.values()],live=pj.filter(p=>p.status!=="ملغي");const pjTot=live.reduce((a,p)=>a+N(p.cost)+N(p.fee),0),pjPaid=[...S.ppay.values()].reduce((a,p)=>a+N(p.amount),0);
+  const pc=(a,b)=>b?Math.max(0,Math.min(100,Math.round(a/b*100))):0,SV=GSV;
+  const IC={bud:SV('<path d="M3 7h18v12H3z"/><path d="M3 11h18M7 15h3"/>'),rec:SV('<path d="M12 3v13M6 10l6 6 6-6"/><path d="M4 21h16"/>'),spent:SV('<path d="M12 21V8M6 14l6-6 6 6"/><path d="M4 3h16"/>'),bal:SV('<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'),
+    coun:SV('<path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/>'),grand:SV('<path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/>'),inv:SV('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'),warn:SV('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'),
+    tool:SV('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'),note:SV('<path d="M4 4h16v12H8l-4 4z"/>'),proj:SV('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')};
+  const ring=(p,c,sz=74,w=8)=>{const r=(sz-w)/2,C=2*Math.PI*r;return `<svg class="st-ring" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--st-track)" stroke-width="${w}"/>${p>0?`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`:""}<text x="50%" y="50%" dy=".35em" text-anchor="middle">${p}%</text></svg>`};
+  const sec=(n,ic,title,extra,body)=>`<section class="st-sec"><header class="st-sh"><span class="st-n">${n}</span><span class="st-si">${ic}</span><h3>${title}</h3>${extra?`<span class="st-sx">${extra}</span>`:""}</header>${body}</section>`;
+  const mcard=(m,x,c)=>{const ps=pc(x.spent,x.budget),pr=pc(x.donor,x.budget);
+    return `<article class="st-mc" style="--mc:${c}"><div class="st-mh"><span class="st-mn">${m?m.n:"Σ"}</span><div class="st-mt"><b>${esc(m?mName(m.n):t("total"))}</b><small>${esc(m?(m.place||""):t("heroAll",{c:ms.length}))}</small></div>${ring(ps,c)}</div>
+      <div class="st-big"><span>${t("spent")}</span><b class="num">${fmt(x.spent)}</b><small class="num">/ ${fmt(x.budget)}</small></div>
+      <div class="st-bars"><div class="st-bar" title="${t("received")} ${pr}%"><i style="width:${pr}%;background:var(--teal2)"></i></div><div class="st-bar" title="${t("spent")} ${ps}%"><i style="width:${ps}%;background:${c}"></i></div>
+        <div class="st-bl"><span><i style="background:var(--teal2)"></i>${t("received")} <bdi class="num">${pr}%</bdi></span><span><i style="background:${c}"></i>${t("spent")} <bdi class="num">${ps}%</bdi></span></div></div>
+      <dl class="st-kv"><div><dt>${IC.bud}${t("budget")}</dt><dd class="num">${fmt(x.budget)}</dd></div><div><dt>${IC.rec}${t("received")}</dt><dd class="num">${fmt(x.donor)}</dd></div><div><dt>${IC.rec}${t("notReceived")}</dt><dd class="num">${fmt(x.remaining)}</dd></div>
+        <div><dt>${IC.coun}${t("council")}</dt><dd class="num">${fmt(x.council)}</dd></div><div><dt>${IC.spent}${t("withCouncil")}</dt><dd class="num">${fmt(x.spent+x.council)}</dd></div><div><dt>${IC.grand}${t("grandBudget")}</dt><dd class="num">${fmt(x.budget+x.council)}</dd></div></dl>
+      <div class="st-foot"><span class="st-pill ${x.balance<0?"bad":"ok"}">${t("balance")} <b class="num">${fmt(x.balance)}</b></span>${x.deficit?`<span class="st-pill bad">${t("deficit")} <b class="num">${fmt(x.deficit)}</b></span>`:`<span class="st-pill soft">${t("deficit")} <b class="num">0</b></span>`}</div></article>`};
+  const misCard=k=>{const rows=ms.map(m=>{const xs=[...S.mis.values()].filter(x=>x.mosque==m.n&&x.type===k);const ag=xs.reduce((a,x)=>a+N(x.agreed),0),pd=xs.reduce((a,x)=>a+misPaid(x),0);const sp=MTYPES[k].cat?[...S.exp.values()].filter(e=>e.mosque==m.n&&e.category===MTYPES[k].cat).reduce((a,e)=>a+N(e.total),0):0;return {m,ag,pd,sp}}).filter(r=>r.ag||r.pd||r.sp);
+    const TA=rows.reduce((a,r)=>a+r.ag,0),TP=rows.reduce((a,r)=>a+r.pd,0);
+    return `<article class="st-cc"><div class="st-ch"><span class="st-si">${IC.tool}</span><b>${esc(mtName(k))}</b><span class="st-cct num">${fmt(TP)} / ${fmt(TA)}</span></div>
+      ${rows.map(r=>{const p=pc(r.pd,r.ag),rem=r.ag-r.pd;return `<div class="st-cr"><span class="mtag" style="--mc:${mColor(r.m.n)}">${r.m.n}</span><div class="st-crb"><div class="st-crt"><span>${esc(mName(r.m.n))}</span><span class="num">${r.ag?`${fmt(r.pd)} <small>/ ${fmt(r.ag)}</small>`:`<small>${t("agreed")}: —</small>`}</span></div>
+        <div class="st-bar sm"><i style="width:${r.ag?p:0}%;background:${mColor(r.m.n)}"></i></div>
+        <div class="st-crm"><span>${t("remaining")}: <b class="num ${rem<0?"neg":""}">${r.ag?fmt(rem):"—"}</b></span><span>${t("ledgerSpent")}: <b class="num">${fmt(r.sp)}</b></span></div></div></div>`}).join("")||`<div class="st-empty">${t("noneYet")}</div>`}</article>`};
+  const instCol=(m,a)=>{const tot=a.reduce((s,r)=>s+N(r.amount),0),x=stats(m.n),p=pc(tot,x.budget);
+    return `<article class="st-ic" style="--mc:${mColor(m.n)}"><div class="st-ih"><span class="st-mn">${m.n}</span><b>${esc(mName(m.n))}</b></div>
+      <ol class="st-tl">${a.map((r,i)=>`<li><span class="st-dot">${i+1}</span><div><b class="num">${fmt(r.amount)}</b><small class="num">${esc(r.date||"")}</small></div><span class="st-ord">${esc(ord(i))}</span></li>`).join("")||`<li class="st-empty">${t("noneYet")}</li>`}</ol>
+      <div class="st-it"><div class="st-crt"><span>${t("total")}</span><b class="num">${fmt(tot)}</b></div><div class="st-bar sm"><i style="width:${p}%;background:var(--mc)"></i></div><small><bdi class="num">${p}%</bdi> ${t("budget")} · ${a.length} ${t("installment")}</small></div></article>`};
+  const invCard=(m,x)=>{const p=pc(x.purInv,x.pur),c=p>=80?"var(--ok)":p>=40?"#d97706":"var(--bad)";
+    return `<article class="st-vc" style="--mc:${m?mColor(m.n):"var(--royal)"}"><div class="st-vh"><span class="st-mn">${m?m.n:"Σ"}</span><b>${esc(m?mName(m.n):t("total"))}</b></div>${ring(p,c,96,10)}
+      <dl class="st-kv"><div><dt>${t("purchases")}</dt><dd class="num">${x.pur}</dd></div><div><dt>${t("withInv")}</dt><dd class="num ok">${x.purInv}</dd></div><div><dt>${t("withoutInv")}</dt><dd class="num ${x.pur-x.purInv?"neg":""}">${x.pur-x.purInv}</dd></div><div><dt>${t("amountWithout")}</dt><dd class="num ${x.purAmt-x.purInvAmt>0?"neg":""}">${fmt(x.purAmt-x.purInvAmt)}</dd></div></dl></article>`};
   v.innerHTML=`
-  <div class="row-flex noprint" style="justify-content:space-between"><div><h2 class="sec-h" style="font-size:1.2rem">${t("mStmtTitle")}</h2><div class="small muted">${t("asOf",{d:today()})}</div></div>
-    <div class="row-flex">${P("export")?`<button class="btn primary" type="button" id="btnExport">⬇ ${t("export")}</button>`:""}${P("edit")?`<button class="btn" type="button" id="btnCfg">${t("editBudgets")}</button>`:""}<button class="btn" type="button" id="btnCsv">${t("csv")}</button><button class="btn primary" type="button" onclick="window.print()">${t("print")}</button></div></div>
-  <section class="panel"><div class="ph"><h3 class="sec-h">1 · ${t("mGeneral")}</h3></div><div class="tscroll"><table class="stmt"><thead>${head}</thead><tbody>
+  <section class="st-hero"><div class="st-hl"><div class="pb-logo"></div><div><span class="pb-tag">${esc(t("pb_tag"))}</span><h2>${t("mStmtTitle")}</h2><p>${t("asOf",{d:today()})} · ${ms.length} ${t("allMosques")}</p></div></div>
+    <div class="st-act noprint">${P("export")?`<button class="btn primary" type="button" id="btnExport">⬇ ${t("export")}</button>`:""}${P("edit")?`<button class="btn" type="button" id="btnCfg">${t("editBudgets")}</button>`:""}<button class="btn" type="button" id="btnCsv">${t("csv")}</button><button class="btn" type="button" onclick="window.print()">🖨 ${t("print")}</button></div>
+    <div class="st-kpis">${[[IC.bud,t("budget"),A.budget],[IC.rec,t("received"),A.donor],[IC.spent,t("spent"),A.spent],[IC.bal,t("balance"),A.balance,A.balance<0?"bad":"ok"],[IC.coun,t("council"),A.council],[IC.grand,t("grandBudget"),A.budget+A.council]].map(([i,l,v,c])=>`<div class="st-k ${c||""}"><span>${i}</span><b class="num">${fmt(v)}</b><small>${l}</small></div>`).join("")}</div></section>
+  ${sec(1,IC.bud,t("mGeneral"),`<bdi>${pc(A.spent,A.budget)}%</bdi> ${t("spent")}`,`<div class="st-grid">${S_.map(({m,s})=>mcard(m,s,mColor(m.n))).join("")}</div>
+    <details class="st-det"><summary>${t("st_detail")}</summary><div class="tscroll"><table class="stmt st-tbl"><thead>${head}</thead><tbody>
     ${row(t("budget"),s=>s.budget)}${row(t("received"),s=>s.donor)}${row(t("notReceived"),s=>s.remaining)}${row(t("spent"),s=>s.spent)}
     ${row(t("balance"),s=>s.balance,signCls)}${row(t("deficit"),s=>-s.deficit,v=>v<0?"neg":"")}${row(t("council"),s=>s.council)}${row(t("withCouncil"),s=>s.spent+s.council)}${row(t("grandBudget"),s=>s.budget+s.council)}
-  </tbody></table></div></section>
-  <section class="panel"><div class="ph"><h3 class="sec-h">2 · ${t("mMistry")}</h3></div><div class="tscroll"><table class="stmt"><thead><tr><th></th>${ms.map(m=>`<th>${esc(mName(m.n))}</th>`).join("")}</tr></thead><tbody>
-    ${types.map(k=>`<tr><th>${esc(mtName(k))}</th>${ms.map(m=>misCell(m.n,k)).join("")}</tr>`).join("")||`<tr><td class="empty">${t("noneYet")}</td></tr>`}</tbody></table></div></section>
-  <section class="panel"><div class="ph"><h3 class="sec-h">3 · ${t("mInstallments")}</h3></div><div class="tscroll"><table class="stmt"><thead><tr><th>${t("installment")}</th>${ms.map(m=>`<th class="amt">${esc(mName(m.n))}</th>`).join("")}</tr></thead><tbody>
-    ${Array.from({length:maxI},(_,i)=>`<tr><th>${esc(ord(i))}</th>${donorBy.map(a=>a[i]?`<td class="amt"><span class="num">${fmt(a[i].amount)}</span><div class="small muted num">${esc(a[i].date||"")}</div></td>`:`<td class="muted amt">—</td>`).join("")}</tr>`).join("")}</tbody>
-    <tfoot><tr><td>${t("total")}</td>${donorBy.map(a=>`<td class="amt num">${fmt(a.reduce((s,r)=>s+N(r.amount),0))}</td>`).join("")}</tr></tfoot></table></div></section>
-  <section class="panel"><div class="ph"><h3 class="sec-h">4 · ${t("mInvoices")}</h3></div><div class="tscroll"><table class="stmt"><thead>${head}</thead><tbody>
-    ${row(t("purchases"),s=>s.pur)}${row(t("withInv"),s=>s.purInv)}${row(t("withoutInv"),s=>s.pur-s.purInv,v=>v>0?"neg":"")}${row(t("amountWithout"),s=>s.purAmt-s.purInvAmt,v=>v>0?"neg":"")}
-  </tbody></table></div></section>
-  <section class="panel"><div class="ph"><h3 class="sec-h">5 · ${t("mIssues")}</h3><span class="small muted">${issues.length} · ${t("openNotes")}: ${openNotes.length}</span></div><div class="tscroll"><table><thead><tr><th>${t("mosque")}</th><th>#</th><th>${t("date")}</th><th>${t("category")}</th><th>${t("desc")}</th><th class="amt">${t("amount")}</th><th>${t("reason")}</th></tr></thead><tbody>
-    ${issues.map(x=>`<tr class="row" data-eid="${esc(x.e.id)}"><td><span class="mtag" style="--mc:${mColor(x.e.mosque)}">${x.e.mosque}</span></td><td class="num">${x.e.seq}</td><td class="num">${esc(x.e.date)}</td><td>${esc(catName(x.e.category))}</td><td>${esc(x.e.desc)}</td><td class="amt num">${fmt(x.e.total)}</td><td style="color:var(--${x.sev})">${esc(x.why)}</td></tr>`).join("")||`<tr><td colspan="7" class="empty">${t("noneYet")}</td></tr>`}
-    ${openNotes.map(n=>`<tr><td>${n.mosque>0?`<span class="mtag" style="--mc:${mColor(n.mosque)}">${n.mosque}</span>`:"—"}</td><td></td><td class="num">${esc(n.date||"")}</td><td>${esc(nkName(n.kind||"ملاحظة"))}</td><td colspan="2">${esc(n.title)}</td><td class="muted">${esc(n.body||"")}</td></tr>`).join("")}
-  </tbody></table></div></section>
-  <section class="panel"><div class="ph"><h3 class="sec-h">6 · ${t("mProjects")}</h3></div><div class="totals" style="border:0;border-radius:0">
-    <div><span class="lbl">${t("projCount")}</span><span class="val num">${pj.length}</span><span class="small muted">${Object.keys(PTYPES).map(k=>`${esc(ptName(k))}: ${pj.filter(p=>p.type===k).length}`).join(" · ")}</span></div>
-    <div><span class="lbl">${t("projTotal")}</span><span class="val num">${fmt(pjTot)}</span></div><div><span class="lbl">${t("paidAgency")}</span><span class="val num">${fmt(pjPaid)}</span></div>
-    <div><span class="lbl">${t("remaining")}</span><span class="val num ${signCls(pjTot-pjPaid)}">${fmt(pjTot-pjPaid)}</span></div>
-    ${Object.keys(PSTAT).map(s=>{const c=pj.filter(p=>p.status===s).length;return c?`<div><span class="lbl">${esc(psName(s))}</span><span class="val num">${c}</span></div>`:""}).join("")}
-  </div></section>`;
-  v.querySelectorAll("tr[data-eid]").forEach(tr=>tr.onclick=()=>openExp(tr.dataset.eid));
+    </tbody></table></div></details>`)}
+  ${sec(2,IC.tool,t("mMistry"),types.length?String(types.length):"",`<div class="st-grid c3">${types.map(misCard).join("")||`<div class="st-empty">${t("noneYet")}</div>`}</div>`)}
+  ${sec(3,IC.rec,t("mInstallments"),`${t("total")}: <b class="num">${fmt(A.donor)}</b>`,`<div class="st-grid">${ms.map((m,i)=>instCol(m,donorBy[i])).join("")}</div>`)}
+  ${sec(4,IC.inv,t("mInvoices"),`<bdi>${pc(A.purInv,A.pur)}%</bdi> ${t("withInv")}`,`<div class="st-grid c5">${S_.map(({m,s})=>invCard(m,s)).join("")}${invCard(null,A)}</div>`)}
+  ${sec(5,IC.warn,t("mIssues"),`${issues.length} · ${t("openNotes")}: ${openNotes.length}`,`<div class="st-issues">
+    ${issues.map(x=>`<div class="st-is ${x.sev}" data-eid="${esc(x.e.id)}" role="button" tabindex="0"><span class="st-isi">${x.sev==="bad"?"⧉":"!"}</span><span class="mtag" style="--mc:${mColor(x.e.mosque)}">${x.e.mosque}</span>
+      <div class="st-isb"><div class="st-ist"><b>${esc(x.e.desc||catName(x.e.category))}</b><span class="num">#${x.e.seq} · ${esc(x.e.date)} · ${esc(catName(x.e.category))}</span></div><div class="st-isw">${esc(x.why)}</div></div><b class="num st-isa">${fmt(x.e.total)}</b></div>`).join("")||`<div class="st-empty">✓ ${t("noneYet")}</div>`}
+    ${openNotes.map(n=>`<div class="st-is st-nt"><span class="st-isi">✎</span>${n.mosque>0?`<span class="mtag" style="--mc:${mColor(n.mosque)}">${n.mosque}</span>`:`<span class="mtag">—</span>`}<div class="st-isb"><div class="st-ist"><b>${esc(n.title)}</b><span class="num">${esc(n.date||"")} · ${esc(nkName(n.kind||"ملاحظة"))}</span></div>${n.body?`<div class="st-isw">${esc(n.body)}</div>`:""}</div></div>`).join("")}</div>`)}
+  ${sec(6,IC.proj,t("mProjects"),"",`<div class="st-pk">
+    <div class="st-k"><span>${IC.proj}</span><b class="num">${pj.length}</b><small>${t("projCount")}</small>${pj.length?`<em>${Object.keys(PTYPES).filter(k=>pj.some(p=>p.type===k)).map(k=>`${esc(ptName(k))}: ${pj.filter(p=>p.type===k).length}`).join(" · ")}</em>`:""}</div>
+    <div class="st-k"><span>${IC.bud}</span><b class="num">${fmt(pjTot)}</b><small>${t("projTotal")}</small></div><div class="st-k"><span>${IC.rec}</span><b class="num">${fmt(pjPaid)}</b><small>${t("paidAgency")}</small></div>
+    <div class="st-k ${pjTot-pjPaid<0?"bad":""}"><span>${IC.bal}</span><b class="num">${fmt(pjTot-pjPaid)}</b><small>${t("remaining")}</small></div>
+    ${Object.keys(PSTAT).map(st=>{const c=pj.filter(p=>p.status===st).length;return c?`<div class="st-k"><span>${IC.grand}</span><b class="num">${c}</b><small>${esc(psName(st))}</small></div>`:""}).join("")}</div>`)}`;
+  v.querySelectorAll(".st-is[data-eid]").forEach(el=>{el.onclick=()=>openExp(el.dataset.eid);el.onkeydown=e=>{if(e.key==="Enter")openExp(el.dataset.eid)}});
   $("#btnCfg")&&($("#btnCfg").onclick=openCfg);$("#btnCsv").onclick=exportExpCsv;$("#btnExport")&&($("#btnExport").onclick=e=>doExport(e.currentTarget));
   if(S.lastExport)v.insertAdjacentHTML("afterbegin",`<div class="notice info">${t("exported")}: <a href="${esc(S.lastExport.url)}" target="_blank" rel="noopener">${esc(S.lastExport.name)}</a></div>`);
 }
