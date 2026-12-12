@@ -1173,6 +1173,31 @@ nav.tabs button[data-tab="audit"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='htt
 #appView .au-high .au-sev{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}#appView .au-mid .au-sev{background:#fef3c7;color:#b45309}
 #appView .st-is[data-rid]{cursor:pointer}
 @media (max-width:640px){#appView .au-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#appView .au-panel{overflow:hidden}
+#appView .au-panel .au-tb{border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--ds-line2);align-items:center}
+#appView .au-scroll{max-height:72vh;overflow:auto}
+#appView table.au-tbl{font-size:.84rem}
+#appView table.au-tbl thead th{position:sticky;top:0;z-index:2;white-space:nowrap}
+#appView table.au-tbl th.au-th{cursor:pointer;text-decoration:underline dotted rgba(255,255,255,.5);text-underline-offset:4px}
+#appView table.au-tbl th.au-th.on{color:#8fe3dc}
+#appView table.au-tbl td{vertical-align:middle;padding:8px 10px}
+#appView tr.au-r{cursor:pointer}
+#appView tr.au-r td:first-child{box-shadow:inset -4px 0 0 var(--ds-mut)}
+html[dir="ltr"] #appView tr.au-r td:first-child{box-shadow:inset 4px 0 0 var(--ds-mut)}
+#appView tr.au-high td:first-child{box-shadow:inset -4px 0 0 var(--bad)}#appView tr.au-mid td:first-child{box-shadow:inset -4px 0 0 #d97706}#appView tr.au-low td:first-child{box-shadow:inset -4px 0 0 var(--teal2)}
+html[dir="ltr"] #appView tr.au-high td:first-child{box-shadow:inset 4px 0 0 var(--bad)}html[dir="ltr"] #appView tr.au-mid td:first-child{box-shadow:inset 4px 0 0 #d97706}html[dir="ltr"] #appView tr.au-low td:first-child{box-shadow:inset 4px 0 0 var(--teal2)}
+#appView .au-i{color:var(--ds-mut);font-weight:800}
+#appView .au-t{font-weight:700;min-width:150px;max-width:240px}
+#appView .au-w{min-width:240px;color:var(--fg)}
+#appView tr.au-high .au-w{color:var(--bad)}#appView tr.au-mid .au-w{color:#b45309}
+#appView .nowrap{white-space:nowrap}
+#appView .au-cat{display:inline-block;white-space:nowrap;font-size:.74rem;font-weight:800;padding:3px 9px;border-radius:8px;background:color-mix(in srgb,var(--royal) 9%,transparent);color:var(--royal)}
+#appView .au-cat.c-dup,#appView .au-cat.c-seq{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad)}
+#appView .au-cat.c-date,#appView .au-cat.c-rec{background:#fef3c7;color:#b45309}
+#appView .au-cat.c-noinv,#appView .au-cat.c-cat{background:color-mix(in srgb,var(--teal2) 12%,transparent);color:var(--teal)}
+#appView .au-rel{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border-radius:8px;border:1px dashed var(--ds-line);font-weight:700}
+#appView .au-rel[data-eid2]:hover{border-color:var(--royal);color:var(--royal)}
 </style>
 </head>
 <body>
@@ -1838,11 +1863,11 @@ function perfBoard(list,s,hS,hR){
 }
 /* ============================ مركز الملاحظات والتنبيهات ============================ */
 const AU_L={
- ar:{dup:"المكررات",date:"تواريخ ملخبطة أو خاطئة",seq:"أخطاء الترقيم",calc:"أخطاء الحساب",cat:"بند لا يطابق الوصف",review:"ملاحظات المراجعة",noinv:"مشتريات بلا فاتورة",rec:"الدفعات المستلمة",bal:"العجز والرصيد",mis:"المعلمون والاتفاقيات",stale:"تأخر التسجيل",notes:"الملاحظات المفتوحة",
+ ar:{c_sec:"القسم",c_sev:"الأهمية",c_m:"الجامع",c_n:"رقم القيد",c_d:"التاريخ",c_t:"البيان",c_a:"المبلغ",c_w:"الملاحظة",c_rel:"القيد المرتبط",dup:"المكررات",date:"تواريخ ملخبطة أو خاطئة",seq:"أخطاء الترقيم",calc:"أخطاء الحساب",cat:"بند لا يطابق الوصف",review:"ملاحظات المراجعة",noinv:"مشتريات بلا فاتورة",rec:"الدفعات المستلمة",bal:"العجز والرصيد",mis:"المعلمون والاتفاقيات",stale:"تأخر التسجيل",notes:"الملاحظات المفتوحة",
   all:"الكل",sortN:"بالرقم",sortD:"بالتاريخ",sortA:"بالمبلغ",sortS:"بالأهمية",search:"ابحث في الملاحظات…",high:"عالية",mid:"متوسطة",low:"منخفضة",total:"إجمالي الملاحظات",none:"لا توجد ملاحظات في هذا القسم",copy:"نسخ القائمة",open:"فتح"},
- en:{dup:"Duplicates",date:"Mixed-up or wrong dates",seq:"Numbering errors",calc:"Calculation errors",cat:"Category ≠ description",review:"Review notes",noinv:"Purchases without invoice",rec:"Received payments",bal:"Deficit & balance",mis:"Contractors & agreements",stale:"Late recording",notes:"Open notes",
+ en:{c_sec:"Section",c_sev:"Severity",c_m:"Mosque",c_n:"Entry #",c_d:"Date",c_t:"Item",c_a:"Amount",c_w:"Note",c_rel:"Linked entry",dup:"Duplicates",date:"Mixed-up or wrong dates",seq:"Numbering errors",calc:"Calculation errors",cat:"Category ≠ description",review:"Review notes",noinv:"Purchases without invoice",rec:"Received payments",bal:"Deficit & balance",mis:"Contractors & agreements",stale:"Late recording",notes:"Open notes",
   all:"All",sortN:"By number",sortD:"By date",sortA:"By amount",sortS:"By severity",search:"Search notes…",high:"High",mid:"Medium",low:"Low",total:"Total notes",none:"No notes in this section",copy:"Copy list",open:"Open"},
- bn:{dup:"ডুপ্লিকেট",date:"এলোমেলো বা ভুল তারিখ",seq:"ক্রমিক নম্বরের ভুল",calc:"হিসাবের ভুল",cat:"খাত ও বিবরণ মেলে না",review:"পর্যালোচনা নোট",noinv:"চালান ছাড়া কেনাকাটা",rec:"প্রাপ্ত কিস্তি",bal:"ঘাটতি ও ব্যালেন্স",mis:"মিস্ত্রি ও চুক্তি",stale:"দেরিতে নথিভুক্তি",notes:"খোলা নোট",
+ bn:{c_sec:"অংশ",c_sev:"গুরুত্ব",c_m:"মসজিদ",c_n:"এন্ট্রি নং",c_d:"তারিখ",c_t:"বিবরণ",c_a:"পরিমাণ",c_w:"নোট",c_rel:"সংযুক্ত এন্ট্রি",dup:"ডুপ্লিকেট",date:"এলোমেলো বা ভুল তারিখ",seq:"ক্রমিক নম্বরের ভুল",calc:"হিসাবের ভুল",cat:"খাত ও বিবরণ মেলে না",review:"পর্যালোচনা নোট",noinv:"চালান ছাড়া কেনাকাটা",rec:"প্রাপ্ত কিস্তি",bal:"ঘাটতি ও ব্যালেন্স",mis:"মিস্ত্রি ও চুক্তি",stale:"দেরিতে নথিভুক্তি",notes:"খোলা নোট",
   all:"সব",sortN:"নম্বর অনুযায়ী",sortD:"তারিখ অনুযায়ী",sortA:"পরিমাণ অনুযায়ী",sortS:"গুরুত্ব অনুযায়ী",search:"নোট খুঁজুন…",high:"উচ্চ",mid:"মাঝারি",low:"নিম্ন",total:"মোট নোট",none:"এই অংশে কোনো নোট নেই",copy:"তালিকা কপি",open:"খুলুন"}};
 const aut=k=>(AU_L[LANG]||AU_L.ar)[k]||AU_L.ar[k];
 const AU_ORDER=["dup","date","seq","calc","cat","review","rec","bal","mis","stale","notes","noinv"];
@@ -1852,7 +1877,9 @@ function auditIssues(){
   const out=[],add=(k,sev,o)=>out.push(Object.assign({k,sev},o)),D=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||""))?s:"",td=today();
   const ex=[...S.exp.values()],byM={};ex.forEach(e=>(byM[e.mosque]=byM[e.mosque]||[]).push(e));
   // 1) المكررات + ملاحظات المراجعة
-  ex.forEach(e=>{(S.dupMap.get(String(e.id))||[]).forEach(x=>add("dup","high",{e,m:e.mosque,n:e.seq,d:e.date,a:N(e.total),t:e.desc||catName(e.category),w:dupText(x)}));
+  const dupSeen=new Set();
+  ex.forEach(e=>{(S.dupMap.get(String(e.id))||[]).forEach(x=>{const o=x.ref?S.exp.get(String(x.ref)):null,key=o?[String(e.id),String(o.id)].sort().join("|")+x.k:"";if(key){if(dupSeen.has(key))return;dupSeen.add(key)}
+      add("dup","high",{e,m:e.mosque,n:e.seq,d:e.date,a:N(e.total),t:e.desc||catName(e.category),w:dupText(x),rel:o?{m:o.mosque,n:o.seq,id:o.id}:(x.m&&x.s?{m:x.m,n:x.s}:null)})});
     if(e.review)add("review","mid",{e,m:e.mosque,n:e.seq,d:e.date,a:N(e.total),t:e.desc||catName(e.category),w:e.review})});
   Object.keys(byM).forEach(mk=>{const L=byM[mk].slice().sort((a,b)=>N(a.seq)-N(b.seq)),m=+mk;
     // 2) التواريخ: فارغة، خارج المدة، أو ملخبطة مقارنة بما قبلها وبعدها
@@ -1897,29 +1924,34 @@ function auditIssues(){
   return out;
 }
 function vAudit(v){
-  S.au=S.au||{k:"",sort:"n",q:"",sev:""};const A=auditIssues(),f=S.au,SEV={high:3,mid:2,low:1};
+  S.au=S.au||{k:"",sort:"s",q:"",sev:""};const A=auditIssues(),f=S.au,SEV={high:3,mid:2,low:1};
   const inM=x=>!S.mosque||x.m==S.mosque,base=A.filter(inM),cnt=k=>base.filter(x=>x.k===k).length;
   let L=base.filter(x=>(!f.k||x.k===f.k)&&(!f.sev||x.sev===f.sev)&&(!f.q||(String(x.t)+" "+x.w+" "+x.n+" "+x.d+" "+x.a).toLowerCase().includes(f.q.toLowerCase())));
   const by={n:(a,b)=>(N(a.m)-N(b.m))||(N(a.n)-N(b.n)),d:(a,b)=>String(b.d||"").localeCompare(String(a.d||"")),a:(a,b)=>b.a-a.a,s:(a,b)=>SEV[b.sev]-SEV[a.sev]||(N(a.m)-N(b.m))||(N(a.n)-N(b.n))}[f.sort];L.sort(by);
   const hi=base.filter(x=>x.sev==="high").length,mi=base.filter(x=>x.sev==="mid").length,lo=base.filter(x=>x.sev==="low").length;
-  const groups=f.k?[f.k]:AU_ORDER.filter(k=>L.some(x=>x.k===k));
-  const row=(x,i)=>`<div class="st-is au-${x.sev}" ${x.e?`data-eid="${esc(x.e.id)}"`:x.r?`data-rid="${esc(x.r.id)}"`:""} role="button" tabindex="0"><span class="au-no num">${i+1}</span>${x.m?`<span class="mtag" style="--mc:${mColor(x.m)}">${x.m}</span>`:`<span class="mtag">—</span>`}
-    <div class="st-isb"><div class="st-ist"><b>${esc(x.t||"")}</b><span class="num">${x.n!==""&&x.n!=null?"#"+esc(x.n):""}${x.d?" · "+esc(x.d):""}</span></div><div class="st-isw">${esc(x.w||"")}</div></div>${x.a?`<b class="num st-isa">${fmt(x.a)}</b>`:""}<span class="au-sev">${aut(x.sev==="high"?"high":x.sev==="mid"?"mid":"low")}</span></div>`;
+  const SH={high:"var(--bad)",mid:"#d97706",low:"var(--teal)"},th=(k,l)=>`<th${k?` class="au-th${f.sort===k?" on":""}" data-ausort="${k}"`:""}>${l}${k&&f.sort===k?" ▾":""}</th>`;
+  const tr=(x,i)=>`<tr class="au-r au-${x.sev}" ${x.e?`data-eid="${esc(x.e.id)}"`:x.r?`data-rid="${esc(x.r.id)}"`:""} tabindex="0">
+    <td class="num au-i">${i+1}</td><td><span class="au-cat c-${x.k}">${esc(aut(x.k))}</span></td><td><span class="au-sev">${aut(x.sev)}</span></td>
+    <td>${x.m?`<span class="mtag" style="--mc:${mColor(x.m)}">${x.m}</span>`:"—"}</td><td class="num">${x.n!==""&&x.n!=null?esc(x.n):"—"}</td><td class="num nowrap">${esc(x.d||"—")}</td>
+    <td class="au-t">${esc(x.t||"")}</td><td class="num amt">${x.a?fmt(x.a):"—"}</td><td class="au-w">${esc(x.w||"")}</td>
+    <td class="nowrap">${x.rel?`<span class="au-rel"${x.rel.id?` data-eid2="${esc(x.rel.id)}"`:""}><span class="mtag" style="--mc:${mColor(x.rel.m)}">${x.rel.m}</span> #${esc(x.rel.n)}</span>`:"—"}</td></tr>`;
   v.innerHTML=`<section class="au-sum">
     <button type="button" class="au-k tot${!f.k&&!f.sev?" on":""}" data-auk=""><b class="num">${base.length}</b><span>${aut("total")}</span></button>
     <button type="button" class="au-k s-high${f.sev==="high"?" on":""}" data-ausev="high"><b class="num">${hi}</b><span>${aut("high")}</span></button>
     <button type="button" class="au-k s-mid${f.sev==="mid"?" on":""}" data-ausev="mid"><b class="num">${mi}</b><span>${aut("mid")}</span></button>
     <button type="button" class="au-k s-low${f.sev==="low"?" on":""}" data-ausev="low"><b class="num">${lo}</b><span>${aut("low")}</span></button></section>
   <section class="au-cats">${AU_ORDER.map(k=>`<button type="button" class="au-c${f.k===k?" on":""}" data-auk="${k}"><span>${esc(aut(k))}</span><b class="num">${cnt(k)}</b></button>`).join("")}</section>
-  <div class="toolbar au-tb"><input id="auQ" type="search" placeholder="${esc(aut("search"))}" value="${esc(f.q)}"><select id="auSort">${[["n","sortN"],["d","sortD"],["a","sortA"],["s","sortS"]].map(([k,l])=>`<option value="${k}"${f.sort===k?" selected":""}>${esc(aut(l))}</option>`).join("")}</select><button class="btn small" type="button" id="auCopy">${esc(aut("copy"))}</button></div>
-  ${groups.map(k=>{const G=L.filter(x=>x.k===k);return `<section class="st-sec"><header class="st-sh"><span class="st-n">${AU_ORDER.indexOf(k)+1}</span><h3>${esc(aut(k))}</h3><span class="st-sx num">${G.length}</span></header><div class="st-issues">${G.length?(k==="noinv"&&!f.k&&G.length>15?G.slice(0,15).map(row).join("")+`<button type="button" class="btn small" data-auk="noinv">+ ${G.length-15}</button>`:G.map(row).join("")):`<div class="st-empty">✓ ${esc(aut("none"))}</div>`}</div></section>`}).join("")||`<div class="panel empty">✓ ${esc(aut("none"))}</div>`}`;
+  <section class="panel au-panel"><div class="toolbar au-tb"><input id="auQ" type="search" placeholder="${esc(aut("search"))}" value="${esc(f.q)}"><select id="auSort">${[["n","sortN"],["d","sortD"],["a","sortA"],["s","sortS"]].map(([k,l])=>`<option value="${k}"${f.sort===k?" selected":""}>${esc(aut(l))}</option>`).join("")}</select><span class="small muted num">${L.length} / ${base.length}</span><button class="btn small" type="button" id="auCopy">${esc(aut("copy"))}</button></div>
+  <div class="tscroll au-scroll"><table class="au-tbl"><thead><tr>${th("","#")}${th("",aut("c_sec"))}${th("s",aut("c_sev"))}${th("",aut("c_m"))}${th("n",aut("c_n"))}${th("d",aut("c_d"))}${th("",aut("c_t"))}${th("a",aut("c_a"))}${th("",aut("c_w"))}${th("",aut("c_rel"))}</tr></thead>
+  <tbody>${L.map(tr).join("")||`<tr><td colspan="10" class="empty">✓ ${esc(aut("none"))}</td></tr>`}</tbody></table></div></section>`;
+  v.querySelectorAll("[data-ausort]").forEach(h=>h.onclick=()=>{S.au.sort=h.dataset.ausort;render()});
   v.querySelectorAll("[data-auk]").forEach(b=>b.onclick=()=>{S.au.k=S.au.k===b.dataset.auk&&b.dataset.auk?"":b.dataset.auk;if(!b.dataset.auk)S.au.sev="";render()});
   v.querySelectorAll("[data-ausev]").forEach(b=>b.onclick=()=>{S.au.sev=S.au.sev===b.dataset.ausev?"":b.dataset.ausev;render()});
   const q=$("#auQ");q.oninput=()=>{clearTimeout(S.auT);S.auT=setTimeout(()=>{S.au.q=q.value;render();const n=$("#auQ");n.focus();n.setSelectionRange(n.value.length,n.value.length)},300)};
   $("#auSort").onchange=e=>{S.au.sort=e.target.value;render()};
   $("#auCopy").onclick=()=>{const txt=L.map((x,i)=>`${i+1}. [${aut(x.k)}] ${x.m?mName(x.m)+" ":""}${x.n?"#"+x.n+" ":""}${x.d||""} — ${x.t||""}: ${x.w}${x.a?" ("+fmt(x.a)+")":""}`).join("\n");navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>toast("✓"))};
-  v.querySelectorAll(".st-is[data-eid]").forEach(el=>{el.onclick=()=>openExp(el.dataset.eid);el.onkeydown=e=>{if(e.key==="Enter")openExp(el.dataset.eid)}});
-  v.querySelectorAll(".st-is[data-rid]").forEach(el=>{el.onclick=()=>openRec(el.dataset.rid)});
+  v.querySelectorAll("tr.au-r[data-eid]").forEach(el=>{el.onclick=e=>{const r=e.target.closest("[data-eid2]");openExp(r?r.dataset.eid2:el.dataset.eid)};el.onkeydown=e=>{if(e.key==="Enter")openExp(el.dataset.eid)}});
+  v.querySelectorAll("tr.au-r[data-rid]").forEach(el=>{el.onclick=()=>openRec(el.dataset.rid)});
 }
 
 function vOverview(v){
