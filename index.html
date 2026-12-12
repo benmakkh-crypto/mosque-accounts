@@ -3325,6 +3325,9 @@ function msDrawMap(sites,C,staff,col){const el=$("#trMap");if(!el)return;
       L.circleMarker(last,{radius:9,color:"#fff",weight:3,fillColor:col[x.id],fillOpacity:1}).addTo(m).bindTooltip(x.name+" — آخر موقع",{permanent:true,direction:"top",offset:[0,-8]});P.forEach(p=>pts.push(p))});
     if(pts.length)m.fitBounds(pts,{padding:[40,40],maxZoom:15});else m.setView([21.48,92.05],11)}).catch(()=>{el.innerHTML='<div class="ms-empty">تعذّر تحميل الخريطة</div>'})}
 function msAchv(B,d){
+  if(!d||!d.today||!d.sites){B.innerHTML=`<div class="panel empty">${typeof t==="function"?t("loading"):"…"}</div>`;S.msWait=(S.msWait||0)+1;
+    if(S.msWait<=3)msLoad(true).then(()=>{if(S.tab==="masar"&&!document.querySelector("dialog[open]"))vMasar($("#view"))}).catch(()=>{});return}
+  S.msWait=0;
   const A=d.achv||[],tr=d.tracked||{},staff=(d.staff||[]).filter(x=>tr[x.id]),sites=(d.sites||[]).filter(s=>s.active&&s.lat);
   const day=S.trDay||d.today,C=(S.trDay&&S.trDay!==d.today?(S.trData||[]):(d.checkins||[])).slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));
   const byDay={};A.forEach(a=>(byDay[a.day]=byDay[a.day]||[]).push(a));
