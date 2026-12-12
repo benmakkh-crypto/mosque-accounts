@@ -1139,7 +1139,9 @@ table.pmatrix tbody tr:not(.pm-g):hover td,table.pmatrix tbody tr:not(.pm-g):hov
 #appView .uc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--ds-card);border:1px solid var(--ds-line);box-shadow:var(--ds-shadow);transition:.15s}
 #appView .uc:hover{border-color:var(--royal);transform:translateY(-2px)}
 #appView .uc.off{opacity:.55}
-#appView .uc-t{display:flex;flex-direction:column;min-width:0}
+#appView .uc-t{display:flex;flex-direction:column;min-width:0;flex:1}
+#appView .uc-imp{all:unset;cursor:pointer;flex:none;font-weight:800;font-size:.78rem;color:#fff;background:linear-gradient(145deg,#3b6fd0,#0a246f);padding:7px 11px;border-radius:11px;white-space:nowrap;box-shadow:0 2px 8px rgba(10,36,111,.3);transition:.15s}
+#appView .uc-imp:hover{background:linear-gradient(145deg,#1f9e95,#157a72);transform:scale(1.04)}
 #appView .uc-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #appView .uc-t small{color:var(--ds-mut)}
 .uc-av{width:44px;height:44px;flex:none;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:1.1rem;color:#fff;background:linear-gradient(145deg,#3b6fd0,#0a246f);box-shadow:0 0 0 3px color-mix(in srgb,var(--royal) 20%,transparent)}
@@ -2232,16 +2234,16 @@ function vProjects(v){
 /* ============================ المستخدمون ============================ */
 function vUsers(v){
   const ini=n=>String(n||"?").replace(/^(د\.م\.|د\.|ش\.|م\.)\s*/,"").trim().charAt(0);
-  v.innerHTML=`<div class="uc-row">${S.users.map(u=>`<button type="button" class="uc${u.active?"":" off"}" data-uid="${esc(u.id)}"><span class="uc-av r-${esc(u.role)}">${esc(ini(u.name))}</span><span class="uc-t"><b>${esc(u.name)}</b><small>${t("role_"+u.role)}</small></span></button>`).join("")}</div>
+  const canImp=u=>u.active&&u.id!==S.user.id&&S.user.role==="admin"&&!S.imp;
+  v.innerHTML=`<div class="uc-row">${S.users.map(u=>`<div class="uc${u.active?"":" off"}" data-uid="${esc(u.id)}" role="button" tabindex="0"><span class="uc-av r-${esc(u.role)}">${esc(ini(u.name))}</span><span class="uc-t"><b>${esc(u.name)}</b><small>${t("role_"+u.role)}</small></span>${canImp(u)?`<button type="button" class="uc-imp" data-imp="${esc(u.id)}" title="ادخل البرنامج باسمه كما يراه تماماً">👁 دخول باسمه</button>`:""}</div>`).join("")}</div>
   <section class="panel"><div class="ph"><h2 class="sec-h">${t("users")}</h2><button class="btn primary" type="button" id="userNew">${t("newUser")}</button></div><div class="tscroll"><table class="utbl"><thead><tr><th>${t("userName")}</th><th>${t("role")}</th><th>${t("permissions")}</th><th>${t("status")}</th><th>${t("lastLogin")}</th></tr></thead><tbody>
-  ${S.users.map(u=>`<tr class="row" data-uid="${esc(u.id)}" tabindex="0"><td style="font-weight:700"><span class="uc-av sm r-${esc(u.role)}">${esc(ini(u.name))}</span> ${esc(u.name)}</td><td><span class="rbadge r-${esc(u.role)}">${t("role_"+u.role)}</span></td><td class="small">${permSummary(u)}</td><td>${u.active?`<span class="pill ok">${t("active")}</span>`:`<span class="pill mute">${t("inactive")}</span>`}</td><td class="num small">${esc((u.lastLogin||"").replace("T"," ").slice(0,16))}${u.active&&u.id!==S.user.id&&S.user.role==="admin"?` <button class="btn small" type="button" data-imp="${esc(u.id)}" title="الدخول إلى حسابه كما يراه">👁 ادخل حسابه</button>`:""}</td></tr>`).join("")}</tbody></table></div></section>`;
+  ${S.users.map(u=>`<tr class="row" data-uid="${esc(u.id)}" tabindex="0"><td style="font-weight:700"><span class="uc-av sm r-${esc(u.role)}">${esc(ini(u.name))}</span> ${esc(u.name)}</td><td><span class="rbadge r-${esc(u.role)}">${t("role_"+u.role)}</span></td><td class="small">${permSummary(u)}</td><td>${u.active?`<span class="pill ok">${t("active")}</span>`:`<span class="pill mute">${t("inactive")}</span>`}</td><td class="num small">${esc((u.lastLogin||"").replace("T"," ").slice(0,16))}${u.active&&u.id!==S.user.id&&S.user.role==="admin"&&!S.imp?` <button class="btn small" type="button" data-imp="${esc(u.id)}" title="ادخل البرنامج باسمه كما يراه تماماً">👁 دخول باسمه</button>`:""}</td></tr>`).join("")}</tbody></table></div></section>`;
   v.insertAdjacentHTML("afterbegin",requestsHtml());bindRequests(v);
   $("#userNew").onclick=()=>openUser(null);v.querySelectorAll("tr[data-uid],.uc[data-uid]").forEach(tr=>tr.onclick=()=>openUser(tr.dataset.uid));
   v.querySelectorAll("[data-imp]").forEach(b=>b.onclick=e=>{e.stopPropagation();impEnter(b.dataset.imp)});
 }
 /* ======== دخول المشرف إلى حساب موظف (للاطلاع والمساعدة؛ لا يُسجَّل موقع المشرف باسمه) ======== */
 async function impEnter(id){
-  if(!confirm("الدخول إلى حساب هذا الموظف ورؤية البرنامج كما يراه؟ (يُسجَّل ذلك في سجل العمليات)"))return;
   try{const r=await api("impersonate",{id});S.impBack={token:S.token,user:S.user};S.imp={name:r.user.name};S.token=r.token;S.user=r.user;S.ms=null;S.msMon=null;S.msSheet=null;S.tab=null;
     clearInterval(S.presTimer);S.presTimer=null;await boot();toast("👁 أنت الآن داخل حساب "+r.user.name)}catch(e){toast(errText(e))}
 }
